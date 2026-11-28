@@ -854,5 +854,85 @@
     "type": "illustration",
     "must": "popcorn",
     "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box,bucket,cinema,bag"
+  },
+  {
+    "name": "glow_stick",
+    "q": "glow stick",
+    "must": "glow"
+  },
+  {
+    "name": "glow_sticks2",
+    "q": "glowsticks neon",
+    "must": "glow",
+    "avoid": "people,man,woman,girl,boy,party,crowd"
+  },
+  {
+    "name": "test_tube",
+    "q": "test tube",
+    "must": "tube",
+    "avoid": "people,hand,hands,scientist,woman,man"
+  },
+  {
+    "name": "freezer",
+    "q": "freezer",
+    "must": "freezer"
+  },
+  {
+    "name": "yawning_cat",
+    "q": "cat yawning",
+    "must": "yawn",
+    "cutout": true
+  },
+  {
+    "name": "yawning_dog",
+    "q": "dog yawning",
+    "must": "yawn",
+    "cutout": true
+  },
+  {
+    "name": "bed",
+    "q": "bed",
+    "must": "bed",
+    "avoid": "people,man,woman,girl,boy,flower,garden,river"
+  },
+  {
+    "name": "oxygen_tank",
+    "q": "oxygen tank",
+    "must": "oxygen"
+  },
+  {
+    "name": "virus",
+    "q": "virus",
+    "type": "illustration",
+    "must": "virus",
+    "avoid": "people,man,woman,mask,map,earth,text"
+  },
+  {
+    "name": "bacteria",
+    "q": "bacteria",
+    "type": "illustration",
+    "must": "bacteria",
+    "avoid": "people,man,woman,text"
+  },
+  {
+    "name": "blanket",
+    "q": "blanket",
+    "must": "blanket",
+    "avoid": "people,man,woman,girl,boy,baby,child,dog,cat"
+  },
+  {
+    "name": "hot_water_bottle",
+    "q": "hot water bottle",
+    "must": "bottle"
+  },
+  {
+    "name": "thermostat",
+    "q": "thermostat",
+    "must": "thermostat"
+  },
+  {
+    "name": "bandage",
+    "q": "medical bandage",
+    "must": "bandage"
   }
 ]
