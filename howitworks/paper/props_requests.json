@@ -934,5 +934,74 @@
     "name": "bandage",
     "q": "medical bandage",
     "must": "bandage"
+  },
+  {
+    "name": "glowstick_a",
+    "q": "glowstick",
+    "must": "glowstick"
+  },
+  {
+    "name": "glowstick_b",
+    "q": "glow sticks",
+    "must": "glow stick",
+    "cutout": true,
+    "avoid": "people,man,woman,girl,boy,crowd,butterfly,fractal"
+  },
+  {
+    "name": "glowstick_c",
+    "q": "light stick neon",
+    "type": "vector",
+    "must": "stick",
+    "avoid": "people,man,woman,hockey,golf"
+  },
+  {
+    "name": "test_tube2",
+    "q": "test tube laboratory",
+    "must": "test tube",
+    "avoid": "pipe,people,hand,hands,man,woman",
+    "cutout": true
+  },
+  {
+    "name": "flask",
+    "q": "chemistry flask",
+    "must": "flask",
+    "avoid": "people,hand,man,woman,whiskey,hip"
+  },
+  {
+    "name": "germ",
+    "q": "germ cartoon",
+    "type": "illustration",
+    "must": "germ",
+    "avoid": "people,man,woman,hand,hands,soap"
+  },
+  {
+    "name": "virus2",
+    "q": "coronavirus",
+    "type": "illustration",
+    "must": "virus",
+    "avoid": "people,man,woman,mask,icon,icons,map,text,earth,globe"
+  },
+  {
+    "name": "thermostat2",
+    "q": "thermostat dial",
+    "must": "thermostat",
+    "avoid": "radiator,valve"
+  },
+  {
+    "name": "hot_water_bottle2",
+    "q": "hot water bottle rubber",
+    "must": "hot water bottle"
+  },
+  {
+    "name": "oxygen_cylinder",
+    "q": "oxygen cylinder",
+    "must": "oxygen",
+    "avoid": "people,man,woman,patient,hospital"
+  },
+  {
+    "name": "quilt",
+    "q": "folded blanket",
+    "must": "blanket",
+    "avoid": "people,man,woman,baby,child,dog,cat,picnic"
   }
 ]
