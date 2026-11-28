@@ -1003,5 +1003,18 @@
     "q": "folded blanket",
     "must": "blanket",
     "avoid": "people,man,woman,baby,child,dog,cat,picnic"
+  },
+  {
+    "name": "boxing_glove",
+    "q": "boxing glove",
+    "must": "boxing glove",
+    "avoid": "people,man,woman,boxer,fight,ring"
+  },
+  {
+    "name": "shield",
+    "q": "shield",
+    "type": "illustration",
+    "must": "shield",
+    "avoid": "people,man,woman,knight,warrior,text"
   }
 ]
