@@ -297,3 +297,12 @@
 - Lines silence-trimmed (`vo_N_raw.wav` kept); P19 voice atempo 1.04 (was 26.9 s). Lengths: P18 26.1 s, P19 26.0 s, P20 26.1 s; all have audio, 8.5–8.8 MB.
 - Booked: TikTok + Instagram 12:00 / 15:30 / 19:00 in Buffer; YouTube in Buffer at 12:40 and 16:10 (yesterday's were 12:35 / 16:05); YouTube 19:00 via Metricool (445709975).
 - Topic backlog: only déjà vu and vaccines were left → added 6 suggested topics (30–35) to TOPICS.md "Next up", marked as Claude suggestions for the owner to edit.
+
+## 2026-11-29 (morning, owner live) — NEW FORMAT: docu-collage (Vox-inspired)
+- Owner asked for a Vox-style test, then: "AMAZING!!! lets post these types instead". Built `howitworks/docu/` (docukit.py + README),
+  remade today's three scripts with the same voice tracks as D01 glow sticks, D02 yawning, D03 fever.
+- Swapped the video in all 9 already-booked posts (Buffer edit_post assets; Metricool updateScheduledPost — its id changed
+  445709975 -> 445941733). Captions, titles and times unchanged. Paper versions p18/p19/p20 stay in whatif-media but are not posted.
+- Updated RUNBOOK_HIW.md header, docu/README.md and the nightly scheduled task prompt: new episodes = D04, D05, … in the docu format.
+- Kit notes: headlines auto-fit to 840 px (the camera push-in adds ~6%); fonts are static instances of Google Fonts variable
+  fonts (Libre Franklin, Playfair Display) made with fonttools; still uses the Timeless bed (quirky.mp3 still missing).

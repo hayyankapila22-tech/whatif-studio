@@ -170,7 +170,7 @@ def highlight(c, x0, y0, x1, y1, k, col=HI, seed=0):
     pt = paint(col, .9); pt.setBlendMode(skia.BlendMode.kMultiply); c.drawPath(p, pt)
 def hl_text(c, words, x, y, size, k_hl, tf=None, hl=(), seed=0, col=INK, align='c'):
     """a line of words; words whose index is in hl get a highlighter swipe (progress k_hl)"""
-    tf = tf or SERIF; size = fit(' '.join(words), size, tf, 900); f = font(tf, size); sp = f.measureText(' ')
+    tf = tf or SERIF; size = fit(' '.join(words), size, tf, 840); f = font(tf, size); sp = f.measureText(' ')
     ws = [f.measureText(w) for w in words]; tot = sum(ws) + sp * (len(words) - 1)
     xx = x - tot / 2 if align == 'c' else x; cap = f.getMetrics().fCapHeight; pos = []
     for w, wd in zip(words, ws): pos.append((xx, wd)); xx += wd + sp
@@ -216,7 +216,7 @@ def kicker(c, s, x, y, k=1):
     f = font(SANS, 40); w = f.measureText(s)
     c.drawRect(skia.Rect(x, y - 44, x + (w + 36) * eo(min(1, k)), y + 14), paint(HI))
     if k > .5: c.drawString(s, x + 18, y, f, paint(INK))
-def headline(c, s, x, y, size, k, tf=None, col=INK, maxw=920):
+def headline(c, s, x, y, size, k, tf=None, col=INK, maxw=840):
     """headline that types on word by word (stepped)"""
     if k <= 0: return
     words = s.split(' '); n = max(1, math.ceil(len(words) * min(1, k)))

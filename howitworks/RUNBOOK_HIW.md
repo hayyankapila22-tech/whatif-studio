@@ -1,3 +1,8 @@
+# ★★★ OWNER DIRECTION 2026-11-29 — NEW FORMAT: DOCU-COLLAGE (Vox-inspired). Read `howitworks/docu/README.md` FIRST.
+It replaces the paper-cutout format for every NEW episode (ids D01, D02…, folders `howitworks/docu/episodes/dNN_slug`,
+media files `dNN-<slug>.mp4`). Voice, props fetcher, slots, ready/ queue, Buffer + Metricool booking, retries and logging
+below are unchanged.
+
 # ★★ OWNER DIRECTION 2026-11-23 — NEW FORMAT: PAPER CUTOUT. Read `howitworks/paper/README.md` FIRST.
 Every NEW episode is made with the paper-cutout kit (`howitworks/paper/`, reference `paper/episodes/p01_onions`), voice 2
 "bubbly presenter", funk music bed + lots of sound effects, real Pixabay photo props fetched automatically by the GitHub
