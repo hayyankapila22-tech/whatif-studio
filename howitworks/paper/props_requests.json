@@ -1016,5 +1016,11 @@
     "type": "illustration",
     "must": "shield",
     "avoid": "people,man,woman,knight,warrior,text"
+  },
+  {
+    "name": "water_bottle",
+    "q": "water bottle plastic",
+    "must": "bottle",
+    "avoid": "people,man,woman,hand,beach"
   }
 ]
