@@ -114,6 +114,8 @@ def label(c, txt, cx, cy, size, rot, bgcol=WHT, fg=BLK, k=1, seed=0):
     """Torn paper label, evenly padded around the cap height. Keep cy between ~300 and ~1500 (app UI safe zone)."""
     if k <= 0: return
     font = skia.Font(FONT, size); tw = font.measureText(txt)
+    if tw + 0.84 * size > 900:   # auto-fit: never wider than 900 px (safe zone x 60-1020 incl. rotation)
+        size *= 900 / (tw + 0.84 * size); font = skia.Font(FONT, size); tw = font.measureText(txt)
     cap = font.getMetrics().fCapHeight; padx = size * 0.42; pady = size * 0.30
     c.save(); c.translate(cx, cy); c.rotate(rot); s = back(min(1, k)); c.scale(s, s)
     r = random.Random(seed); p = skia.Path(); x0, y0, x1, y1 = -tw / 2 - padx, -cap - pady, tw / 2 + padx, pady

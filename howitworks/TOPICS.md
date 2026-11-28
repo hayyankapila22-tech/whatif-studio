@@ -5,6 +5,9 @@ very visual, and backed by ≥ 3 sourceable facts. Health/body topics: education
 ingredients not brands. Debated science is presented as debated.
 
 ## Done
+- P20 Why does your body give itself a fever? (PAPER; not the illness but the body fighting back, brain thermostat turned up, shiver/feel cold while heating up, many germs hate heat + defender cells work faster; rest, water, doctor if very high) — built 2026-11-29, booked 2026-11-29 19:00
+- P19 Why do we yawn, and why is it so catching? (PAPER; oxygen idea = myth, nobody knows for sure, leading idea = cools the brain, tired/bored/waking up, contagious by seeing/hearing/reading) — built 2026-11-29, booked 2026-11-29 15:30
+- P18 How does a glow stick light up with no battery? (PAPER; glass vial inside another liquid, bend = snap + mix, light not heat, dye picks colour, freezer = longer but dimmer) — built 2026-11-29, booked 2026-11-29 12:00
 - P17 How does sunscreen stop a sunburn? (PAPER; invisible UV burns, most sunscreens soak up UV -> tiny bit of heat, mineral = white particles that block, wears off with sweat/water/towels, reapply ~every 2 h + after swimming) — built 2026-11-28, booked 2026-11-28 19:00
 - P16 How does your heart beat all by itself? (PAPER; no thinking needed even asleep, built-in natural pacemaker, electric signal ~once a second, top squeezes then bottom, ~100,000 beats a day) — built 2026-11-28, booked 2026-11-28 15:30
 - P15 Why does popcorn pop? (PAPER; drop of water in every kernel, heat -> steam trapped by tough shell, pressure -> POP at ~180 °C, starch puffs to foam inside out; sealed jar, dried-out kernels won't pop) — built 2026-11-28, booked 2026-11-28 12:00
@@ -52,8 +55,12 @@ moment itself (mystery close-up or a relatable "why does this happen?"), then si
 10. Why does metal spark in the microwave? (SAME topic as the finished HIW11 fork-in-the-microwave video — skipped; post HIW11 instead if the owner approves)
 (do NOT make: padlock hole — owner rejected it)
 (then the older list below, rewritten in the same mystery-hook style)
-25. How do glow sticks work? (chemical reaction, no heat)
-26. Why do we yawn? (theories still debated; contagious yawning)
-27. How does a fever help fight infection?
 28. What is déjà vu? (memory "familiarity" misfire — debated)
 29. How do vaccines train your immune system? (strictly factual, CDC/WHO sources)
+(suggested by Claude 2026-11-29 because the list was nearly empty — owner may reorder/delete)
+30. Why does your voice sound weird on a recording? (you hear yourself through your bones too)
+31. Why does helium make your voice squeaky? (sound travels faster in helium; your vocal cords don't change)
+32. How does a fridge keep things cold? (it moves heat out, back of the fridge is warm)
+33. Why does bread go stale, and why does toasting fix it? (starch re-crystallises, not just drying out)
+34. Why do mirrors flip left and right but not up and down? (they actually flip front-to-back)
+35. Why do your ears ring after a loud concert? (tiny hair cells overloaded; protect your ears — educational only)

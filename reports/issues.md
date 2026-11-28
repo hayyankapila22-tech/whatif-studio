@@ -280,3 +280,20 @@
 - Booked: TikTok + Instagram 12:00 / 15:30 / 19:00 in Buffer; YouTube in Buffer at 12:35 and 16:05 (yesterday's Buffer YouTube uploads were
   12:30 / 16:00); YouTube 19:00 via Metricool (444740269). The +5 min creep continues.
 - Topic backlog is getting short: after glow sticks, yawning, fever, déjà vu and vaccines the "Next up" list is empty — owner may want to add topics.
+
+## 2026-11-29 run (P18 glow sticks 12:00, P19 yawning 15:30, P20 fever 19:00)
+- All 3 slots were free (no 2026-11-29 rows, nothing in Buffer or Metricool for today). ready/queue.json empty → made 3 new paper episodes.
+- Retry check: no Buffer posts with status `error` in the last 2 days — nothing to retry. Yesterday's P15/P16/P17 all show `sent` (P17 YouTube via Metricool also live).
+- **music/quirky.mp3 is STILL missing** → P18–P20 use the Timeless fallback bed again. Owner: please add it with `git add -f howitworks/paper/music/quirky.mp3`.
+- paperkit.py: `label()` now auto-shrinks any label wider than 900 px (several long labels ran off the edges in the first stills). Labels that already fit are unchanged.
+- Props: wrong/unusable fetches — glow_stick (fractal), glow_sticks2 (butterfly), glowstick_c (dogs), glowstick_a MISS, test_tube (pipe), test_tube2 (hand holding a vial),
+  virus (icon sheet), virus2 (same icon sheet), thermostat (radiator valves), thermostat2 (smart-home icons), hot_water_bottle + water_bottle (both a glass jug),
+  oxygen_tank (cartoon man), oxygen_cylinder (firefighters — don't use), bandage (plasters), blanket (picnic cloth), quilt (bunk bed), boxing_glove (black silhouette, used).
+  Pixabay has no clean glow stick → made `glow_rings.png` (bright glowing rings cut out of glowstick_b by brightness) + a drawn paper glow stick with a glass vial for the mechanism.
+  P20 uses a drawn paper thermostat dial; oxygen in P19 is a paper "O2" cloud.
+- Cleaned yawning_cat.png (whiskers + stray specks made a white blob in the sticker border).
+- Voice job was killed (out of memory) while two renders + ASR ran at the same time → P20 TTS restarted alone. Don't run TTS, renders and faster-whisper together.
+- faster-whisper reinstalled; it fails on file paths with this PyAV (`metadata_errors`) → pass decoded numpy audio instead. All 18 lines ASR-clean on the first take (seed 11).
+- Lines silence-trimmed (`vo_N_raw.wav` kept); P19 voice atempo 1.04 (was 26.9 s). Lengths: P18 26.1 s, P19 26.0 s, P20 26.1 s; all have audio, 8.5–8.8 MB.
+- Booked: TikTok + Instagram 12:00 / 15:30 / 19:00 in Buffer; YouTube in Buffer at 12:40 and 16:10 (yesterday's were 12:35 / 16:05); YouTube 19:00 via Metricool (445709975).
+- Topic backlog: only déjà vu and vaccines were left → added 6 suggested topics (30–35) to TOPICS.md "Next up", marked as Claude suggestions for the owner to edit.
