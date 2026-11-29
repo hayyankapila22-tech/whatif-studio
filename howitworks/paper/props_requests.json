@@ -1022,5 +1022,52 @@
     "q": "water bottle plastic",
     "must": "bottle",
     "avoid": "people,man,woman,hand,beach"
+  },
+  {
+    "name": "syringe",
+    "q": "syringe vaccine",
+    "must": "syringe",
+    "avoid": "drugs,heroin",
+    "cutout": true
+  },
+  {
+    "name": "vaccine_vial",
+    "q": "vaccine vial",
+    "must": "vial",
+    "cutout": true
+  },
+  {
+    "name": "film_reel",
+    "q": "film reel",
+    "cutout": true
+  },
+  {
+    "name": "crystal_ball",
+    "q": "crystal ball",
+    "cutout": true
+  },
+  {
+    "name": "camera",
+    "q": "vintage camera",
+    "must": "camera",
+    "cutout": true
+  },
+  {
+    "name": "helium_tank",
+    "q": "helium tank balloons",
+    "must": "helium",
+    "cutout": true
+  },
+  {
+    "name": "tuba",
+    "q": "tuba",
+    "must": "tuba",
+    "cutout": true
+  },
+  {
+    "name": "party_balloons",
+    "q": "party balloons bunch",
+    "must": "balloon",
+    "cutout": true
   }
 ]
