@@ -1069,5 +1069,19 @@
     "q": "party balloons bunch",
     "must": "balloon",
     "cutout": true
+  },
+  {
+    "name": "tuba2",
+    "q": "tuba isolated",
+    "must": "tuba",
+    "avoid": "hand,person,man,woman,band,orchestra,player,musician",
+    "cutout": true
+  },
+  {
+    "name": "gas_cylinder",
+    "q": "gas cylinder",
+    "must": "cylinder",
+    "avoid": "man,worker,person",
+    "cutout": true
   }
 ]
