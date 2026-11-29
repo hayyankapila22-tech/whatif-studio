@@ -5,6 +5,9 @@ very visual, and backed by ≥ 3 sourceable facts. Health/body topics: education
 ingredients not brands. Debated science is presented as debated.
 
 ## Done
+- D06 How does helium make your voice squeaky? (DOCU; vocal cords don't change, sound ~3x faster in helium, mouth/throat echo shifts up -> high notes louder, heavy gas = deep, never from a tank: no oxygen) — built 2026-11-30, booked 2026-11-30 19:00
+- D05 How do vaccines train your immune system? (DOCU; wanted poster = harmless piece/copy of a germ, antibodies grab it, memory cells remember for years, real germ fought off faster, sore arm = training) — built 2026-11-30, booked 2026-11-30 15:30
+- D04 What is déjà vu? (DOCU; French for "already seen", ~2 in 3 people, nobody knows for sure, familiar feeling fires with no real memory, young/tired/stressed, lasts seconds) — built 2026-11-30, booked 2026-11-30 12:00
 - D03 (docu-collage; replaced the paper P20 before posting) Why does your body give itself a fever? (PAPER; not the illness but the body fighting back, brain thermostat turned up, shiver/feel cold while heating up, many germs hate heat + defender cells work faster; rest, water, doctor if very high) — built 2026-11-29, booked 2026-11-29 19:00
 - D02 (docu-collage; replaced the paper P19 before posting) Why do we yawn, and why is it so catching? (PAPER; oxygen idea = myth, nobody knows for sure, leading idea = cools the brain, tired/bored/waking up, contagious by seeing/hearing/reading) — built 2026-11-29, booked 2026-11-29 15:30
 - D01 (docu-collage; replaced the paper P18 before posting) How does a glow stick light up with no battery? (PAPER; glass vial inside another liquid, bend = snap + mix, light not heat, dye picks colour, freezer = longer but dimmer) — built 2026-11-29, booked 2026-11-29 12:00
@@ -55,12 +58,14 @@ moment itself (mystery close-up or a relatable "why does this happen?"), then si
 10. Why does metal spark in the microwave? (SAME topic as the finished HIW11 fork-in-the-microwave video — skipped; post HIW11 instead if the owner approves)
 (do NOT make: padlock hole — owner rejected it)
 (then the older list below, rewritten in the same mystery-hook style)
-28. What is déjà vu? (memory "familiarity" misfire — debated)
-29. How do vaccines train your immune system? (strictly factual, CDC/WHO sources)
 (suggested by Claude 2026-11-29 because the list was nearly empty — owner may reorder/delete)
-30. Why does your voice sound weird on a recording? (you hear yourself through your bones too)
-31. Why does helium make your voice squeaky? (sound travels faster in helium; your vocal cords don't change)
+30. Why does your voice sound weird on a recording? (SKIPPED 2026-11-30: same topic as HIW14 — only redo if the owner wants a docu version)
 32. How does a fridge keep things cold? (it moves heat out, back of the fridge is warm)
 33. Why does bread go stale, and why does toasting fix it? (starch re-crystallises, not just drying out)
 34. Why do mirrors flip left and right but not up and down? (they actually flip front-to-back)
 35. Why do your ears ring after a loud concert? (tiny hair cells overloaded; protect your ears — educational only)
+(suggested by Claude 2026-11-30 because only 4 topics were left — owner may reorder/delete)
+36. Why does ice float when most solids sink? (water expands as it freezes; lakes freeze top-down, fish survive under)
+37. How do cats always land on their feet? (twist the front half then the back, flexible spine, no collarbone lock)
+38. Why are soap bubbles always round? (the soap skin pulls as tight as it can; a sphere is the smallest skin for the air inside)
+39. How does a magnet stick to the fridge? (tiny magnetic regions in the steel line up; aluminium/wood won't work)

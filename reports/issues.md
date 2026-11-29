@@ -306,3 +306,17 @@
 - Updated RUNBOOK_HIW.md header, docu/README.md and the nightly scheduled task prompt: new episodes = D04, D05, … in the docu format.
 - Kit notes: headlines auto-fit to 840 px (the camera push-in adds ~6%); fonts are static instances of Google Fonts variable
   fonts (Libre Franklin, Playfair Display) made with fonttools; still uses the Timeless bed (quirky.mp3 still missing).
+
+## 2026-11-30 run (D04 déjà vu 12:00, D05 vaccines 15:30, D06 helium voice 19:00) — first nightly run in the docu-collage format
+- All 3 slots were free (no 2026-11-30 rows, nothing in Buffer or Metricool for today). ready/queue.json empty → made 3 new docu episodes.
+- Retry check: no Buffer posts with status `error` in the last 2 days — nothing to retry. D01/D02/D03 (2026-11-29) all show `sent`, incl. the D03 YouTube via Metricool.
+- Topic #30 (voice on recordings) skipped — same topic as HIW14. Took 28 déjà vu, 29 vaccines, 31 helium. Added suggestions 36–39 (only 32–35 were left).
+- Props: new OK — syringe, vaccine_vial (unused), film_reel (halftones into a blob, unused), crystal_ball, camera (strap-heavy crop, unused), tuba2.
+  Wrong/unusable — helium_tank (a bunch of foil balloons, no tank), tuba (cropped with a player's hand → tuba2 OK), gas_cylinder (branded soda-maker cylinder — don't use).
+  Halftoned balloon photos (party_balloons, helium_tank) don't read as balloons at all → D06 uses drawn flat balloons + a drawn "He" tank. Speedometer also unreadable as a halftone.
+- docukit note: skia here has no `PathEffect.MakeDash` → use `skia.DashPathEffect.Make([on, off], 0)`.
+- Voice: first takes of D04 and D05 were ~29 s → shortened lines 4–6 (D04) and 2–5 (D05) and regenerated; D06 script tightened before generating.
+  D04 atempo 1.05. All 18 final lines ASR-clean (seed 11, faster-whisper small; faster-whisper had to be reinstalled). Lines silence-trimmed (`vo_N_raw.wav` kept).
+  Lengths: D04 26.4 s, D05 25.3 s, D06 25.5 s; all have audio, 8.3–8.6 MB.
+- Booked: TikTok + Instagram 12:00 / 15:30 / 19:00 in Buffer; YouTube in Buffer at 12:45 and 16:15 (yesterday's were 12:40 / 16:10); YouTube 19:00 via Metricool (446714106).
+- music/quirky.mp3 still missing (docu format uses the Timeless bed anyway, per docu/README).
