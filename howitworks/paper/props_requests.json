@@ -1083,5 +1083,19 @@
     "must": "cylinder",
     "avoid": "man,worker,person",
     "cutout": true
+  },
+  {
+    "name": "milk_bottle",
+    "q": "milk bottle",
+    "must": "milk",
+    "avoid": "cow,woman,man,child",
+    "cutout": true
+  },
+  {
+    "name": "red_apple",
+    "q": "red apple isolated",
+    "must": "apple",
+    "avoid": "tree,basket,slice,cut",
+    "cutout": true
   }
 ]
