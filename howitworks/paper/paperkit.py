@@ -288,7 +288,7 @@ class Kit:
             r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True)
             return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy()
         MAXL = {'pop': 0.6, 'whoosh': 1.3, 'snip': 1.0, 'impact2': 2.0, 'impact1': 1.6, 'sparkle1': 1.6, 'sparkle2': 1.6, 'bubble': 1.8, 'splash1': 1.8, 'splash2': 1.8,
-                'swoosh1': 1.0, 'swoosh2': 1.0, 'swoosh3': 1.5, 'paper': 0.9, 'scratch1': 1.4, 'scratch2': 1.4, 'ding1': 1.8, 'ding2': 0.7}
+                'swoosh1': 1.0, 'swoosh2': 1.0, 'swoosh3': 1.5, 'paper': 0.9, 'scratch1': 1.4, 'scratch2': 1.4, 'ding1': 1.8, 'ding2': 0.7, 'riser': 1.3}
         def trim(a, ml):
             e = np.abs(a).max(1); thr = max(0.02, e.max() * 0.08); i = int(np.argmax(e > thr)); a = a[max(0, i - 200):][:int(ml * SR)].copy()
             f = min(len(a), int(0.08 * SR)); a[-f:] *= np.linspace(1, 0, f)[:, None]; return a / max(1e-6, np.abs(a).max())
@@ -297,11 +297,13 @@ class Kit:
         for st, vf in zip(s.S, s.voice_files):
             v = load(vf); v /= max(1e-6, np.abs(v).max()); a = int(st * SR); v = v[:max(0, N - a)]; voice[a:a + len(v)] += v * 0.95
         m = load(os.path.join(MUS, s.music + '.mp3'))
-        e = np.convolve(np.abs(m).mean(1), np.ones(SR) / SR, 'same'); st = max(0, int(np.argmax(e > 0.6 * e.max())) - SR // 2)   # skip a quiet intro
+        if getattr(s, 'music_start', None) is not None: st = int(s.music_start * SR)      # explicit offset (e.g. land the beat drop after the hook)
+        else:
+            e = np.convolve(np.abs(m).mean(1), np.ones(SR) / SR, 'same'); st = max(0, int(np.argmax(e > 0.6 * e.max())) - SR // 2)   # skip a quiet intro
         m = m[st:st + N]; m /= max(1e-6, np.abs(m).max())
         env = np.convolve((np.abs(voice).mean(1) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)) / (0.25 * SR), 'same')
-        gain = 0.42 - 0.24 * np.clip(env * 3, 0, 1); m *= gain[:len(m), None]
-        fi = int(0.3 * SR); m[:fi] *= np.linspace(0, 1, fi)[:, None]; fo = int(1.0 * SR); m[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        g0, g1 = getattr(s, 'music_gain', (0.42, 0.18)); gain = g0 - (g0 - g1) * np.clip(env * 3, 0, 1); m *= gain[:len(m), None]
+        fi = int(0.3 * SR); m[:fi] *= np.linspace(0, 1, fi)[:, None]; fo = int(getattr(s, 'music_fade', 1.0) * SR); m[-fo:] *= np.linspace(1, 0, fo)[:, None]
         out_a[:len(m)] += m
         for t, n, g in s.EV:
             if n not in cache: cache[n] = trim(load(os.path.join(SFX, n + '.mp3')), MAXL.get(n, 1.5))

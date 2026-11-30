@@ -1,3 +1,24 @@
+# ★★★★ OWNER DIRECTION 2026-11-30 — 1 SHORT A DAY, ELEVENLABS VOICE (overrides the cadence + voice notes below)
+- **Cadence: ONE Short a day at 18:00 Asia/Shanghai (+08:00)** on TikTok, Instagram AND YouTube, all three booked in Buffer
+  (`customScheduled`, `dueAt …T18:00:00+08:00`). 18:00 = Metricool's best-time peak for the account (10:00 is second).
+  With 1/day the Buffer YouTube cap (2 per 24 h) is no longer a problem; if Buffer ever refuses YouTube, book it in Metricool
+  (blogId 7912984) at 18:00 as described below. The 12:00 / 15:30 / 19:00 slots are retired (last used 2026-11-30).
+- **Voice: ElevenLabs "Mark - Natural Conversations"**, voice_id `UgBBYS2sOqTuMpoF3BR0`, model `eleven_v4`, ONE take
+  (`creative_generate_speech`, `generations_count: 1`). Never make extra takes or retry a generation unless the owner asks.
+  Cost ≈ 1 credit per character; plan = 39,428 credits/month → budget ≈ 600–750 credits per Short. Check
+  `account_get_usage` first; if fewer than ~1,500 credits are left, use Chatterbox (paper/tts_voice.py) and log it.
+  **Lock the script (lines.json) BEFORE generating**: fact-check, count words/chars, then generate the whole script as one prompt.
+  Download the mp3 with curl from the generation's content_url/master_url (elevenlabsusercontent.com is allowed), save as
+  `vo_full.mp3`, then `python3 ../../split_vo.py vo_full.mp3` (faster-whisper word timestamps → `vo_N.wav` per line +
+  `words.json`). Time every beat with `wt(line, word_index)` — see `docu/episodes/d07_fridge/episode.py` (the new reference).
+- **Length**: ~35–45 s, 8 lines / ~100–120 words, hook question first, payoff last. Visual quality first ("every Short must be good").
+- **Music**: Timeless instrumental baked in. Set `K.music_start` so the beat drop (≈16.05 s into the track) lands right after
+  the hook question; quiet bed `K.music_gain = (0.34, 0.15)`, ducks under the voice, `K.music_fade = 1.6`.
+  (Known risk: YouTube Content ID claims on Timeless — owner chose to keep it baked in.)
+- **SFX**: soft boom (`impact2`) at 0.0, whoosh on scene changes (`default_sfx`), chime (`ding1`) on the big number,
+  `riser` (paper/sfx/riser.mp3) 1.2 s before the payoff + `impact2` boom on it. All quieter than the voice.
+- Long-form videos stay on the free Chatterbox voice.
+
 # ★★★ OWNER DIRECTION 2026-11-29 — NEW FORMAT: DOCU-COLLAGE (Vox-inspired). Read `howitworks/docu/README.md` FIRST.
 It replaces the paper-cutout format for every NEW episode (ids D01, D02…, folders `howitworks/docu/episodes/dNN_slug`,
 media files `dNN-<slug>.mp4`). Voice, props fetcher, slots, ready/ queue, Buffer + Metricool booking, retries and logging

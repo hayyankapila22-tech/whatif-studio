@@ -320,3 +320,14 @@
   Lengths: D04 26.4 s, D05 25.3 s, D06 25.5 s; all have audio, 8.3–8.6 MB.
 - Booked: TikTok + Instagram 12:00 / 15:30 / 19:00 in Buffer; YouTube in Buffer at 12:45 and 16:15 (yesterday's were 12:40 / 16:10); YouTube 19:00 via Metricool (446714106).
 - music/quirky.mp3 still missing (docu format uses the Timeless bed anyway, per docu/README).
+
+## 2026-11-30 (evening, owner live) — NEW: 1 Short a day + ElevenLabs voice
+- Owner handoff: ElevenLabs connected (Starter, 39,428 credits/month), voice "Mark - Natural Conversations" (UgBBYS2sOqTuMpoF3BR0), eleven_v4, ONE take,
+  1 Short a day, Timeless baked in (owner's pick despite the YouTube Content ID risk). Owner: keep the docu-collage visuals; ignore the handoff's missing sections 3–4.
+- Daily slot = 18:00 Asia/Shanghai (Metricool best-time data: 18:00 is the top hour Mon–Fri, 10:00 second). All three channels via Buffer.
+- D07 fridge: script locked first (588 chars / 108 words), one take = 588 credits (account had 540 used before → ~1,128 used of 39,428). 36.0 s voice, ASR matched all 108 words.
+  New tooling: docu/split_vo.py (one take → vo_N.wav per line + words.json), wt(line, word) timing in d07 episode.py, paperkit mix now takes
+  K.music_start / K.music_gain / K.music_fade, new sfx/riser.mp3 (synthesised). Timeless beat drop (16.05 s in the track) lands 0.12 s after the hook question.
+- Props: halftoned fridge photos (fridge, freezer) and red_apple (a dripping candy apple) don't read → drawn flat fridge diagrams + banana. milk_bottle OK.
+- Updated RUNBOOK_HIW.md + docu/README.md (top section) and the nightly scheduled task prompt (1 Short a day at 18:00, ElevenLabs, d07 reference).
+- **The scheduled task has no ElevenLabs connector attached** (only Docs, Metricool, Buffer). Until the owner adds it, nightly runs fall back to Chatterbox.

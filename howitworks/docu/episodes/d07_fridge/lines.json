@@ -1,0 +1,15 @@
+{
+ "voice": "elevenlabs",
+ "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+ "model_id": "eleven_v4",
+ "lines": [
+  "How does your fridge actually keep your food cold?",
+  "Here's the twist: a fridge doesn't make cold at all. It moves heat out.",
+  "Inside the walls, a special liquid flows through thin pipes.",
+  "When it boils into a gas, it soaks up heat from your food, just like sweat cooling your skin.",
+  "Then the compressor squeezes that gas, and squeezing it makes it hot.",
+  "That heat escapes through coils on the back or sides, which is why they feel warm.",
+  "Round and round it goes, keeping the inside at four degrees Celsius or colder.",
+  "So leaving the door open won't cool your kitchen. It actually makes it warmer!"
+ ]
+}
