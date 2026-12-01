@@ -1,1101 +1,1129 @@
 [
-  {
-    "name": "onion",
-    "q": "onion isolated white",
-    "must": "onion",
-    "avoid": "rings,soup,salad,dish,garlic",
-    "cutout": true
-  },
-  {
-    "name": "onion_half",
-    "q": "onion cut half white",
-    "must": "onion",
-    "avoid": "rings,soup,salad,dish,garlic,chopped",
-    "cutout": true
-  },
-  {
-    "name": "knife",
-    "q": "kitchen knife"
-  },
-  {
-    "name": "goggles",
-    "q": "swimming goggles"
-  },
-  {
-    "name": "ice_cube",
-    "q": "ice cubes",
-    "must": "ice",
-    "avoid": "iceberg,glacier,drink,cocktail",
-    "cutout": true
-  },
-  {
-    "name": "rabbit",
-    "q": "rabbit"
-  },
-  {
-    "name": "tissues",
-    "q": "tissue box"
-  },
-  {
-    "name": "eye",
-    "q": "human eye",
-    "type": "photo",
-    "must": "eye"
-  },
-  {
-    "name": "fridge",
-    "q": "refrigerator",
-    "must": "refrigerator"
-  },
-  {
-    "name": "car",
-    "q": "red car isolated",
-    "must": "car",
-    "avoid": "toy,race",
-    "cutout": true
-  },
-  {
-    "name": "books",
-    "q": "stack of books",
-    "must": "books"
-  },
-  {
-    "name": "electric_fan",
-    "q": "electric fan",
-    "must": "fan",
-    "cutout": true
-  },
-  {
-    "name": "speedometer",
-    "q": "speedometer",
-    "must": "speedometer"
-  },
-  {
-    "name": "banana",
-    "q": "banana",
-    "must": "banana",
-    "avoid": "bunch,split,smoothie"
-  },
-  {
-    "name": "crayons",
-    "q": "crayons",
-    "must": "crayons"
-  },
-  {
-    "name": "calendar",
-    "q": "calendar",
-    "must": "calendar"
-  },
-  {
-    "name": "lion",
-    "q": "lion roaring",
-    "must": "lion",
-    "cutout": true
-  },
-  {
-    "name": "toothpaste",
-    "q": "toothpaste tube",
-    "must": "toothpaste",
-    "cutout": true
-  },
-  {
-    "name": "broom",
-    "q": "broom",
-    "must": "broom",
-    "cutout": true
-  },
-  {
-    "name": "sandwich",
-    "q": "sandwich",
-    "must": "sandwich"
-  },
-  {
-    "name": "clock",
-    "q": "alarm clock",
-    "must": "clock"
-  },
-  {
-    "name": "airplane",
-    "q": "passenger airplane flying",
-    "must": "airplane",
-    "avoid": "drawing,3d,model,toy,cartoon,wireframe",
-    "type": "photo",
-    "cutout": true
-  },
-  {
-    "name": "paper_plane",
-    "q": "paper airplane",
-    "must": "airplane",
-    "avoid": "torn,ripped"
-  },
-  {
-    "name": "plaster",
-    "q": "adhesive bandage",
-    "must": "bandage",
-    "avoid": "cat,animal"
-  },
-  {
-    "name": "burger",
-    "q": "hamburger isolated",
-    "must": "hamburger",
-    "avoid": "chef,figure,man,person",
-    "cutout": true
-  },
-  {
-    "name": "water_glass",
-    "q": "glass of water",
-    "must": "glass water",
-    "avoid": "wine,splash,pouring",
-    "type": "photo",
-    "cutout": true
-  },
-  {
-    "name": "vacuum",
-    "q": "vacuum cleaner isolated",
-    "must": "vacuum cleaner",
-    "avoid": "nozzle,robot",
-    "cutout": true
-  },
-  {
-    "name": "towel",
-    "q": "folded towel",
-    "must": "towel",
-    "cutout": true
-  },
-  {
-    "name": "empty_plate",
-    "q": "empty plate",
-    "must": "plate",
-    "avoid": "food,fork,knife",
-    "cutout": true
-  },
-  {
-    "name": "megaphone",
-    "q": "megaphone",
-    "must": "megaphone",
-    "avoid": "woman,man,person,people,girl,boy,protest",
-    "type": "illustration"
-  },
-  {
-    "name": "table",
-    "q": "coffee table",
-    "must": "table",
-    "avoid": "chair,set,food,clock,lamp",
-    "cutout": true
-  },
-  {
-    "name": "coffee_cup",
-    "q": "coffee cup",
-    "must": "coffee",
-    "avoid": "beans,people,woman,man,latte art",
-    "cutout": true
-  },
-  {
-    "name": "coffee_beans",
-    "q": "coffee beans",
-    "must": "coffee",
-    "avoid": "cup,people"
-  },
-  {
-    "name": "pillow",
-    "q": "white pillow isolated",
-    "must": "pillow",
-    "avoid": "bed,woman,man,girl,child,baby,sleeping,person,people,dog,cat",
-    "cutout": true,
-    "type": "photo"
-  },
-  {
-    "name": "battery",
-    "q": "battery",
-    "must": "battery",
-    "avoid": "car,phone"
-  },
-  {
-    "name": "alarm_clock",
-    "q": "alarm clock",
-    "must": "alarm",
-    "avoid": "woman,man,bed"
-  },
-  {
-    "name": "traffic_cone",
-    "q": "orange traffic cone",
-    "must": "traffic",
-    "avoid": "pine,pinecone,ice cream,people",
-    "cutout": true
-  },
-  {
-    "name": "padlock",
-    "q": "padlock",
-    "must": "padlock",
-    "avoid": "heart,love"
-  },
-  {
-    "name": "headphones",
-    "q": "headphones isolated white",
-    "must": "headphones",
-    "avoid": "woman,man,girl,boy,people,person,dj,sennheiser,sony,beats,logo",
-    "cutout": true,
-    "type": "photo"
-  },
-  {
-    "name": "microphone",
-    "q": "microphone",
-    "must": "microphone",
-    "avoid": "singer,woman,man,stage,people"
-  },
-  {
-    "name": "microchip",
-    "q": "microchip",
-    "must": "chip",
-    "avoid": "potato,poker,cookie"
-  },
-  {
-    "name": "parrot",
-    "q": "parrot",
-    "must": "parrot",
-    "avoid": "people"
-  },
-  {
-    "name": "train",
-    "q": "train locomotive",
-    "must": "train",
-    "avoid": "people,station"
-  },
-  {
-    "name": "microwave",
-    "q": "microwave appliance",
-    "must": "microwave",
-    "avoid": "people,woman,man,person,stove,cooker,interior,line art,drawing,sketch",
-    "cutout": true,
-    "type": "photo"
-  },
-  {
-    "name": "soup_bowl",
-    "q": "bowl of soup",
-    "must": "soup",
-    "avoid": "people,spoon"
-  },
-  {
-    "name": "spoon",
-    "q": "spoon",
-    "must": "spoon",
-    "avoid": "people,fork"
-  },
-  {
-    "name": "volcano",
-    "q": "volcano",
-    "must": "volcano",
-    "avoid": "people"
-  },
-  {
-    "name": "thermometer",
-    "q": "thermometer",
-    "must": "thermometer",
-    "avoid": "people,fever,child"
-  },
-  {
-    "name": "ruler",
-    "q": "wooden ruler",
-    "must": "ruler",
-    "avoid": "people,king,triangle,set square",
-    "cutout": true
-  },
-  {
-    "name": "pizza_slice",
-    "q": "pizza slice",
-    "must": "pizza",
-    "avoid": "people"
-  },
-  {
-    "name": "stopwatch",
-    "q": "stopwatch",
-    "must": "stopwatch",
-    "avoid": "people,runner"
-  },
-  {
-    "name": "sleeping_cat",
-    "q": "sleeping cat",
-    "must": "cat",
-    "avoid": "people,woman,man,person,dog",
-    "cutout": true
-  },
-  {
-    "name": "moon",
-    "q": "full moon",
-    "must": "moon",
-    "avoid": "people,landscape,tree,city"
-  },
-  {
-    "name": "microwave2",
-    "q": "microwave oven cartoon",
-    "must": "microwave",
-    "avoid": "people,line art,sketch,outline,icon",
-    "type": "vector"
-  },
-  {
-    "name": "mw_a",
-    "q": "microwave oven",
-    "must": "microwave",
-    "avoid": "people,woman,man,person,kitchen,cabinet,island,drawer,interior,line art,drawing",
-    "cutout": true,
-    "type": "photo"
-  },
-  {
-    "name": "mw_b",
-    "q": "retro microwave",
-    "must": "microwave",
-    "avoid": "people,woman,man,person,kitchen,interior",
-    "cutout": true
-  },
-  {
-    "name": "mw_c",
-    "q": "microwave oven appliance isolated",
-    "must": "microwave",
-    "avoid": "people,line art,sketch,outline",
-    "type": "illustration"
-  },
-  {
-    "name": "cat",
-    "q": "cat sitting isolated",
-    "must": "cat",
-    "avoid": "people,woman,man,person,dog,child",
-    "cutout": true
-  },
-  {
-    "name": "kitten",
-    "q": "kitten",
-    "must": "kitten",
-    "avoid": "people,woman,man,person,dog,child",
-    "cutout": true
-  },
-  {
-    "name": "heart",
-    "q": "red heart",
-    "must": "heart",
-    "avoid": "people,hands,woman,man,anatomy",
-    "type": "illustration"
-  },
-  {
-    "name": "yarn_ball",
-    "q": "ball of yarn",
-    "must": "yarn",
-    "avoid": "people,hands,woman,cat,needles",
-    "cutout": true
-  },
-  {
-    "name": "stethoscope",
-    "q": "stethoscope",
-    "must": "stethoscope",
-    "avoid": "people,doctor,woman,man,hands",
-    "cutout": true
-  },
-  {
-    "name": "balloon",
-    "q": "red balloon",
-    "must": "balloon",
-    "avoid": "people,child,hands,bunch,heart",
-    "cutout": true
-  },
-  {
-    "name": "soda_can",
-    "q": "soda can",
-    "must": "can",
-    "avoid": "people,hands,trash,crushed",
-    "cutout": true
-  },
-  {
-    "name": "door",
-    "q": "wooden door",
-    "must": "door",
-    "avoid": "people,house,building,wall,window",
-    "cutout": true
-  },
-  {
-    "name": "smartphone",
-    "q": "smartphone",
-    "must": "smartphone",
-    "avoid": "people,hands,hand,woman,man,holding",
-    "cutout": true
-  },
-  {
-    "name": "gloves",
-    "q": "winter gloves",
-    "must": "gloves",
-    "avoid": "people,hands,woman,man,medical,latex,boxing",
-    "cutout": true
-  },
-  {
-    "name": "sausage",
-    "q": "sausage",
-    "must": "sausage",
-    "avoid": "people,plate,grill,bread,hot dog,soup,dish",
-    "cutout": true
-  },
-  {
-    "name": "baby_bottle",
-    "q": "baby bottle",
-    "must": "bottle",
-    "avoid": "people,baby,child,hands,woman",
-    "cutout": true
-  },
-  {
-    "name": "lungs",
-    "q": "human lungs",
-    "must": "lungs",
-    "type": "illustration",
-    "avoid": "x-ray,cancer,smoking,cigarette"
-  },
-  {
-    "name": "heart2",
-    "q": "red heart",
-    "must": "heart",
-    "avoid": "people,hands,hand,woman,man,anatomy,pattern,tree",
-    "cutout": true
-  },
-  {
-    "name": "balloon2",
-    "q": "red balloon",
-    "must": "balloon",
-    "avoid": "dog,animal,twisted,people,child,hands,bunch,heart,balloons",
-    "cutout": true
-  },
-  {
-    "name": "fizzy_glass",
-    "q": "glass of cola ice",
-    "must": "cola",
-    "avoid": "coca,logo,brand,can,bottle,people,hand",
-    "cutout": true
-  },
-  {
-    "name": "can2",
-    "q": "aluminum can",
-    "must": "can",
-    "avoid": "coca,cola,pepsi,logo,brand,people,hand,crushed,trash,paint,food",
-    "cutout": true
-  },
-  {
-    "name": "phone2",
-    "q": "smartphone blank screen",
-    "must": "smartphone",
-    "avoid": "hands,hand,finger,people,woman,man,holding",
-    "cutout": true
-  },
-  {
-    "name": "sausage2",
-    "q": "sausage isolated",
-    "must": "sausage",
-    "avoid": "plate,flower,herbs,people,bread,dish,grill",
-    "cutout": true
-  },
-  {
-    "name": "lungs2",
-    "q": "lungs cartoon",
-    "must": "lungs",
-    "avoid": "people,figures,x-ray,cancer,smoking,cigarette",
-    "type": "illustration"
-  },
-  {
-    "name": "stethoscope2",
-    "q": "stethoscope isolated",
-    "must": "stethoscope",
-    "avoid": "people,doctor,woman,man,hands,heart",
-    "cutout": true
-  },
-  {
-    "name": "firefly",
-    "q": "firefly insect",
-    "must": "firefly",
-    "avoid": "people,woman,man,jar,night city",
-    "cutout": true
-  },
-  {
-    "name": "glass_jar",
-    "q": "empty glass jar",
-    "must": "jar",
-    "avoid": "people,hands,food,jam,honey",
-    "cutout": true
-  },
-  {
-    "name": "flashlight",
-    "q": "flashlight",
-    "must": "flashlight",
-    "avoid": "people,hands,man,woman",
-    "cutout": true
-  },
-  {
-    "name": "sun",
-    "q": "sun",
-    "type": "illustration",
-    "must": "sun",
-    "avoid": "people,beach,woman,man,face"
-  },
-  {
-    "name": "earth",
-    "q": "planet earth globe",
-    "must": "earth",
-    "avoid": "people,hands,map"
-  },
-  {
-    "name": "mars",
-    "q": "planet mars",
-    "must": "mars",
-    "avoid": "people,rover,astronaut"
-  },
-  {
-    "name": "prism",
-    "q": "glass prism",
-    "must": "prism",
-    "avoid": "people,hands"
-  },
-  {
-    "name": "sunglasses",
-    "q": "sunglasses",
-    "must": "sunglasses",
-    "avoid": "people,woman,man,face,girl",
-    "cutout": true
-  },
-  {
-    "name": "salt_shaker",
-    "q": "salt shaker",
-    "must": "salt",
-    "avoid": "people,hands,pepper,food,table",
-    "cutout": true
-  },
-  {
-    "name": "snowplow",
-    "q": "snow plow truck",
-    "must": "snow",
-    "avoid": "people,man,woman"
-  },
-  {
-    "name": "snowflake",
-    "q": "snowflake",
-    "must": "snowflake",
-    "avoid": "people,christmas tree,woman"
-  },
-  {
-    "name": "shovel",
-    "q": "snow shovel",
-    "must": "shovel",
-    "avoid": "people,man,woman,hands",
-    "cutout": true
-  },
-  {
-    "name": "mars2",
-    "q": "mars planet",
-    "type": "illustration",
-    "must": "mars",
-    "avoid": "rover,robot,vehicle,people,astronaut"
-  },
-  {
-    "name": "sunglasses2",
-    "q": "sunglasses isolated",
-    "must": "sunglasses",
-    "avoid": "people,woman,man,face,girl,boy,model"
-  },
-  {
-    "name": "truck",
-    "q": "truck isolated",
-    "must": "truck",
-    "avoid": "people,man,woman,toy",
-    "cutout": true
-  },
-  {
-    "name": "sand_pile",
-    "q": "pile of sand",
-    "must": "sand",
-    "avoid": "people,beach,sea,children,castle"
-  },
-  {
-    "name": "street_lamp",
-    "q": "street lamp",
-    "must": "lamp",
-    "avoid": "people,city,night,road,woman,man",
-    "cutout": true
-  },
-  {
-    "name": "snowman",
-    "q": "snowman",
-    "must": "snowman",
-    "avoid": "people,children,woman,man"
-  },
-  {
-    "name": "bulb2",
-    "q": "light bulb",
-    "type": "illustration",
-    "must": "bulb",
-    "avoid": "people,idea,brain,hand,woman,man,head"
-  },
-  {
-    "name": "bulb3",
-    "q": "incandescent light bulb glowing isolated",
-    "must": "bulb",
-    "avoid": "people,hand,woman,man,head"
-  },
-  {
-    "name": "popcorn",
-    "q": "popcorn bowl",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "popcorn_pile",
-    "q": "popcorn isolated",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,bowl,cinema,movie"
-  },
-  {
-    "name": "corn_kernels",
-    "q": "corn kernels",
-    "must": "corn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "corn_cob",
-    "q": "corn cob",
-    "must": "corn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,field"
-  },
-  {
-    "name": "cooking_pot",
-    "q": "cooking pot",
-    "must": "pot",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,plant,flower",
-    "cutout": true
-  },
-  {
-    "name": "mason_jar",
-    "q": "mason jar",
-    "must": "jar",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,flower,candle"
-  },
-  {
-    "name": "flame",
-    "q": "fire flame",
-    "must": "fire",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "human_heart",
-    "q": "human heart anatomy",
-    "type": "illustration",
-    "must": "heart",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,love,valentine"
-  },
-  {
-    "name": "drum",
-    "q": "drum",
-    "must": "drum",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,kit,band,concert"
-  },
-  {
-    "name": "sneakers",
-    "q": "running shoes",
-    "must": "shoe",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,feet,legs"
-  },
-  {
-    "name": "sunscreen",
-    "q": "sunscreen bottle",
-    "must": "sun",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,body,skin,back,beach",
-    "cutout": true
-  },
-  {
-    "name": "beach_ball",
-    "q": "beach ball",
-    "must": "ball",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "beach_umbrella",
-    "q": "beach umbrella",
-    "must": "umbrella",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,sea,chair"
-  },
-  {
-    "name": "sun_hat",
-    "q": "straw hat",
-    "must": "hat",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "swim_ring",
-    "q": "swim ring",
-    "must": "ring",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,pool,water"
-  },
-  {
-    "name": "popcorn_bowl",
-    "q": "popcorn bowl red",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,glass",
-    "cutout": true
-  },
-  {
-    "name": "popcorn_kernel",
-    "q": "popcorn kernels",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl"
-  },
-  {
-    "name": "popcorn_kernel2",
-    "q": "dried corn kernels",
-    "must": "corn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,cob,field"
-  },
-  {
-    "name": "saucepan",
-    "q": "saucepan",
-    "must": "pan",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,food,vegetables,potatoes",
-    "cutout": true
-  },
-  {
-    "name": "pot2",
-    "q": "cooking pot isolated",
-    "type": "illustration",
-    "must": "pot",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,plant,flower"
-  },
-  {
-    "name": "flame2",
-    "q": "flame",
-    "type": "illustration",
-    "must": "flame",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,candle"
-  },
-  {
-    "name": "human_heart2",
-    "q": "anatomical heart",
-    "must": "heart",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,love,valentine,rainbow,colorful"
-  },
-  {
-    "name": "human_heart3",
-    "q": "human heart",
-    "type": "illustration",
-    "must": "heart",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,love,valentine,rainbow,colorful,abstract"
-  },
-  {
-    "name": "sunscreen2",
-    "q": "sun cream bottle",
-    "must": "cream",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,body,skin,back,beach,woman",
-    "cutout": true
-  },
-  {
-    "name": "lotion",
-    "q": "lotion bottle",
-    "must": "bottle",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,body,skin",
-    "cutout": true
-  },
-  {
-    "name": "beach_ball2",
-    "q": "inflatable beach ball",
-    "must": "beach",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,soccer,football"
-  },
-  {
-    "name": "sun_hat2",
-    "q": "sun hat",
-    "must": "hat",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,collection,set",
-    "cutout": true
-  },
-  {
-    "name": "lifebuoy",
-    "q": "lifebuoy",
-    "must": "lifebuoy",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "swim_ring2",
-    "q": "inflatable ring",
-    "must": "inflatable",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "sweat_drop",
-    "q": "water drop",
-    "type": "illustration",
-    "must": "drop",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
-  },
-  {
-    "name": "kernel_a",
-    "q": "unpopped popcorn",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass"
-  },
-  {
-    "name": "kernel_b",
-    "q": "maize grains",
-    "must": "maize",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,cob,field,plant"
-  },
-  {
-    "name": "popped_one",
-    "q": "single popcorn",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box"
-  },
-  {
-    "name": "popped_two",
-    "q": "popcorn white background",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box,bucket,cinema"
-  },
-  {
-    "name": "popped_three",
-    "q": "popcorn",
-    "type": "illustration",
-    "must": "popcorn",
-    "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box,bucket,cinema,bag"
-  },
-  {
-    "name": "glow_stick",
-    "q": "glow stick",
-    "must": "glow"
-  },
-  {
-    "name": "glow_sticks2",
-    "q": "glowsticks neon",
-    "must": "glow",
-    "avoid": "people,man,woman,girl,boy,party,crowd"
-  },
-  {
-    "name": "test_tube",
-    "q": "test tube",
-    "must": "tube",
-    "avoid": "people,hand,hands,scientist,woman,man"
-  },
-  {
-    "name": "freezer",
-    "q": "freezer",
-    "must": "freezer"
-  },
-  {
-    "name": "yawning_cat",
-    "q": "cat yawning",
-    "must": "yawn",
-    "cutout": true
-  },
-  {
-    "name": "yawning_dog",
-    "q": "dog yawning",
-    "must": "yawn",
-    "cutout": true
-  },
-  {
-    "name": "bed",
-    "q": "bed",
-    "must": "bed",
-    "avoid": "people,man,woman,girl,boy,flower,garden,river"
-  },
-  {
-    "name": "oxygen_tank",
-    "q": "oxygen tank",
-    "must": "oxygen"
-  },
-  {
-    "name": "virus",
-    "q": "virus",
-    "type": "illustration",
-    "must": "virus",
-    "avoid": "people,man,woman,mask,map,earth,text"
-  },
-  {
-    "name": "bacteria",
-    "q": "bacteria",
-    "type": "illustration",
-    "must": "bacteria",
-    "avoid": "people,man,woman,text"
-  },
-  {
-    "name": "blanket",
-    "q": "blanket",
-    "must": "blanket",
-    "avoid": "people,man,woman,girl,boy,baby,child,dog,cat"
-  },
-  {
-    "name": "hot_water_bottle",
-    "q": "hot water bottle",
-    "must": "bottle"
-  },
-  {
-    "name": "thermostat",
-    "q": "thermostat",
-    "must": "thermostat"
-  },
-  {
-    "name": "bandage",
-    "q": "medical bandage",
-    "must": "bandage"
-  },
-  {
-    "name": "glowstick_a",
-    "q": "glowstick",
-    "must": "glowstick"
-  },
-  {
-    "name": "glowstick_b",
-    "q": "glow sticks",
-    "must": "glow stick",
-    "cutout": true,
-    "avoid": "people,man,woman,girl,boy,crowd,butterfly,fractal"
-  },
-  {
-    "name": "glowstick_c",
-    "q": "light stick neon",
-    "type": "vector",
-    "must": "stick",
-    "avoid": "people,man,woman,hockey,golf"
-  },
-  {
-    "name": "test_tube2",
-    "q": "test tube laboratory",
-    "must": "test tube",
-    "avoid": "pipe,people,hand,hands,man,woman",
-    "cutout": true
-  },
-  {
-    "name": "flask",
-    "q": "chemistry flask",
-    "must": "flask",
-    "avoid": "people,hand,man,woman,whiskey,hip"
-  },
-  {
-    "name": "germ",
-    "q": "germ cartoon",
-    "type": "illustration",
-    "must": "germ",
-    "avoid": "people,man,woman,hand,hands,soap"
-  },
-  {
-    "name": "virus2",
-    "q": "coronavirus",
-    "type": "illustration",
-    "must": "virus",
-    "avoid": "people,man,woman,mask,icon,icons,map,text,earth,globe"
-  },
-  {
-    "name": "thermostat2",
-    "q": "thermostat dial",
-    "must": "thermostat",
-    "avoid": "radiator,valve"
-  },
-  {
-    "name": "hot_water_bottle2",
-    "q": "hot water bottle rubber",
-    "must": "hot water bottle"
-  },
-  {
-    "name": "oxygen_cylinder",
-    "q": "oxygen cylinder",
-    "must": "oxygen",
-    "avoid": "people,man,woman,patient,hospital"
-  },
-  {
-    "name": "quilt",
-    "q": "folded blanket",
-    "must": "blanket",
-    "avoid": "people,man,woman,baby,child,dog,cat,picnic"
-  },
-  {
-    "name": "boxing_glove",
-    "q": "boxing glove",
-    "must": "boxing glove",
-    "avoid": "people,man,woman,boxer,fight,ring"
-  },
-  {
-    "name": "shield",
-    "q": "shield",
-    "type": "illustration",
-    "must": "shield",
-    "avoid": "people,man,woman,knight,warrior,text"
-  },
-  {
-    "name": "water_bottle",
-    "q": "water bottle plastic",
-    "must": "bottle",
-    "avoid": "people,man,woman,hand,beach"
-  },
-  {
-    "name": "syringe",
-    "q": "syringe vaccine",
-    "must": "syringe",
-    "avoid": "drugs,heroin",
-    "cutout": true
-  },
-  {
-    "name": "vaccine_vial",
-    "q": "vaccine vial",
-    "must": "vial",
-    "cutout": true
-  },
-  {
-    "name": "film_reel",
-    "q": "film reel",
-    "cutout": true
-  },
-  {
-    "name": "crystal_ball",
-    "q": "crystal ball",
-    "cutout": true
-  },
-  {
-    "name": "camera",
-    "q": "vintage camera",
-    "must": "camera",
-    "cutout": true
-  },
-  {
-    "name": "helium_tank",
-    "q": "helium tank balloons",
-    "must": "helium",
-    "cutout": true
-  },
-  {
-    "name": "tuba",
-    "q": "tuba",
-    "must": "tuba",
-    "cutout": true
-  },
-  {
-    "name": "party_balloons",
-    "q": "party balloons bunch",
-    "must": "balloon",
-    "cutout": true
-  },
-  {
-    "name": "tuba2",
-    "q": "tuba isolated",
-    "must": "tuba",
-    "avoid": "hand,person,man,woman,band,orchestra,player,musician",
-    "cutout": true
-  },
-  {
-    "name": "gas_cylinder",
-    "q": "gas cylinder",
-    "must": "cylinder",
-    "avoid": "man,worker,person",
-    "cutout": true
-  },
-  {
-    "name": "milk_bottle",
-    "q": "milk bottle",
-    "must": "milk",
-    "avoid": "cow,woman,man,child",
-    "cutout": true
-  },
-  {
-    "name": "red_apple",
-    "q": "red apple isolated",
-    "must": "apple",
-    "avoid": "tree,basket,slice,cut",
-    "cutout": true
-  }
+ {
+  "name": "onion",
+  "q": "onion isolated white",
+  "must": "onion",
+  "avoid": "rings,soup,salad,dish,garlic",
+  "cutout": true
+ },
+ {
+  "name": "onion_half",
+  "q": "onion cut half white",
+  "must": "onion",
+  "avoid": "rings,soup,salad,dish,garlic,chopped",
+  "cutout": true
+ },
+ {
+  "name": "knife",
+  "q": "kitchen knife"
+ },
+ {
+  "name": "goggles",
+  "q": "swimming goggles"
+ },
+ {
+  "name": "ice_cube",
+  "q": "ice cubes",
+  "must": "ice",
+  "avoid": "iceberg,glacier,drink,cocktail",
+  "cutout": true
+ },
+ {
+  "name": "rabbit",
+  "q": "rabbit"
+ },
+ {
+  "name": "tissues",
+  "q": "tissue box"
+ },
+ {
+  "name": "eye",
+  "q": "human eye",
+  "type": "photo",
+  "must": "eye"
+ },
+ {
+  "name": "fridge",
+  "q": "refrigerator",
+  "must": "refrigerator"
+ },
+ {
+  "name": "car",
+  "q": "red car isolated",
+  "must": "car",
+  "avoid": "toy,race",
+  "cutout": true
+ },
+ {
+  "name": "books",
+  "q": "stack of books",
+  "must": "books"
+ },
+ {
+  "name": "electric_fan",
+  "q": "electric fan",
+  "must": "fan",
+  "cutout": true
+ },
+ {
+  "name": "speedometer",
+  "q": "speedometer",
+  "must": "speedometer"
+ },
+ {
+  "name": "banana",
+  "q": "banana",
+  "must": "banana",
+  "avoid": "bunch,split,smoothie"
+ },
+ {
+  "name": "crayons",
+  "q": "crayons",
+  "must": "crayons"
+ },
+ {
+  "name": "calendar",
+  "q": "calendar",
+  "must": "calendar"
+ },
+ {
+  "name": "lion",
+  "q": "lion roaring",
+  "must": "lion",
+  "cutout": true
+ },
+ {
+  "name": "toothpaste",
+  "q": "toothpaste tube",
+  "must": "toothpaste",
+  "cutout": true
+ },
+ {
+  "name": "broom",
+  "q": "broom",
+  "must": "broom",
+  "cutout": true
+ },
+ {
+  "name": "sandwich",
+  "q": "sandwich",
+  "must": "sandwich"
+ },
+ {
+  "name": "clock",
+  "q": "alarm clock",
+  "must": "clock"
+ },
+ {
+  "name": "airplane",
+  "q": "passenger airplane flying",
+  "must": "airplane",
+  "avoid": "drawing,3d,model,toy,cartoon,wireframe",
+  "type": "photo",
+  "cutout": true
+ },
+ {
+  "name": "paper_plane",
+  "q": "paper airplane",
+  "must": "airplane",
+  "avoid": "torn,ripped"
+ },
+ {
+  "name": "plaster",
+  "q": "adhesive bandage",
+  "must": "bandage",
+  "avoid": "cat,animal"
+ },
+ {
+  "name": "burger",
+  "q": "hamburger isolated",
+  "must": "hamburger",
+  "avoid": "chef,figure,man,person",
+  "cutout": true
+ },
+ {
+  "name": "water_glass",
+  "q": "glass of water",
+  "must": "glass water",
+  "avoid": "wine,splash,pouring",
+  "type": "photo",
+  "cutout": true
+ },
+ {
+  "name": "vacuum",
+  "q": "vacuum cleaner isolated",
+  "must": "vacuum cleaner",
+  "avoid": "nozzle,robot",
+  "cutout": true
+ },
+ {
+  "name": "towel",
+  "q": "folded towel",
+  "must": "towel",
+  "cutout": true
+ },
+ {
+  "name": "empty_plate",
+  "q": "empty plate",
+  "must": "plate",
+  "avoid": "food,fork,knife",
+  "cutout": true
+ },
+ {
+  "name": "megaphone",
+  "q": "megaphone",
+  "must": "megaphone",
+  "avoid": "woman,man,person,people,girl,boy,protest",
+  "type": "illustration"
+ },
+ {
+  "name": "table",
+  "q": "coffee table",
+  "must": "table",
+  "avoid": "chair,set,food,clock,lamp",
+  "cutout": true
+ },
+ {
+  "name": "coffee_cup",
+  "q": "coffee cup",
+  "must": "coffee",
+  "avoid": "beans,people,woman,man,latte art",
+  "cutout": true
+ },
+ {
+  "name": "coffee_beans",
+  "q": "coffee beans",
+  "must": "coffee",
+  "avoid": "cup,people"
+ },
+ {
+  "name": "pillow",
+  "q": "white pillow isolated",
+  "must": "pillow",
+  "avoid": "bed,woman,man,girl,child,baby,sleeping,person,people,dog,cat",
+  "cutout": true,
+  "type": "photo"
+ },
+ {
+  "name": "battery",
+  "q": "battery",
+  "must": "battery",
+  "avoid": "car,phone"
+ },
+ {
+  "name": "alarm_clock",
+  "q": "alarm clock",
+  "must": "alarm",
+  "avoid": "woman,man,bed"
+ },
+ {
+  "name": "traffic_cone",
+  "q": "orange traffic cone",
+  "must": "traffic",
+  "avoid": "pine,pinecone,ice cream,people",
+  "cutout": true
+ },
+ {
+  "name": "padlock",
+  "q": "padlock",
+  "must": "padlock",
+  "avoid": "heart,love"
+ },
+ {
+  "name": "headphones",
+  "q": "headphones isolated white",
+  "must": "headphones",
+  "avoid": "woman,man,girl,boy,people,person,dj,sennheiser,sony,beats,logo",
+  "cutout": true,
+  "type": "photo"
+ },
+ {
+  "name": "microphone",
+  "q": "microphone",
+  "must": "microphone",
+  "avoid": "singer,woman,man,stage,people"
+ },
+ {
+  "name": "microchip",
+  "q": "microchip",
+  "must": "chip",
+  "avoid": "potato,poker,cookie"
+ },
+ {
+  "name": "parrot",
+  "q": "parrot",
+  "must": "parrot",
+  "avoid": "people"
+ },
+ {
+  "name": "train",
+  "q": "train locomotive",
+  "must": "train",
+  "avoid": "people,station"
+ },
+ {
+  "name": "microwave",
+  "q": "microwave appliance",
+  "must": "microwave",
+  "avoid": "people,woman,man,person,stove,cooker,interior,line art,drawing,sketch",
+  "cutout": true,
+  "type": "photo"
+ },
+ {
+  "name": "soup_bowl",
+  "q": "bowl of soup",
+  "must": "soup",
+  "avoid": "people,spoon"
+ },
+ {
+  "name": "spoon",
+  "q": "spoon",
+  "must": "spoon",
+  "avoid": "people,fork"
+ },
+ {
+  "name": "volcano",
+  "q": "volcano",
+  "must": "volcano",
+  "avoid": "people"
+ },
+ {
+  "name": "thermometer",
+  "q": "thermometer",
+  "must": "thermometer",
+  "avoid": "people,fever,child"
+ },
+ {
+  "name": "ruler",
+  "q": "wooden ruler",
+  "must": "ruler",
+  "avoid": "people,king,triangle,set square",
+  "cutout": true
+ },
+ {
+  "name": "pizza_slice",
+  "q": "pizza slice",
+  "must": "pizza",
+  "avoid": "people"
+ },
+ {
+  "name": "stopwatch",
+  "q": "stopwatch",
+  "must": "stopwatch",
+  "avoid": "people,runner"
+ },
+ {
+  "name": "sleeping_cat",
+  "q": "sleeping cat",
+  "must": "cat",
+  "avoid": "people,woman,man,person,dog",
+  "cutout": true
+ },
+ {
+  "name": "moon",
+  "q": "full moon",
+  "must": "moon",
+  "avoid": "people,landscape,tree,city"
+ },
+ {
+  "name": "microwave2",
+  "q": "microwave oven cartoon",
+  "must": "microwave",
+  "avoid": "people,line art,sketch,outline,icon",
+  "type": "vector"
+ },
+ {
+  "name": "mw_a",
+  "q": "microwave oven",
+  "must": "microwave",
+  "avoid": "people,woman,man,person,kitchen,cabinet,island,drawer,interior,line art,drawing",
+  "cutout": true,
+  "type": "photo"
+ },
+ {
+  "name": "mw_b",
+  "q": "retro microwave",
+  "must": "microwave",
+  "avoid": "people,woman,man,person,kitchen,interior",
+  "cutout": true
+ },
+ {
+  "name": "mw_c",
+  "q": "microwave oven appliance isolated",
+  "must": "microwave",
+  "avoid": "people,line art,sketch,outline",
+  "type": "illustration"
+ },
+ {
+  "name": "cat",
+  "q": "cat sitting isolated",
+  "must": "cat",
+  "avoid": "people,woman,man,person,dog,child",
+  "cutout": true
+ },
+ {
+  "name": "kitten",
+  "q": "kitten",
+  "must": "kitten",
+  "avoid": "people,woman,man,person,dog,child",
+  "cutout": true
+ },
+ {
+  "name": "heart",
+  "q": "red heart",
+  "must": "heart",
+  "avoid": "people,hands,woman,man,anatomy",
+  "type": "illustration"
+ },
+ {
+  "name": "yarn_ball",
+  "q": "ball of yarn",
+  "must": "yarn",
+  "avoid": "people,hands,woman,cat,needles",
+  "cutout": true
+ },
+ {
+  "name": "stethoscope",
+  "q": "stethoscope",
+  "must": "stethoscope",
+  "avoid": "people,doctor,woman,man,hands",
+  "cutout": true
+ },
+ {
+  "name": "balloon",
+  "q": "red balloon",
+  "must": "balloon",
+  "avoid": "people,child,hands,bunch,heart",
+  "cutout": true
+ },
+ {
+  "name": "soda_can",
+  "q": "soda can",
+  "must": "can",
+  "avoid": "people,hands,trash,crushed",
+  "cutout": true
+ },
+ {
+  "name": "door",
+  "q": "wooden door",
+  "must": "door",
+  "avoid": "people,house,building,wall,window",
+  "cutout": true
+ },
+ {
+  "name": "smartphone",
+  "q": "smartphone",
+  "must": "smartphone",
+  "avoid": "people,hands,hand,woman,man,holding",
+  "cutout": true
+ },
+ {
+  "name": "gloves",
+  "q": "winter gloves",
+  "must": "gloves",
+  "avoid": "people,hands,woman,man,medical,latex,boxing",
+  "cutout": true
+ },
+ {
+  "name": "sausage",
+  "q": "sausage",
+  "must": "sausage",
+  "avoid": "people,plate,grill,bread,hot dog,soup,dish",
+  "cutout": true
+ },
+ {
+  "name": "baby_bottle",
+  "q": "baby bottle",
+  "must": "bottle",
+  "avoid": "people,baby,child,hands,woman",
+  "cutout": true
+ },
+ {
+  "name": "lungs",
+  "q": "human lungs",
+  "must": "lungs",
+  "type": "illustration",
+  "avoid": "x-ray,cancer,smoking,cigarette"
+ },
+ {
+  "name": "heart2",
+  "q": "red heart",
+  "must": "heart",
+  "avoid": "people,hands,hand,woman,man,anatomy,pattern,tree",
+  "cutout": true
+ },
+ {
+  "name": "balloon2",
+  "q": "red balloon",
+  "must": "balloon",
+  "avoid": "dog,animal,twisted,people,child,hands,bunch,heart,balloons",
+  "cutout": true
+ },
+ {
+  "name": "fizzy_glass",
+  "q": "glass of cola ice",
+  "must": "cola",
+  "avoid": "coca,logo,brand,can,bottle,people,hand",
+  "cutout": true
+ },
+ {
+  "name": "can2",
+  "q": "aluminum can",
+  "must": "can",
+  "avoid": "coca,cola,pepsi,logo,brand,people,hand,crushed,trash,paint,food",
+  "cutout": true
+ },
+ {
+  "name": "phone2",
+  "q": "smartphone blank screen",
+  "must": "smartphone",
+  "avoid": "hands,hand,finger,people,woman,man,holding",
+  "cutout": true
+ },
+ {
+  "name": "sausage2",
+  "q": "sausage isolated",
+  "must": "sausage",
+  "avoid": "plate,flower,herbs,people,bread,dish,grill",
+  "cutout": true
+ },
+ {
+  "name": "lungs2",
+  "q": "lungs cartoon",
+  "must": "lungs",
+  "avoid": "people,figures,x-ray,cancer,smoking,cigarette",
+  "type": "illustration"
+ },
+ {
+  "name": "stethoscope2",
+  "q": "stethoscope isolated",
+  "must": "stethoscope",
+  "avoid": "people,doctor,woman,man,hands,heart",
+  "cutout": true
+ },
+ {
+  "name": "firefly",
+  "q": "firefly insect",
+  "must": "firefly",
+  "avoid": "people,woman,man,jar,night city",
+  "cutout": true
+ },
+ {
+  "name": "glass_jar",
+  "q": "empty glass jar",
+  "must": "jar",
+  "avoid": "people,hands,food,jam,honey",
+  "cutout": true
+ },
+ {
+  "name": "flashlight",
+  "q": "flashlight",
+  "must": "flashlight",
+  "avoid": "people,hands,man,woman",
+  "cutout": true
+ },
+ {
+  "name": "sun",
+  "q": "sun",
+  "type": "illustration",
+  "must": "sun",
+  "avoid": "people,beach,woman,man,face"
+ },
+ {
+  "name": "earth",
+  "q": "planet earth globe",
+  "must": "earth",
+  "avoid": "people,hands,map"
+ },
+ {
+  "name": "mars",
+  "q": "planet mars",
+  "must": "mars",
+  "avoid": "people,rover,astronaut"
+ },
+ {
+  "name": "prism",
+  "q": "glass prism",
+  "must": "prism",
+  "avoid": "people,hands"
+ },
+ {
+  "name": "sunglasses",
+  "q": "sunglasses",
+  "must": "sunglasses",
+  "avoid": "people,woman,man,face,girl",
+  "cutout": true
+ },
+ {
+  "name": "salt_shaker",
+  "q": "salt shaker",
+  "must": "salt",
+  "avoid": "people,hands,pepper,food,table",
+  "cutout": true
+ },
+ {
+  "name": "snowplow",
+  "q": "snow plow truck",
+  "must": "snow",
+  "avoid": "people,man,woman"
+ },
+ {
+  "name": "snowflake",
+  "q": "snowflake",
+  "must": "snowflake",
+  "avoid": "people,christmas tree,woman"
+ },
+ {
+  "name": "shovel",
+  "q": "snow shovel",
+  "must": "shovel",
+  "avoid": "people,man,woman,hands",
+  "cutout": true
+ },
+ {
+  "name": "mars2",
+  "q": "mars planet",
+  "type": "illustration",
+  "must": "mars",
+  "avoid": "rover,robot,vehicle,people,astronaut"
+ },
+ {
+  "name": "sunglasses2",
+  "q": "sunglasses isolated",
+  "must": "sunglasses",
+  "avoid": "people,woman,man,face,girl,boy,model"
+ },
+ {
+  "name": "truck",
+  "q": "truck isolated",
+  "must": "truck",
+  "avoid": "people,man,woman,toy",
+  "cutout": true
+ },
+ {
+  "name": "sand_pile",
+  "q": "pile of sand",
+  "must": "sand",
+  "avoid": "people,beach,sea,children,castle"
+ },
+ {
+  "name": "street_lamp",
+  "q": "street lamp",
+  "must": "lamp",
+  "avoid": "people,city,night,road,woman,man",
+  "cutout": true
+ },
+ {
+  "name": "snowman",
+  "q": "snowman",
+  "must": "snowman",
+  "avoid": "people,children,woman,man"
+ },
+ {
+  "name": "bulb2",
+  "q": "light bulb",
+  "type": "illustration",
+  "must": "bulb",
+  "avoid": "people,idea,brain,hand,woman,man,head"
+ },
+ {
+  "name": "bulb3",
+  "q": "incandescent light bulb glowing isolated",
+  "must": "bulb",
+  "avoid": "people,hand,woman,man,head"
+ },
+ {
+  "name": "popcorn",
+  "q": "popcorn bowl",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "popcorn_pile",
+  "q": "popcorn isolated",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,bowl,cinema,movie"
+ },
+ {
+  "name": "corn_kernels",
+  "q": "corn kernels",
+  "must": "corn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "corn_cob",
+  "q": "corn cob",
+  "must": "corn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,field"
+ },
+ {
+  "name": "cooking_pot",
+  "q": "cooking pot",
+  "must": "pot",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,plant,flower",
+  "cutout": true
+ },
+ {
+  "name": "mason_jar",
+  "q": "mason jar",
+  "must": "jar",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,flower,candle"
+ },
+ {
+  "name": "flame",
+  "q": "fire flame",
+  "must": "fire",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "human_heart",
+  "q": "human heart anatomy",
+  "type": "illustration",
+  "must": "heart",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,love,valentine"
+ },
+ {
+  "name": "drum",
+  "q": "drum",
+  "must": "drum",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,kit,band,concert"
+ },
+ {
+  "name": "sneakers",
+  "q": "running shoes",
+  "must": "shoe",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,feet,legs"
+ },
+ {
+  "name": "sunscreen",
+  "q": "sunscreen bottle",
+  "must": "sun",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,body,skin,back,beach",
+  "cutout": true
+ },
+ {
+  "name": "beach_ball",
+  "q": "beach ball",
+  "must": "ball",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "beach_umbrella",
+  "q": "beach umbrella",
+  "must": "umbrella",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,sea,chair"
+ },
+ {
+  "name": "sun_hat",
+  "q": "straw hat",
+  "must": "hat",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "swim_ring",
+  "q": "swim ring",
+  "must": "ring",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,pool,water"
+ },
+ {
+  "name": "popcorn_bowl",
+  "q": "popcorn bowl red",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,glass",
+  "cutout": true
+ },
+ {
+  "name": "popcorn_kernel",
+  "q": "popcorn kernels",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl"
+ },
+ {
+  "name": "popcorn_kernel2",
+  "q": "dried corn kernels",
+  "must": "corn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,cob,field"
+ },
+ {
+  "name": "saucepan",
+  "q": "saucepan",
+  "must": "pan",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,food,vegetables,potatoes",
+  "cutout": true
+ },
+ {
+  "name": "pot2",
+  "q": "cooking pot isolated",
+  "type": "illustration",
+  "must": "pot",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,plant,flower"
+ },
+ {
+  "name": "flame2",
+  "q": "flame",
+  "type": "illustration",
+  "must": "flame",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,candle"
+ },
+ {
+  "name": "human_heart2",
+  "q": "anatomical heart",
+  "must": "heart",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,love,valentine,rainbow,colorful"
+ },
+ {
+  "name": "human_heart3",
+  "q": "human heart",
+  "type": "illustration",
+  "must": "heart",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,love,valentine,rainbow,colorful,abstract"
+ },
+ {
+  "name": "sunscreen2",
+  "q": "sun cream bottle",
+  "must": "cream",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,body,skin,back,beach,woman",
+  "cutout": true
+ },
+ {
+  "name": "lotion",
+  "q": "lotion bottle",
+  "must": "bottle",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,body,skin",
+  "cutout": true
+ },
+ {
+  "name": "beach_ball2",
+  "q": "inflatable beach ball",
+  "must": "beach",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,soccer,football"
+ },
+ {
+  "name": "sun_hat2",
+  "q": "sun hat",
+  "must": "hat",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,collection,set",
+  "cutout": true
+ },
+ {
+  "name": "lifebuoy",
+  "q": "lifebuoy",
+  "must": "lifebuoy",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "swim_ring2",
+  "q": "inflatable ring",
+  "must": "inflatable",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "sweat_drop",
+  "q": "water drop",
+  "type": "illustration",
+  "must": "drop",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face"
+ },
+ {
+  "name": "kernel_a",
+  "q": "unpopped popcorn",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass"
+ },
+ {
+  "name": "kernel_b",
+  "q": "maize grains",
+  "must": "maize",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,cob,field,plant"
+ },
+ {
+  "name": "popped_one",
+  "q": "single popcorn",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box"
+ },
+ {
+  "name": "popped_two",
+  "q": "popcorn white background",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box,bucket,cinema"
+ },
+ {
+  "name": "popped_three",
+  "q": "popcorn",
+  "type": "illustration",
+  "must": "popcorn",
+  "avoid": "people,man,woman,girl,boy,hand,hands,child,children,face,jar,bowl,glass,box,bucket,cinema,bag"
+ },
+ {
+  "name": "glow_stick",
+  "q": "glow stick",
+  "must": "glow"
+ },
+ {
+  "name": "glow_sticks2",
+  "q": "glowsticks neon",
+  "must": "glow",
+  "avoid": "people,man,woman,girl,boy,party,crowd"
+ },
+ {
+  "name": "test_tube",
+  "q": "test tube",
+  "must": "tube",
+  "avoid": "people,hand,hands,scientist,woman,man"
+ },
+ {
+  "name": "freezer",
+  "q": "freezer",
+  "must": "freezer"
+ },
+ {
+  "name": "yawning_cat",
+  "q": "cat yawning",
+  "must": "yawn",
+  "cutout": true
+ },
+ {
+  "name": "yawning_dog",
+  "q": "dog yawning",
+  "must": "yawn",
+  "cutout": true
+ },
+ {
+  "name": "bed",
+  "q": "bed",
+  "must": "bed",
+  "avoid": "people,man,woman,girl,boy,flower,garden,river"
+ },
+ {
+  "name": "oxygen_tank",
+  "q": "oxygen tank",
+  "must": "oxygen"
+ },
+ {
+  "name": "virus",
+  "q": "virus",
+  "type": "illustration",
+  "must": "virus",
+  "avoid": "people,man,woman,mask,map,earth,text"
+ },
+ {
+  "name": "bacteria",
+  "q": "bacteria",
+  "type": "illustration",
+  "must": "bacteria",
+  "avoid": "people,man,woman,text"
+ },
+ {
+  "name": "blanket",
+  "q": "blanket",
+  "must": "blanket",
+  "avoid": "people,man,woman,girl,boy,baby,child,dog,cat"
+ },
+ {
+  "name": "hot_water_bottle",
+  "q": "hot water bottle",
+  "must": "bottle"
+ },
+ {
+  "name": "thermostat",
+  "q": "thermostat",
+  "must": "thermostat"
+ },
+ {
+  "name": "bandage",
+  "q": "medical bandage",
+  "must": "bandage"
+ },
+ {
+  "name": "glowstick_a",
+  "q": "glowstick",
+  "must": "glowstick"
+ },
+ {
+  "name": "glowstick_b",
+  "q": "glow sticks",
+  "must": "glow stick",
+  "cutout": true,
+  "avoid": "people,man,woman,girl,boy,crowd,butterfly,fractal"
+ },
+ {
+  "name": "glowstick_c",
+  "q": "light stick neon",
+  "type": "vector",
+  "must": "stick",
+  "avoid": "people,man,woman,hockey,golf"
+ },
+ {
+  "name": "test_tube2",
+  "q": "test tube laboratory",
+  "must": "test tube",
+  "avoid": "pipe,people,hand,hands,man,woman",
+  "cutout": true
+ },
+ {
+  "name": "flask",
+  "q": "chemistry flask",
+  "must": "flask",
+  "avoid": "people,hand,man,woman,whiskey,hip"
+ },
+ {
+  "name": "germ",
+  "q": "germ cartoon",
+  "type": "illustration",
+  "must": "germ",
+  "avoid": "people,man,woman,hand,hands,soap"
+ },
+ {
+  "name": "virus2",
+  "q": "coronavirus",
+  "type": "illustration",
+  "must": "virus",
+  "avoid": "people,man,woman,mask,icon,icons,map,text,earth,globe"
+ },
+ {
+  "name": "thermostat2",
+  "q": "thermostat dial",
+  "must": "thermostat",
+  "avoid": "radiator,valve"
+ },
+ {
+  "name": "hot_water_bottle2",
+  "q": "hot water bottle rubber",
+  "must": "hot water bottle"
+ },
+ {
+  "name": "oxygen_cylinder",
+  "q": "oxygen cylinder",
+  "must": "oxygen",
+  "avoid": "people,man,woman,patient,hospital"
+ },
+ {
+  "name": "quilt",
+  "q": "folded blanket",
+  "must": "blanket",
+  "avoid": "people,man,woman,baby,child,dog,cat,picnic"
+ },
+ {
+  "name": "boxing_glove",
+  "q": "boxing glove",
+  "must": "boxing glove",
+  "avoid": "people,man,woman,boxer,fight,ring"
+ },
+ {
+  "name": "shield",
+  "q": "shield",
+  "type": "illustration",
+  "must": "shield",
+  "avoid": "people,man,woman,knight,warrior,text"
+ },
+ {
+  "name": "water_bottle",
+  "q": "water bottle plastic",
+  "must": "bottle",
+  "avoid": "people,man,woman,hand,beach"
+ },
+ {
+  "name": "syringe",
+  "q": "syringe vaccine",
+  "must": "syringe",
+  "avoid": "drugs,heroin",
+  "cutout": true
+ },
+ {
+  "name": "vaccine_vial",
+  "q": "vaccine vial",
+  "must": "vial",
+  "cutout": true
+ },
+ {
+  "name": "film_reel",
+  "q": "film reel",
+  "cutout": true
+ },
+ {
+  "name": "crystal_ball",
+  "q": "crystal ball",
+  "cutout": true
+ },
+ {
+  "name": "camera",
+  "q": "vintage camera",
+  "must": "camera",
+  "cutout": true
+ },
+ {
+  "name": "helium_tank",
+  "q": "helium tank balloons",
+  "must": "helium",
+  "cutout": true
+ },
+ {
+  "name": "tuba",
+  "q": "tuba",
+  "must": "tuba",
+  "cutout": true
+ },
+ {
+  "name": "party_balloons",
+  "q": "party balloons bunch",
+  "must": "balloon",
+  "cutout": true
+ },
+ {
+  "name": "tuba2",
+  "q": "tuba isolated",
+  "must": "tuba",
+  "avoid": "hand,person,man,woman,band,orchestra,player,musician",
+  "cutout": true
+ },
+ {
+  "name": "gas_cylinder",
+  "q": "gas cylinder",
+  "must": "cylinder",
+  "avoid": "man,worker,person",
+  "cutout": true
+ },
+ {
+  "name": "milk_bottle",
+  "q": "milk bottle",
+  "must": "milk",
+  "avoid": "cow,woman,man,child",
+  "cutout": true
+ },
+ {
+  "name": "red_apple",
+  "q": "red apple isolated",
+  "must": "apple",
+  "avoid": "tree,basket,slice,cut",
+  "cutout": true
+ },
+ {
+  "name": "bread_loaf",
+  "q": "bread loaf isolated",
+  "must": "bread",
+  "avoid": "person,hand,woman,man,knife",
+  "cutout": true
+ },
+ {
+  "name": "toast_slice",
+  "q": "toast slice isolated",
+  "must": "toast",
+  "avoid": "person,hand,egg,butter knife",
+  "cutout": true
+ },
+ {
+  "name": "bread_slice",
+  "q": "slice of bread isolated",
+  "must": "bread",
+  "avoid": "person,hand,sandwich",
+  "cutout": true
+ },
+ {
+  "name": "toaster",
+  "q": "toaster isolated",
+  "must": "toaster",
+  "avoid": "person,woman,man",
+  "cutout": true
+ }
 ]
