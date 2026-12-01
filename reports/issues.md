@@ -331,3 +331,11 @@
 - Props: halftoned fridge photos (fridge, freezer) and red_apple (a dripping candy apple) don't read → drawn flat fridge diagrams + banana. milk_bottle OK.
 - Updated RUNBOOK_HIW.md + docu/README.md (top section) and the nightly scheduled task prompt (1 Short a day at 18:00, ElevenLabs, d07 reference).
 - **The scheduled task has no ElevenLabs connector attached** (only Docs, Metricool, Buffer). Until the owner adds it, nightly runs fall back to Chatterbox.
+
+## 2026-12-02 (nightly, unattended) — D08 stale bread
+- Retry step: no Buffer posts with status error in the last 2 days. Today (2026-12-02) was empty in Buffer, Metricool and posts.csv; ready/ queue empty → new episode.
+- D08 "Why does bread go stale, even in a sealed bag?" (topic 33). Script locked first (555 chars / 102 words); ONE ElevenLabs take (Mark, eleven_v4) = **555 credits**
+  (account 1,128 → 1,683 used of 39,428; **~37,745 left**). Voice 35.0 s, ASR matched all 102 words (heard "starch in flour" as "starch and flour" — fast "in", left as is).
+- Props: requested bread_loaf, bread_slice, toast_slice, toaster via the fetch-props Action (all OK). bread_slice / toast_slice halftones don't read → drawn flat bread slices instead; loaf + toaster photos used.
+- Fridge-vs-counter staleness chart is illustrative (shape only, no numbers). Video 35.6 s, 8.3 MB, audio track present.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b0f143132ecba1ae6783bf9, Instagram 6b0f1432beceb189cf84d4f4, YouTube 6b0f14332ede42a85acc55ca (media pinned to whatif-media commit ef874c6).

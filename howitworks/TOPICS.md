@@ -5,6 +5,7 @@ very visual, and backed by ≥ 3 sourceable facts. Health/body topics: education
 ingredients not brands. Debated science is presented as debated.
 
 ## Done
+- D08 Why does bread go stale, even in a sealed bag? (DOCU, ElevenLabs Mark; not dried out, baking melts starch into a soft gel full of water, cooling packs it back into hard crystals that lock the water away, fridge speeds it up, heat/toasting melts crystals, freeze + toast from frozen) — built 2026-12-02, booked 2026-12-02 18:00
 - D07 How does a fridge keep things cold? (DOCU, ElevenLabs Mark; doesn't make cold, moves heat out, liquid boils in thin pipes and soaks up heat like sweat, compressor squeezes -> hot, coils on the back, 4 °C or colder, open door warms the kitchen) — built 2026-11-30, booked 2026-12-01 18:00
 - D06 How does helium make your voice squeaky? (DOCU; vocal cords don't change, sound ~3x faster in helium, mouth/throat echo shifts up -> high notes louder, heavy gas = deep, never from a tank: no oxygen) — built 2026-11-30, booked 2026-11-30 19:00
 - D05 How do vaccines train your immune system? (DOCU; wanted poster = harmless piece/copy of a germ, antibodies grab it, memory cells remember for years, real germ fought off faster, sore arm = training) — built 2026-11-30, booked 2026-11-30 15:30
@@ -61,7 +62,6 @@ moment itself (mystery close-up or a relatable "why does this happen?"), then si
 (then the older list below, rewritten in the same mystery-hook style)
 (suggested by Claude 2026-11-29 because the list was nearly empty — owner may reorder/delete)
 30. Why does your voice sound weird on a recording? (SKIPPED 2026-11-30: same topic as HIW14 — only redo if the owner wants a docu version)
-33. Why does bread go stale, and why does toasting fix it? (starch re-crystallises, not just drying out)
 34. Why do mirrors flip left and right but not up and down? (they actually flip front-to-back)
 35. Why do your ears ring after a loud concert? (tiny hair cells overloaded; protect your ears — educational only)
 (suggested by Claude 2026-11-30 because only 4 topics were left — owner may reorder/delete)

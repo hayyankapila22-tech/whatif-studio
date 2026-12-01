@@ -1,0 +1,15 @@
+{
+ "voice": "elevenlabs",
+ "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+ "model_id": "eleven_v4",
+ "lines": [
+  "Why does bread go stale, even in a sealed bag?",
+  "Here's the twist: stale bread isn't really dried out.",
+  "Baking melts the starch in flour into a soft, squishy gel full of water.",
+  "But as the bread cools, that starch slowly packs back into hard little crystals.",
+  "They grab the water and lock it away, so the bread feels firm and dry.",
+  "And the fridge makes it worse. Cold speeds those crystals up.",
+  "Heat melts the crystals again, which is why toasting brings stale bread back to life.",
+  "So skip the fridge. Freeze your bread instead, and toast it straight from frozen!"
+ ]
+}
