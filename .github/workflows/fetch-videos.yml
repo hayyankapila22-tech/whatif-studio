@@ -1,0 +1,30 @@
+# Downloads free Pixabay stock video clips for the hook-first Shorts (the cloud session cannot reach Pixabay).
+# The nightly run lists what it needs in howitworks/footage/videos_requests.json and pushes; this workflow downloads
+# them into howitworks/footage/clips/ and commits them back. Uses the same repo secret PIXABAY_KEY as fetch-props.
+name: fetch-videos
+on:
+  push:
+    paths: ["howitworks/footage/videos_requests.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: fetch-videos, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Download clips
+        env: { PIXABAY_KEY: "${{ secrets.PIXABAY_KEY }}" }
+        run: python howitworks/footage/fetch_videos.py
+      - name: Commit
+        run: |
+          git config user.name "props-bot"
+          git config user.email "props-bot@users.noreply.github.com"
+          git add -f howitworks/footage/clips
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "footage: fetched from Pixabay [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

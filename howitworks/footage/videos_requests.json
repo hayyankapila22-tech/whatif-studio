@@ -1,0 +1,6 @@
+[
+ {"name": "knuckles_crack", "q": "cracking knuckles", "max_s": 30, "n": 4},
+ {"name": "knuckles", "q": "knuckles", "must": "hand", "max_s": 30, "n": 3},
+ {"name": "hands_closeup", "q": "hands close up fingers", "must": "hand", "max_s": 30, "n": 3},
+ {"name": "finger_bend", "q": "fingers moving hand", "must": "finger", "max_s": 30, "n": 3}
+]
