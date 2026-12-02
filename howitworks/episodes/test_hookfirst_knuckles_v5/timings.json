@@ -1,0 +1,197 @@
+{
+ "duration": 7.931541666666667,
+ "phrases": [
+  {
+   "words": [
+    {
+     "w": "This",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.22,
+     "t1": 0.4
+    },
+    {
+     "w": "is",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.37,
+     "t1": 0.55
+    },
+    {
+     "w": "what's",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.52,
+     "t1": 0.81
+    },
+    {
+     "w": "actually",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.78,
+     "t1": 1.27
+    },
+    {
+     "w": "popping",
+     "kw": true,
+     "phrase": 0,
+     "t0": 1.24,
+     "t1": 1.57
+    },
+    {
+     "w": "inside",
+     "kw": false,
+     "phrase": 0,
+     "t0": 1.54,
+     "t1": 1.88
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 1.85,
+     "t1": 2.03
+    },
+    {
+     "w": "knuckle.",
+     "kw": true,
+     "phrase": 0,
+     "t0": 2.0,
+     "t1": 2.33
+    }
+   ],
+   "t0": 0.22,
+   "t1": 2.33
+  },
+  {
+   "words": [
+    {
+     "w": "It's",
+     "kw": false,
+     "phrase": 0,
+     "t0": 2.494,
+     "t1": 2.644
+    },
+    {
+     "w": "not",
+     "kw": false,
+     "phrase": 0,
+     "t0": 2.614,
+     "t1": 2.774
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 2.744,
+     "t1": 2.894
+    },
+    {
+     "w": "bones",
+     "kw": true,
+     "phrase": 0,
+     "t0": 2.864,
+     "t1": 3.144
+    },
+    {
+     "w": "snapping.",
+     "kw": false,
+     "phrase": 0,
+     "t0": 3.114,
+     "t1": 3.664
+    }
+   ],
+   "t0": 2.494,
+   "t1": 3.664
+  },
+  {
+   "words": [
+    {
+     "w": "Look",
+     "kw": false,
+     "phrase": 1,
+     "t0": 3.634,
+     "t1": 3.784
+    },
+    {
+     "w": "closer.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 3.754,
+     "t1": 4.034
+    }
+   ],
+   "t0": 3.634,
+   "t1": 4.034
+  },
+  {
+   "words": [
+    {
+     "w": "Every",
+     "kw": false,
+     "phrase": 0,
+     "t0": 4.161,
+     "t1": 4.651
+    },
+    {
+     "w": "knuckle",
+     "kw": false,
+     "phrase": 0,
+     "t0": 4.621,
+     "t1": 4.971
+    },
+    {
+     "w": "sits",
+     "kw": false,
+     "phrase": 0,
+     "t0": 4.941,
+     "t1": 5.121
+    },
+    {
+     "w": "in",
+     "kw": false,
+     "phrase": 0,
+     "t0": 5.091,
+     "t1": 5.281
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 0,
+     "t0": 5.251,
+     "t1": 5.431
+    },
+    {
+     "w": "tiny",
+     "kw": false,
+     "phrase": 0,
+     "t0": 5.401,
+     "t1": 5.751
+    },
+    {
+     "w": "bag",
+     "kw": false,
+     "phrase": 0,
+     "t0": 5.721,
+     "t1": 5.901
+    },
+    {
+     "w": "of",
+     "kw": false,
+     "phrase": 0,
+     "t0": 5.871,
+     "t1": 6.201
+    },
+    {
+     "w": "fluid.",
+     "kw": true,
+     "phrase": 0,
+     "t0": 6.171,
+     "t1": 6.351
+    }
+   ],
+   "t0": 4.161,
+   "t1": 6.351
+  }
+ ]
+}
