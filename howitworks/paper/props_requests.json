@@ -1125,5 +1125,36 @@
   "must": "toaster",
   "avoid": "person,woman,man",
   "cutout": true
+ },
+ {
+  "name": "photo_knuckles",
+  "q": "knuckles",
+  "must": "hand",
+  "avoid": "cartoon,illustration,boxing glove,ring",
+  "full": true,
+  "n": 4
+ },
+ {
+  "name": "photo_cracking_knuckles",
+  "q": "cracking knuckles",
+  "must": "hand",
+  "full": true,
+  "n": 4
+ },
+ {
+  "name": "photo_fist",
+  "q": "fist close up",
+  "must": "fist",
+  "avoid": "cartoon,illustration,glove",
+  "full": true,
+  "n": 4
+ },
+ {
+  "name": "photo_fingers",
+  "q": "fingers close up",
+  "must": "finger",
+  "avoid": "cartoon,illustration,ring,nail polish",
+  "full": true,
+  "n": 4
  }
 ]

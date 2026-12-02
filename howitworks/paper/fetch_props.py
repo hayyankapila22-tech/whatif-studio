@@ -36,10 +36,12 @@ reqs=json.load(open(os.path.join(HERE,'props_requests.json')))
 log=[]
 for r in reqs:
     name=r['name']; out=os.path.join(LIB,name+'.png')
-    if os.path.exists(out): continue
+    if os.path.exists(out) or os.path.exists(os.path.join(LIB,name+'_1.png')): continue
     try:
         avoid=[w.strip().lower() for w in r.get('avoid','').split(',') if w.strip()]
         if r.get('id'): hits=api(id=r['id'])['hits']
+        elif r.get('full'):      # full-frame photo (hook-first hero shots): vertical first, then any
+            hits=api(q=r['q'],image_type='photo',orientation='vertical',per_page=40).get('hits',[])+api(q=r['q'],image_type='photo',per_page=40).get('hits',[])
         elif r.get('cutout'):
             hits=api(q=r['q'],image_type='photo',per_page=40).get('hits',[])
         else:
@@ -56,9 +58,13 @@ for r in reqs:
             return (3 if any(w in tags[0] for w in words) else 0)+(2 if h['type']=='photo' else 0)+(1 if all(any(w==t for t in tags) for w in words) else 0)
         hits=sorted([h for h in hits if score(h)>=0],key=score,reverse=True)
         saved=False
-        for h in hits[:15]:
+        for h in hits[:15] if not r.get('full') else []:
             data=get(h['largeImageURL'])
-            if r.get('cutout'):
+            if r.get('full'):
+                im=Image.open(io.BytesIO(data)).convert('RGB')
+                if min(im.size)<640: continue
+                im.save(out)
+            elif r.get('cutout'):
                 im=cutout(data)
                 if im is None: continue
                 im.save(out)
@@ -67,6 +73,17 @@ for r in reqs:
                 Image.open(io.BytesIO(data)).convert('RGBA').save(out)
             json.dump({'pixabay_id':h['id'],'page':h['pageURL'],'user':h['user'],'tags':h['tags'],'query':r.get('q')},open(out[:-4]+'.json','w'),indent=1)
             log.append(f"OK {name} <- {h['id']} ({h['type']})"); saved=True; break
+        if r.get('full'):
+            k=0; seen=set()
+            for h in hits:
+                if h['id'] in seen: continue
+                seen.add(h['id']); data=get(h['largeImageURL']); im=Image.open(io.BytesIO(data)).convert('RGB')
+                if min(im.size)<640: continue
+                k+=1; o=os.path.join(LIB,f"{name}_{k}.png"); im.save(o)
+                json.dump({'pixabay_id':h['id'],'page':h['pageURL'],'user':h['user'],'tags':h['tags'],'query':r.get('q'),'size':im.size},open(o[:-4]+'.json','w'),indent=1)
+                log.append(f"OK {name}_{k} <- {h['id']} {im.size} [{h['tags']}]")
+                if k>=r.get('n',4): break
+            saved=k>0
         if not saved: log.append(f"MISS {name} ({r.get('q')})")
     except Exception as e: log.append(f"ERR {name}: {e}")
     time.sleep(0.7)
