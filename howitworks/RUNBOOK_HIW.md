@@ -1,3 +1,39 @@
+# ★★★★★ OWNER DIRECTION 2026-12-02 — HOOK-FIRST FORMAT (overrides the docu-collage look and the script notes below)
+Plan doc (read it): https://claude.ai/artifact/TmnpmW4UbBEBbmHyxoG4Em ("Hook-First Shorts Plan"). Cadence stays 1 Short a day at
+18:00 Asia/Shanghai on TikTok + Instagram + YouTube via Buffer (section below). Episode ids continue D09, D10, …
+(posts.csv), folders `howitworks/episodes/dNN_slug/` (LAB engine, not docu), media `dNN-<slug>.mp4`.
+Why: our lab-look videos (Nov 17–23) got ~1,400 median Instagram views; paper/docu got 110–170. Viewers leave in 5–8 s.
+- **Topics:** take the next row of the slate in TOPICS.md "Next up" (hook line + frame 1 + twist are written there).
+  Re-check every fact with web search before locking the script. Health rows: "Educational only, not medical advice."
+- **Hook formula:** frame 0.0 s = the thing itself, full frame, ALREADY MOVING (no title card, no document page, no tab).
+  First spoken word by 0.3 s; hook line ≤ 10 words, ends by 3.0 s; claim (+ question), names a visible personal thing.
+  Never correct a belief nobody holds ("your phone isn't broken"). Line 2 = the twist ("It's not X.") with a red marker strike.
+- **Script:** script.py SENTENCES (lab format: `cap` with *keywords*, `||` phrase breaks, `gap`). 8 lines, 75–90 words,
+  25–33 s, ONE question answered once, payoff last, hard cut within 0.5 s, last frame matches the first shot.
+- **Visuals (lab engine `engine.py`):** dark background for hook + inside views; ONE hero subject filling 50–70 % of the
+  width, centred y 500–1400; one continuous outside-to-inside zoom into the cross-section; word-by-word Captions
+  (engine `Captions`, top third); smooth motion at 30 fps; a change every 1.5 s, a cut/new camera move at least every 3 s;
+  no frame more than half bare background; max 3 colours per scene. Docu ACCENTS only: red marker X / strike-through,
+  red outlined stamp ("MYTH"), white callout line + yellow label, yellow "HOW IT WORKS" tab from 2.0 s (bottom-left,
+  y ≈ 1490–1546). No document pages, no beige paper backgrounds, no 12-pose stepping on the hero.
+- **Reference:** `episodes/test_hookfirst_knuckles/episode.py` (owner-approved test of the first 8 s: finger mid-bend at
+  0.0 s, POP on "popping", bone + red X + MYTH stamp, push into the joint, callout). It imports hiw15's drawn parts; copy
+  what you need into your own episode (hero, marker_x, stamp, series_tab, frame()). Older lab references: hiw15 (joint,
+  pressure gauge, 20-min clock), hiw22, hiw18. D09 = the knuckle remake (worked example script in the plan doc).
+- **Voice:** ElevenLabs "Mark" exactly as the 2026-11-30 section below (ONE take, eleven_v4, check credits first; budget
+  ≈ 450–550 credits per Short now). Download to `vo_full.mp3`, then `python3 ../../tools/el_timings.py` → vo_raw.wav +
+  timings.json (check the printed ASR matches the script). Fallback when ElevenLabs is unavailable or < 1,500 credits:
+  `python3 ../../tools/tts.py` (free Chatterbox "Liam") — note it in the summary.
+- **Gate (all must pass before booking):** `python3 ../../tools/hookcheck.py` (timing/length/word checks) + LOOK at stills at
+  0.0, 1.0, 2.0 s and every 2 s: mute test (frames 0 and 1 make sense without reading), motion on frame 1, no lesson
+  signals before 2.0 s, hero ≥ half the width in hook/inside shots, no empty frames, every spoken word captioned inside
+  the safe zone (x 60–1020, y 280–1560). Fix and re-check until all pass.
+- **Build:** `HIW_MUSIC_START=<16.05 − end of hook line + 0.12> bash howitworks/tools/build.sh <episode dir> dNN_slug`
+  (renders, mixes voice + Timeless + sfx, makes `dNN_slug_upload.mp4`). Check frames + audio track, then publish (§3).
+- **Scoring:** for posts 2 days old, read Buffer metrics (views, averageTimeWatched for TikTok/Instagram) and append a row
+  to `reports/scores.csv` (date, episode, platform, views, watch_s, length_s, watch_pct). Watch % < 35 → next video changes
+  only the first 2 s; outlier ≥ 3× median → two more of that hook type within a week. Note misses in issues.md.
+
 # ★★★★ OWNER DIRECTION 2026-11-30 — 1 SHORT A DAY, ELEVENLABS VOICE (overrides the cadence + voice notes below)
 - **Cadence: ONE Short a day at 18:00 Asia/Shanghai (+08:00)** on TikTok, Instagram AND YouTube, all three booked in Buffer
   (`customScheduled`, `dueAt …T18:00:00+08:00`). 18:00 = Metricool's best-time peak for the account (10:00 is second).

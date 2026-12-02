@@ -54,18 +54,28 @@ ingredients not brands. Debated science is presented as debated.
 
 ## Next up
 OWNER RULE (2026-11-17): topics must be SUPER common — things almost everyone has experienced or seen — but with
-something odd about them that people genuinely question. "I've always wondered that!" is the test. Hook = the weird
-moment itself (mystery close-up or a relatable "why does this happen?"), then simple useful answers, no studies.
-
-10. Why does metal spark in the microwave? (SAME topic as the finished HIW11 fork-in-the-microwave video — skipped; post HIW11 instead if the owner approves)
-(do NOT make: padlock hole — owner rejected it)
-(then the older list below, rewritten in the same mystery-hook style)
-(suggested by Claude 2026-11-29 because the list was nearly empty — owner may reorder/delete)
-30. Why does your voice sound weird on a recording? (SKIPPED 2026-11-30: same topic as HIW14 — only redo if the owner wants a docu version)
-34. Why do mirrors flip left and right but not up and down? (they actually flip front-to-back)
-35. Why do your ears ring after a loud concert? (tiny hair cells overloaded; protect your ears — educational only)
-(suggested by Claude 2026-11-30 because only 4 topics were left — owner may reorder/delete)
-36. Why does ice float when most solids sink? (water expands as it freezes; lakes freeze top-down, fish survive under)
-37. How do cats always land on their feet? (twist the front half then the back, flexible spine, no collarbone lock)
-38. Why are soap bubbles always round? (the soap skin pulls as tight as it can; a sphere is the smallest skin for the air inside)
-39. How does a magnet stick to the fridge? (tiny magnetic regions in the steel line up; aluminium/wood won't work)
+something odd about them that people genuinely question. "I've always wondered that!" is the test.
+HOOK-FIRST SLATE (owner-approved 2026-12-02, plan doc "Hook-First Shorts Plan"). Post in this order, top first. Each row:
+title | hook line (voice, ≤ 3.0 s) | frame 1 (picture at 0.0 s) | twist (line 2). Re-check the facts before locking.
+Rows 1–3 REMAKE our best old videos (HIW15, HIW06, HIW18) in the new format on purpose — compare their numbers.
+1. D09 What's Inside a Knuckle Crack (remake) | This is what's actually popping inside your knuckle. | finger joint mid-bend, bubble forming | It's not your bones snapping. (full script in the plan doc)
+2. Why OJ Tastes Awful After Brushing (remake) | Toothpaste ruins orange juice. Here's what it does to your tongue. | orange juice pouring onto a foamy tongue | Your toothpaste switches off your sweet taste for a while.
+3. Why Your Foot Falls Asleep (remake) | Pins and needles is your nerve rebooting. | crossed legs, a nerve glowing red under pressure | You squashed it and cut its blood supply. Now it's firing back to life.
+4. Why Ice Floats | If ice sank, every lake would freeze solid. | ice cube sinking in a glass, cut to a frozen lake | Water grows when it freezes, which almost nothing else does.
+5. The Hole in Your Pen Cap | There's a reason your pen cap has a hole in it. | pen cap spinning toward camera, hole circled in red | It's not for the ink. It's so you can still breathe if you swallow it.
+6. Try Humming With Your Nose Shut | Pinch your nose and try to hum. You can't. | pinched nose, a sound wave dying out | A hum needs air escaping through your nose.
+7. The Tiny Hole in Plane Windows | There's a tiny hole in every airplane window. Here's why. | plane window close-up, hole circled | It makes the outer pane take all the pressure.
+8. Why Europe Doesn't Fridge Eggs | In America, eggs go in the fridge. In Europe, they don't. | split screen: eggs in a fridge / on a shelf | American eggs get washed, and that strips their natural coat.
+9. How Cats Land on Their Feet | A falling cat can twist in midair without touching anything. | cat upside down in mid-air | It turns its front half first, then its back half.
+10. Why You Can't Swallow and Breathe | Try to swallow and breathe at the same time. You can't. | throat cross-section, a flap closing over the windpipe | A little flap shuts your windpipe every time you swallow.
+11. Why Mirrors Never Flip Upside Down | A mirror flips your writing backwards. So why not upside down? | your name on paper held to a mirror | It's not flipping left and right at all. It flips front to back.
+12. The Rollercoaster Stomach Drop | That stomach-drop feeling on a rollercoaster is your organs floating. | coaster cresting, body cut-away with organs lifting | For a moment you're falling with nothing pushing back.
+13. Why Sunlight Makes You Sneeze | Walk into bright sun and some people sneeze. Every time. | stepping into bright sun, pupil snapping small | It runs in families, and roughly 1 in 4 people have it. (check the share)
+14. Why Phones Die at 30% in the Cold | Your phone just died at 30%. Blame the cold. | phone in snow showing 30%, screen snapping to black | Cold slows the battery's chemistry. Warm it up and the charge comes back.
+15. Why Your Ears Ring After Concerts (health) | That ringing after a concert is a warning from inside your ear. | inner-ear hairs bent flat by a sound wave | Loud sound knocks them flat, and they need time to recover.
+16. Why Magnets Stick to Fridges | This magnet sticks to your fridge but not to a soda can. | magnet sliding off a can, snapping onto a fridge | Your fridge door is full of tiny magnets waiting to line up.
+17. Why Your Nose Runs in the Cold | In the cold, your runny nose is partly your own breath. | breath fog, a droplet forming at a nostril | Your nose adds water to warm the air, and your breath condenses on the way out.
+18. Why Ice Cream Hurts Your Teeth (health) | Your teeth are full of tiny tunnels. Ice cream finds them. | tooth cross-section, a cold wave entering tiny tubes | Worn enamel exposes tiny tunnels that lead to the nerve.
+19. Why Bubbles Are Always Round | Every bubble you've ever blown is trying to shrink. | a wobbling bubble snapping into a sphere | The soap skin pulls tight, and a ball is the tightest shape.
+20. Why Mouth Cuts Heal So Fast (health) | A cut in your mouth heals way faster than one on your hand. | split screen: mouth and hand healing | Spit and a huge blood supply are on your side.
+(older list items 30–39 are covered by rows 11, 15, 4, 9, 19, 16 above or were skipped; padlock hole stays rejected.)
