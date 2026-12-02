@@ -1,7 +1,10 @@
-OK knuckles_crack_1 <- 36847 1920x1080 25s [galicia, spain, sunset, ocean, sky, beach, clouds, rocks, water, waves, docking, moor, cracks]
-OK knuckles_crack_2 <- 81187 1920x1080 10s [damage, grunge, crack, film, overlay, old, grange, retro]
-OK knuckles_crack_3 <- 267445 1280x720 30s [film, damage, overlay, background, plant, pattern, drawing, design, documentary, vintage, noisy, stratches, crack, texture, soil, dirt, drought, ground, cracked, dry]
-OK knuckles_crack_4 <- 82819 3840x2160 5s [subscribe, button, youtube, green screen, subscribe button, subscribe icon, subscription, free subscribe, subscribe outro, intro, epic, awesome, free subscription, green screen subscribe button, cracking subscribe button, breaking subscribe button, red, no copyright subscribe]
-MISS knuckles (knuckles)
-ERR hands_closeup: HTTP Error 500: Internal Server Error
-ERR finger_bend: HTTP Error 500: Internal Server Error
+MISS hand_knuckles (knuckles)
+OK hand_fingers_1 <- 68367 3840x2160 7s [flowers, finger, petals, cherry flower, sakura, spring, bloom, nature, blossom, leaves, cherry, flora, season, blossoming, wind]
+OK hand_fingers_2 <- 44648 3840x2160 9s [woman, face, silence, silent, finger, model, pose, human, beautiful, girl, young, adult, person, expression, lips, contact, attractive, portrait, view, gossip]
+OK hand_fingers_3 <- 11258 1920x1080 20s [magnifying glass, seek, earth, planet, inhabited, continents, oceans, water, finger, revolution, universe, stars, galaxy, innovation, environmental milk street, environment, research, zoom]
+OK hand_fingers_4 <- 129421 1920x1080 9s [girl, heart, gesture, symbol, asian, cheerful, close-up, finger, hand, happiness, happy, human, korean, looking, love, person, positive, romantic, sign, people]
+OK hand_closeup_1 <- 73847 3840x2160 14s [sand, hand, beach, dessert, sea, live wallpaper]
+OK hand_closeup_2 <- 34091 3840x2160 24s [washing hands, coronavirus, stop the spread, covid 19, water, hands, female, hygiene, cleanliness, technique, running water, handwashing, hand washing]
+OK hand_closeup_3 <- 31654 1920x1080 30s [hands, girl, people, young, female, table, hand, white, go, sad]
+OK hand_closeup_4 <- 138931 1920x1080 26s [zombie, hand, graveyard, halloween]
+ERR hand_stretch: HTTP Error 500: Internal Server Error
