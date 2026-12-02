@@ -1156,5 +1156,11 @@
   "avoid": "cartoon,illustration,ring,nail polish",
   "full": true,
   "n": 4
+ },
+ {
+  "name": "hand_fist_cut",
+  "q": "hand",
+  "id": 1701952,
+  "cutout": true
  }
 ]
