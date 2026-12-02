@@ -20,6 +20,7 @@ Why: our lab-look videos (Nov 17–23) got ~1,400 median Instagram views; paper/
   0.0 s, POP on "popping", bone + red X + MYTH stamp, push into the joint, callout). It imports hiw15's drawn parts; copy
   what you need into your own episode (hero, marker_x, stamp, series_tab, frame()). Older lab references: hiw15 (joint,
   pressure gauge, 20-min clock), hiw22, hiw18. D09 = the knuckle remake (worked example script in the plan doc).
+- **CREDITS RULE (owner 2026-12-02): ElevenLabs credits are spent ONLY on the one final voice take of a video that is being posted.** Never for tests, drafts, previews, images or video generation. Tests and experiments use the free Chatterbox voice (tools/tts.py) and free assets (Pixabay props/photos, our own renders).
 - **Voice:** ElevenLabs "Mark" exactly as the 2026-11-30 section below (ONE take, eleven_v4, check credits first; budget
   ≈ 450–550 credits per Short now). Download to `vo_full.mp3`, then `python3 ../../tools/el_timings.py` → vo_raw.wav +
   timings.json (check the printed ASR matches the script). Fallback when ElevenLabs is unavailable or < 1,500 credits:
