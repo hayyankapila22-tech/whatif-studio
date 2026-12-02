@@ -1,6 +1,6 @@
 [
- {"name": "knuckles_crack", "q": "cracking knuckles", "max_s": 30, "n": 4},
- {"name": "knuckles", "q": "knuckles", "must": "hand", "max_s": 30, "n": 3},
- {"name": "hands_closeup", "q": "hands close up fingers", "must": "hand", "max_s": 30, "n": 3},
- {"name": "finger_bend", "q": "fingers moving hand", "must": "finger", "max_s": 30, "n": 3}
+ {"name": "hand_knuckles", "q": "knuckles", "must": "hand|finger|knuckle", "avoid": "cartoon,animation,green screen,logo,boxing", "max_s": 40, "n": 4},
+ {"name": "hand_fingers", "q": "fingers", "must": "hand|finger", "avoid": "cartoon,animation,green screen,logo,keyboard,typing,phone", "max_s": 40, "n": 4},
+ {"name": "hand_closeup", "q": "hand", "must": "hand", "avoid": "cartoon,animation,green screen,logo,keyboard,typing,phone,handshake", "max_s": 40, "n": 4},
+ {"name": "hand_stretch", "q": "hand stretching", "must": "hand|finger", "avoid": "cartoon,animation,green screen,logo", "max_s": 40, "n": 3}
 ]

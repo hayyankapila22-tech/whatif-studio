@@ -17,11 +17,11 @@ for r in json.load(open(os.path.join(HERE, 'videos_requests.json'))):
     if os.path.exists(os.path.join(OUT, f'{name}_1.mp4')): continue
     try:
         hits = api(id=r['id'])['hits'] if r.get('id') else api(q=r['q']).get('hits', [])
-        must = [w for w in (r.get('must') or '').lower().split(',') if w.strip()]
+        must = [w.strip() for w in (r.get('must') or r['q'].split()[0]).lower().split('|') if w.strip()]   # ANY of these (| separated) must be a tag
         avoid = [w.strip() for w in r.get('avoid', '').lower().split(',') if w.strip()]
         def ok(h):
             tags = h['tags'].lower()
-            return (r.get('id') or (all(m.strip() in tags for m in must) and not any(a in tags for a in avoid))) and h['duration'] <= r.get('max_s', 30)
+            return (r.get('id') or (any(m in tags for m in must) and not any(a in tags for a in avoid))) and h['duration'] <= r.get('max_s', 30)
         hits = [h for h in hits if ok(h)][:n]
         k = 0
         for h in hits:
@@ -35,6 +35,6 @@ for r in json.load(open(os.path.join(HERE, 'videos_requests.json'))):
                        'w': v.get('width'), 'h': v.get('height'), 'query': r.get('q')}, open(dst[:-4] + '.json', 'w'), indent=1)
             log.append(f"OK {name}_{k} <- {h['id']} {v.get('width')}x{v.get('height')} {h['duration']}s [{h['tags']}]")
         if k == 0: log.append(f"MISS {name} ({r.get('q')})")
-    except Exception as e: log.append(f"ERR {name}: {e}")
+    except Exception as e: log.append(f"ERR {name}: {e}")   # Pixabay sometimes 500s on long queries: use 1-2 words
     time.sleep(0.7)
 print('\n'.join(log) or 'nothing to fetch'); open(os.path.join(OUT, '_last_fetch.log'), 'w').write('\n'.join(log) + '\n')
