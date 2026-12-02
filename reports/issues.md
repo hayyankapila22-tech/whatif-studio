@@ -339,3 +339,22 @@
 - Props: requested bread_loaf, bread_slice, toast_slice, toaster via the fetch-props Action (all OK). bread_slice / toast_slice halftones don't read → drawn flat bread slices instead; loaf + toaster photos used.
 - Fridge-vs-counter staleness chart is illustrative (shape only, no numbers). Video 35.6 s, 8.3 MB, audio track present.
 - Booked 18:00 +08:00 in Buffer: TikTok 6b0f143132ecba1ae6783bf9, Instagram 6b0f1432beceb189cf84d4f4, YouTube 6b0f14332ede42a85acc55ca (media pinned to whatif-media commit ef874c6).
+
+## 2026-12-03 (nightly, unattended) — D09 knuckle crack, FIRST HOOK-FIRST Short
+- Retry step: no Buffer posts with status error in the last 2 days (only the old 2026-11-22 YouTube daily-limit and 2026-11-16 IG media errors remain, both already handled earlier).
+  Today (2026-12-03) was empty in Buffer, Metricool and posts.csv; ready/queue.json empty → made slate row 1 (D09 knuckle remake).
+- Script = the plan doc's worked example (hook line taken from the slate/approved test: "This is what's actually popping inside your knuckle.";
+  line 3 adds "slippery"). Facts re-checked (Harvard Health, Wikipedia "Joint cracking", Sci Am, Cedars-Sinai). LOCKED before the take: 81 words / 456 chars.
+- ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **456 credits** (account 1,683 → 2,139 used of 39,428; **37,289 left**).
+  Take 27.9 s; el_timings ASR matched all 81 words, 0 mismatches. Ran el_timings with HIW_TAIL=0.25 so the video ends 0.46 s after the last word.
+- hookcheck: all PASS — first word 0.12 s, hook ends 2.68 s, 8-word hook, 28.3 s, 81 words.
+- Visual gate (stills 0–28.2 s every ≤2 s + upload frames): PASS — finger mid-bend + moving at 0.0 s, POP at 1.3 s, no tab/lesson before 2.0 s,
+  hero ≥ half width in every shot (finger, joint, timer ring 61 %, x-ray card 55 %), captions in the safe zone, red marker strike on "bones" + X + MYTH,
+  one continuous push from the finger into the joint, callouts + yellow labels, hard cut back to the opening shot (last frame = first frame's pose).
+  Fixed during review: gas specks drawn over the bone heads / outside the capsule, ghosting crack→timer dissolve (0.25 → 0.15 s), small joint in the timer, "~20 MIN" too close to the tab.
+- Built with HIW_MUSIC_START=13.49 (16.05 − 2.68 + 0.12, beat drop right after the hook). Upload 28.27 s, 8.7 MB, AAC audio, −15.1 LUFS.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b106413d500e15f1367a89f, Instagram 6b106413ed0bd03a811ca6f3, YouTube 6b106414d500e15f1367a93f (media pinned to whatif-media d188fb9).
+- Episode reuses hiw15's drawn parts by import (finger, joint, gauge, x-ray), as the approved test did. d09 is now the full-length hook-first reference.
+- Scoring (new reports/scores.csv): D07 fridge (posted 2026-12-01; Buffer metrics last refreshed 2026-12-02, ~18 h after posting, so these are not full 48 h numbers):
+  TikTok 240 views, 6.82 s avg = **18.7 %** of 36.5 s; Instagram 120 views, 10.42 s = **28.5 %**; YouTube 354 views (no watch time in Buffer).
+  **Both TikTok and Instagram under 35 %** → per the plan the next video changes only the first 2 s; D09 is already the new hook-first opening, so D09 vs D07/HIW15 is the comparison to watch. No outlier (TikTok median ≈ 220).
