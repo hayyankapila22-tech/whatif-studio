@@ -358,3 +358,26 @@
 - Scoring (new reports/scores.csv): D07 fridge (posted 2026-12-01; Buffer metrics last refreshed 2026-12-02, ~18 h after posting, so these are not full 48 h numbers):
   TikTok 240 views, 6.82 s avg = **18.7 %** of 36.5 s; Instagram 120 views, 10.42 s = **28.5 %**; YouTube 354 views (no watch time in Buffer).
   **Both TikTok and Instagram under 35 %** → per the plan the next video changes only the first 2 s; D09 is already the new hook-first opening, so D09 vs D07/HIW15 is the comparison to watch. No outlier (TikTok median ≈ 220).
+
+## 2026-12-04 (nightly, unattended) — D10 toothpaste + orange juice (hook-first remake of HIW06)
+- Retry step: no Buffer posts with status error in the last 2 days. D09 (2026-12-03 18:00) went out on all three channels (status sent).
+  Today (2026-12-04) was empty in Buffer, Metricool and posts.csv; ready/queue.json empty -> made slate row 1 (D10 OJ remake).
+- Facts re-checked (Colgate, Live Science quoting Guy Crosby / 1980 Chemical Senses paper, Scientific American): the foaming detergent (SLS)
+  suppresses sweet receptors and breaks up phospholipids that dull bitterness; effect fades "on the order of minutes" as saliva dissolves it.
+  Neither source mentions mint; "It's not the mint" follows the slate/HIW06 (SLS is the only ingredient named as the cause).
+- Hook line changed from the slate's 10-word "Toothpaste ruins orange juice. Here's what it does to your tongue." (would end after 3.0 s at
+  Mark's pace) to "Toothpaste ruins your orange juice. Here's why." LOCKED before the take: 89 words / 470 chars.
+- ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **470 credits** (account 2,139 -> 2,609 used of 39,428; **36,819 left**).
+  Take 28.5 s; el_timings (HIW_TAIL=0.25) ASR matched all 89 words, 0 mismatches.
+- After the take "Here's why." was moved from caption line 1 to the start of line 2 (same spoken text, caption split only) so the hook line is
+  the 5-word claim: hookcheck all PASS — first word 0.12 s, hook ends 1.86 s, 5 words, 28.9 s, 89 words.
+- Visual gate (stills 0-28.6 s every <=2 s + upload frames): PASS — mouth/tongue with the OJ stream already pouring + foam at 0.0 s, no tab before 2.0 s,
+  hero >= half width (tongue ~65 %, bubble 55-60 %, bud grid ~70 %, meters ~65 %, glass ~50 %), captions in the safe zone, red marker strike on "mint"
+  + X + NOPE stamp, continuous push from the tongue into the foam, callouts with yellow labels, hard cut back to the opening shot.
+  Fixed during review: boxy tongue top (added lips/mouth), near-empty soap transition at 7 s, sweet buds still lit while jammed, low-contrast mute icon,
+  "fatty layer" peeled before its callout, clock overlapping a bud.
+- Built with HIW_MUSIC_START=14.31 (16.05 - 1.86 + 0.12). Upload 28.83 s, 8.9 MB, AAC audio, -14.6 LUFS.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b11b6d53f66c132899e51fa, Instagram 6b11b6d633abba2c8becca1a, YouTube 6b11b6d74689bb56a2cc2728 (media pinned to whatif-media 82c5c85).
+- Scoring: D08 stale bread (posted 2026-12-02; Buffer metrics last refreshed ~17 h after posting, so not full 48 h numbers):
+  TikTok 265 views, 7.47 s = **21.0 %** of 35.6 s; Instagram 197 views, 9.96 s = **28.0 %**; YouTube 142 views. Both TikTok and Instagram **under 35 %**
+  (last docu-format video; D09/D10 are the hook-first fix). No outlier (TikTok median ~240). D09 metrics not refreshed yet (0 at the last refresh).
