@@ -1,0 +1,724 @@
+{
+ "duration": 28.85,
+ "phrases": [
+  {
+   "words": [
+    {
+     "w": "Toothpaste",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.12,
+     "t1": 0.62
+    },
+    {
+     "w": "ruins",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.62,
+     "t1": 1.08
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 1.08,
+     "t1": 1.34
+    },
+    {
+     "w": "orange",
+     "kw": true,
+     "phrase": 0,
+     "t0": 1.34,
+     "t1": 1.6
+    },
+    {
+     "w": "juice.",
+     "kw": true,
+     "phrase": 0,
+     "t0": 1.6,
+     "t1": 1.86
+    }
+   ],
+   "t0": 0.12,
+   "t1": 1.86
+  },
+  {
+   "words": [
+    {
+     "w": "Here's",
+     "kw": false,
+     "phrase": 0,
+     "t0": 2.36,
+     "t1": 2.6
+    },
+    {
+     "w": "why.",
+     "kw": true,
+     "phrase": 0,
+     "t0": 2.6,
+     "t1": 2.8
+    }
+   ],
+   "t0": 2.36,
+   "t1": 2.8
+  },
+  {
+   "words": [
+    {
+     "w": "It's",
+     "kw": false,
+     "phrase": 1,
+     "t0": 3.42,
+     "t1": 3.56
+    },
+    {
+     "w": "not",
+     "kw": false,
+     "phrase": 1,
+     "t0": 3.56,
+     "t1": 3.7
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 3.7,
+     "t1": 3.86
+    },
+    {
+     "w": "mint.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 3.86,
+     "t1": 4.12
+    }
+   ],
+   "t0": 3.42,
+   "t1": 4.12
+  },
+  {
+   "words": [
+    {
+     "w": "The",
+     "kw": false,
+     "phrase": 2,
+     "t0": 4.7,
+     "t1": 4.76
+    },
+    {
+     "w": "foam",
+     "kw": true,
+     "phrase": 2,
+     "t0": 4.76,
+     "t1": 5.16
+    },
+    {
+     "w": "switches",
+     "kw": false,
+     "phrase": 2,
+     "t0": 5.16,
+     "t1": 5.56
+    },
+    {
+     "w": "off",
+     "kw": false,
+     "phrase": 2,
+     "t0": 5.56,
+     "t1": 5.8
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 2,
+     "t0": 5.8,
+     "t1": 5.96
+    },
+    {
+     "w": "sweet",
+     "kw": false,
+     "phrase": 2,
+     "t0": 5.96,
+     "t1": 6.22
+    },
+    {
+     "w": "taste.",
+     "kw": false,
+     "phrase": 2,
+     "t0": 6.22,
+     "t1": 6.54
+    }
+   ],
+   "t0": 4.7,
+   "t1": 6.54
+  },
+  {
+   "words": [
+    {
+     "w": "Toothpaste",
+     "kw": false,
+     "phrase": 0,
+     "t0": 7.06,
+     "t1": 7.54
+    },
+    {
+     "w": "has",
+     "kw": false,
+     "phrase": 0,
+     "t0": 7.54,
+     "t1": 7.78
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 0,
+     "t0": 7.78,
+     "t1": 7.9
+    },
+    {
+     "w": "soap",
+     "kw": true,
+     "phrase": 0,
+     "t0": 7.9,
+     "t1": 8.24
+    },
+    {
+     "w": "in",
+     "kw": false,
+     "phrase": 0,
+     "t0": 8.24,
+     "t1": 8.4
+    },
+    {
+     "w": "it",
+     "kw": false,
+     "phrase": 0,
+     "t0": 8.4,
+     "t1": 8.5
+    }
+   ],
+   "t0": 7.06,
+   "t1": 8.5
+  },
+  {
+   "words": [
+    {
+     "w": "that",
+     "kw": false,
+     "phrase": 1,
+     "t0": 8.5,
+     "t1": 8.64
+    },
+    {
+     "w": "makes",
+     "kw": false,
+     "phrase": 1,
+     "t0": 8.64,
+     "t1": 8.84
+    },
+    {
+     "w": "all",
+     "kw": false,
+     "phrase": 1,
+     "t0": 8.84,
+     "t1": 9.04
+    },
+    {
+     "w": "that",
+     "kw": false,
+     "phrase": 1,
+     "t0": 9.04,
+     "t1": 9.18
+    },
+    {
+     "w": "foam.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 9.18,
+     "t1": 9.5
+    }
+   ],
+   "t0": 8.5,
+   "t1": 9.5
+  },
+  {
+   "words": [
+    {
+     "w": "That",
+     "kw": false,
+     "phrase": 0,
+     "t0": 10.02,
+     "t1": 10.12
+    },
+    {
+     "w": "soap",
+     "kw": false,
+     "phrase": 0,
+     "t0": 10.12,
+     "t1": 10.54
+    },
+    {
+     "w": "jams",
+     "kw": false,
+     "phrase": 0,
+     "t0": 10.54,
+     "t1": 11.08
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 11.08,
+     "t1": 11.26
+    },
+    {
+     "w": "sweet",
+     "kw": true,
+     "phrase": 0,
+     "t0": 11.26,
+     "t1": 11.54
+    },
+    {
+     "w": "taste",
+     "kw": false,
+     "phrase": 0,
+     "t0": 11.54,
+     "t1": 11.82
+    },
+    {
+     "w": "buds,",
+     "kw": false,
+     "phrase": 0,
+     "t0": 11.82,
+     "t1": 12.14
+    }
+   ],
+   "t0": 10.02,
+   "t1": 12.14
+  },
+  {
+   "words": [
+    {
+     "w": "so",
+     "kw": false,
+     "phrase": 1,
+     "t0": 12.14,
+     "t1": 12.5
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 12.5,
+     "t1": 12.62
+    },
+    {
+     "w": "sugar",
+     "kw": true,
+     "phrase": 1,
+     "t0": 12.62,
+     "t1": 12.92
+    },
+    {
+     "w": "goes",
+     "kw": false,
+     "phrase": 1,
+     "t0": 12.92,
+     "t1": 13.18
+    },
+    {
+     "w": "silent.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 13.18,
+     "t1": 13.62
+    }
+   ],
+   "t0": 12.14,
+   "t1": 13.62
+  },
+  {
+   "words": [
+    {
+     "w": "Then",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.16,
+     "t1": 14.38
+    },
+    {
+     "w": "it",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.38,
+     "t1": 14.62
+    },
+    {
+     "w": "strips",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.62,
+     "t1": 14.94
+    },
+    {
+     "w": "off",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.94,
+     "t1": 15.24
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 0,
+     "t0": 15.24,
+     "t1": 15.4
+    },
+    {
+     "w": "fatty",
+     "kw": true,
+     "phrase": 0,
+     "t0": 15.4,
+     "t1": 15.74
+    },
+    {
+     "w": "layer",
+     "kw": true,
+     "phrase": 0,
+     "t0": 15.74,
+     "t1": 16.12
+    }
+   ],
+   "t0": 14.16,
+   "t1": 16.12
+  },
+  {
+   "words": [
+    {
+     "w": "that",
+     "kw": false,
+     "phrase": 1,
+     "t0": 16.12,
+     "t1": 16.32
+    },
+    {
+     "w": "normally",
+     "kw": false,
+     "phrase": 1,
+     "t0": 16.32,
+     "t1": 16.7
+    },
+    {
+     "w": "keeps",
+     "kw": false,
+     "phrase": 1,
+     "t0": 16.7,
+     "t1": 17.06
+    },
+    {
+     "w": "bitter",
+     "kw": true,
+     "phrase": 1,
+     "t0": 17.06,
+     "t1": 17.38
+    },
+    {
+     "w": "quiet.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 17.38,
+     "t1": 17.84
+    }
+   ],
+   "t0": 16.12,
+   "t1": 17.84
+  },
+  {
+   "words": [
+    {
+     "w": "So",
+     "kw": false,
+     "phrase": 0,
+     "t0": 17.84,
+     "t1": 18.32
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.32,
+     "t1": 18.44
+    },
+    {
+     "w": "juice",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.44,
+     "t1": 18.68
+    },
+    {
+     "w": "hits",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.68,
+     "t1": 18.92
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.92,
+     "t1": 19.1
+    },
+    {
+     "w": "tongue",
+     "kw": false,
+     "phrase": 0,
+     "t0": 19.1,
+     "t1": 19.38
+    }
+   ],
+   "t0": 17.84,
+   "t1": 19.38
+  },
+  {
+   "words": [
+    {
+     "w": "as",
+     "kw": false,
+     "phrase": 1,
+     "t0": 19.38,
+     "t1": 19.6
+    },
+    {
+     "w": "pure",
+     "kw": false,
+     "phrase": 1,
+     "t0": 19.6,
+     "t1": 20.08
+    },
+    {
+     "w": "sour",
+     "kw": true,
+     "phrase": 1,
+     "t0": 20.08,
+     "t1": 20.58
+    },
+    {
+     "w": "and",
+     "kw": false,
+     "phrase": 1,
+     "t0": 20.58,
+     "t1": 20.88
+    },
+    {
+     "w": "bitter.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 20.88,
+     "t1": 21.16
+    }
+   ],
+   "t0": 19.38,
+   "t1": 21.16
+  },
+  {
+   "words": [
+    {
+     "w": "The",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.7,
+     "t1": 21.82
+    },
+    {
+     "w": "good",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.82,
+     "t1": 21.96
+    },
+    {
+     "w": "news?",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.96,
+     "t1": 22.16
+    }
+   ],
+   "t0": 21.7,
+   "t1": 22.16
+  },
+  {
+   "words": [
+    {
+     "w": "It",
+     "kw": false,
+     "phrase": 1,
+     "t0": 22.62,
+     "t1": 22.74
+    },
+    {
+     "w": "wears",
+     "kw": false,
+     "phrase": 1,
+     "t0": 22.74,
+     "t1": 22.9
+    },
+    {
+     "w": "off",
+     "kw": false,
+     "phrase": 1,
+     "t0": 22.9,
+     "t1": 23.14
+    },
+    {
+     "w": "in",
+     "kw": false,
+     "phrase": 1,
+     "t0": 23.14,
+     "t1": 23.26
+    },
+    {
+     "w": "minutes,",
+     "kw": true,
+     "phrase": 1,
+     "t0": 23.26,
+     "t1": 23.52
+    },
+    {
+     "w": "as",
+     "kw": false,
+     "phrase": 1,
+     "t0": 23.52,
+     "t1": 23.88
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 1,
+     "t0": 23.88,
+     "t1": 23.98
+    },
+    {
+     "w": "spit",
+     "kw": true,
+     "phrase": 1,
+     "t0": 23.98,
+     "t1": 24.24
+    },
+    {
+     "w": "washes",
+     "kw": false,
+     "phrase": 1,
+     "t0": 24.24,
+     "t1": 24.64
+    },
+    {
+     "w": "it",
+     "kw": false,
+     "phrase": 1,
+     "t0": 24.64,
+     "t1": 24.82
+    },
+    {
+     "w": "away.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 24.82,
+     "t1": 25.08
+    }
+   ],
+   "t0": 22.62,
+   "t1": 25.08
+  },
+  {
+   "words": [
+    {
+     "w": "Drink",
+     "kw": false,
+     "phrase": 0,
+     "t0": 25.6,
+     "t1": 25.76
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 25.76,
+     "t1": 25.92
+    },
+    {
+     "w": "juice",
+     "kw": false,
+     "phrase": 0,
+     "t0": 25.92,
+     "t1": 26.12
+    },
+    {
+     "w": "first,",
+     "kw": true,
+     "phrase": 0,
+     "t0": 26.12,
+     "t1": 26.48
+    }
+   ],
+   "t0": 25.6,
+   "t1": 26.48
+  },
+  {
+   "words": [
+    {
+     "w": "or",
+     "kw": false,
+     "phrase": 1,
+     "t0": 26.48,
+     "t1": 27.02
+    },
+    {
+     "w": "wait",
+     "kw": false,
+     "phrase": 1,
+     "t0": 27.02,
+     "t1": 27.3
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 1,
+     "t0": 27.3,
+     "t1": 27.46
+    },
+    {
+     "w": "bit",
+     "kw": false,
+     "phrase": 1,
+     "t0": 27.46,
+     "t1": 27.56
+    },
+    {
+     "w": "after",
+     "kw": false,
+     "phrase": 1,
+     "t0": 27.56,
+     "t1": 27.84
+    },
+    {
+     "w": "you",
+     "kw": false,
+     "phrase": 1,
+     "t0": 27.84,
+     "t1": 28.0
+    },
+    {
+     "w": "brush.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 28.0,
+     "t1": 28.2
+    }
+   ],
+   "t0": 26.48,
+   "t1": 28.2
+  }
+ ]
+}
