@@ -381,3 +381,26 @@
 - Scoring: D08 stale bread (posted 2026-12-02; Buffer metrics last refreshed ~17 h after posting, so not full 48 h numbers):
   TikTok 265 views, 7.47 s = **21.0 %** of 35.6 s; Instagram 197 views, 9.96 s = **28.0 %**; YouTube 142 views. Both TikTok and Instagram **under 35 %**
   (last docu-format video; D09/D10 are the hook-first fix). No outlier (TikTok median ~240). D09 metrics not refreshed yet (0 at the last refresh).
+
+## 2026-12-05 (nightly, unattended) — D11 why your foot falls asleep (hook-first remake of HIW18)
+- Retry step: no Buffer posts with status error in the last 2 days. D10 (2026-12-04 18:00) went out on all three channels (status sent).
+  Today (2026-12-05) was empty in Buffer, Metricool and posts.csv; ready/queue.json empty -> made slate row 1 (D11 foot-asleep remake).
+- Facts re-checked (MSD Manual "When the Foot Is Asleep", The Conversation, Cleveland Clinic): pressure on the nerve interferes with its
+  blood supply -> abnormal signals; moving relieves it; fades in a minute or two; see a doctor if tingling comes from nowhere or won't go away.
+- Twist line changed from the slate ("You squashed it and cut its blood supply...") to "It's not your foot sleeping. It's a nerve you squashed."
+  so line 2 has a "not X" word to strike (red marker on "foot" + X + NOPE). Blood supply moved to line 5. LOCKED before the take: 89 words / 466 chars.
+- ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **466 credits** (account 2,609 -> 3,075 used of 39,428; **36,353 left**).
+  Take 29.6 s; el_timings (HIW_TAIL=0.25) ASR matched all 89 words, 0 mismatches.
+- hookcheck: all PASS — first word 0.12 s, hook ends 2.20 s, 7 words, 30.0 s, 89 words.
+- Visual gate (stills 0-29.8 s every <=2 s + upload frames): PASS — crossed legs + red pinch + crackling foot moving at 0.0 s, no tab/labels before 2.0 s,
+  hero >= half width (legs ~90 %, nerve tube full width, tingle foot ~70 %, warning cards ~85 %), captions in the safe zone, strike on "foot",
+  continuous push from the leg into the squashed nerve, callouts + yellow labels, disclaimer on screen in the last line, hard cut back to the opening shot.
+  Fixed during review: "SQUASHED NERVE" label cut off at the left edge, pill-shaped "other leg" mass in the inside view (now a wider faded denim block
+  labelled YOUR OTHER LEG), ALL AT ONCE stamp over the tab, grey/ghostly tingle foot, empty frame before the first warning card, ghost leg in the myth overlay.
+- Built with HIW_MUSIC_START=13.97 (16.05 - 2.20 + 0.12). Upload 29.97 s, 9.0 MB, AAC audio, -14.8 LUFS.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b130703eeb274c85cf8a138, Instagram 6b130703eeb274c85cf8a179, YouTube 6b1307046a4ff8487fa4752f (media pinned to whatif-media 1445621).
+- Scoring: D09 knuckles (first hook-first Short, posted 2026-12-03; metrics refreshed ~16-23 h after posting): TikTok 327 views, 12.12 s = **42.9 %**;
+  Instagram **1,398 views**, 14.44 s = **51.0 %**; YouTube **1,486 views**. Both watch % now above 35 % (D07/D08 docu were 19-29 %).
+  **OUTLIER:** Instagram 1,398 = ~7x the channel median (197) and YouTube 1,486 = ~4x (354). Per the plan -> two more of this hook type within a week
+  (body "inside view" + myth strike: "This is what's actually happening inside your X"). D10 and D11 are already in this mould; consider pulling
+  slate row 7 "Why You Can't Swallow and Breathe" (throat cross-section) and row 12 "Ears Ring After Concerts" (inner-ear hairs) forward.
