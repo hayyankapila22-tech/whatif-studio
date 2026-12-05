@@ -404,3 +404,34 @@
   **OUTLIER:** Instagram 1,398 = ~7x the channel median (197) and YouTube 1,486 = ~4x (354). Per the plan -> two more of this hook type within a week
   (body "inside view" + myth strike: "This is what's actually happening inside your X"). D10 and D11 are already in this mould; consider pulling
   slate row 7 "Why You Can't Swallow and Breathe" (throat cross-section) and row 12 "Ears Ring After Concerts" (inner-ear hairs) forward.
+
+## 2026-12-06 (nightly, unattended) — D12 why ice floats (slate row 1)
+- Retry step: no Buffer posts with status error in the last 2 days. D11 (2026-12-05 18:00) went out on all three channels (status sent).
+  Today (2026-12-06) was empty in Buffer, Metricool and posts.csv; ready/queue.json empty -> made slate row 1 (D12 ice floats).
+- Facts re-checked (HyperPhysics water expansion, USGS water density, LibreTexts structure of ice, Britannica lakes freeze top down,
+  Penn State MATSE81): water expands ~9 % on freezing, open six-sided network with empty space, most substances are denser as solids,
+  ice lid insulates the lake (bottom ~4 C), fish survive; expansion bursts sealed containers.
+- Twist line changed from the slate ("Water grows when it freezes, which almost nothing else does.") to
+  "Most things shrink when they freeze. Water grows." so line 2 has a word to strike (red marker on "shrink" + X over the MOST THINGS beaker).
+  "Keeps the cold out" changed to "works like a blanket" before locking (more accurate). LOCKED before the take: 89 words / 480 chars.
+- ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **480 credits** (account 3,075 -> 3,555 used of 39,428; **35,873 left**).
+  The raw take was 32.6 s with the hook sentence ending at 3.3 s (fails the 3.0 s rule). No retake (credits rule): edited the SAME take instead —
+  pauses > 0.3 s trimmed to 0.24 s, the comma pause in the hook to 0.10 s, then atempo 1.04 (pitch kept). Original kept locally as vo_take_original.mp3.
+  el_timings (HIW_TAIL=0.25) ASR matched all 89 words, 0 mismatches.
+- hookcheck: all PASS — first word 0.12 s, 29.8 s, 89 words. Note: hookcheck measures phrase 0 only ("If ice sank," 1.02 s);
+  the full hook sentence ends at **2.76 s** (8 words) — also inside the 3.0 s rule.
+- Visual gate (stills 0-29.7 s every <=2 s + upload frames): PASS — cube sinking in the glass at 0.0 s, no tab/labels before 2.0 s,
+  hero >= half width (glass ~57 %, lake full width, beakers ~85 %, lattice full frame, soda can ~50-55 %), captions in the safe zone,
+  strike on "shrink", continuous push from the grown ice into its molecules, callouts + yellow labels, hard cut back to the opening shot.
+  Fixed during review: moon behind the captions, frozen fish invisible in the hook lake, molecule field ending in a visible rectangle
+  (field enlarged + culled), captions unreadable over the lattice (dark band), +9% stamp blowing up during the zoom (accents fade first),
+  beaker labels touching the HOW IT WORKS tab, MORE SPACE label covering ICE, soda can too small (< half width), BURST stamp red-on-red (now yellow),
+  slush spray flying into the captions.
+- Built with HIW_MUSIC_START=13.41 (16.05 - 2.76 + 0.12). Upload 29.77 s, 8.9 MB, AAC audio, -14.7 LUFS.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b14590f8f3fff7d7278f0b6, Instagram 6b1459106f7991d6c5cfc606, YouTube 6b145910917a597feb484d07 (media pinned to whatif-media b3b174b).
+- Scoring: D10 toothpaste + OJ (posted 2026-12-04; metrics refreshed ~15-24 h after posting): TikTok 301 views, 11.96 s = **41.5 %**;
+  Instagram **1,555 views**, 12.2 s = **42.4 %**; YouTube **1,227 views**. Both watch % above 35 %.
+  **OUTLIER again:** Instagram 1,555 = ~8x the earlier median (197), YouTube 1,227 = ~3.5x (354). Hook-first is now 2 for 2 on IG/YT —
+  the old docu medians no longer fit; from D12 on compare against the hook-first median (IG ~1,400-1,550, YT ~1,230-1,490, TikTok ~300-330).
+  TikTok stays flat at ~300 views for every format (not an outlier).
+- Housekeeping: both local clones were on a detached HEAD at the start; switched to main (fast-forward, nothing lost) before committing.
