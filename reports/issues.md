@@ -435,3 +435,26 @@
   the old docu medians no longer fit; from D12 on compare against the hook-first median (IG ~1,400-1,550, YT ~1,230-1,490, TikTok ~300-330).
   TikTok stays flat at ~300 views for every format (not an outlier).
 - Housekeeping: both local clones were on a detached HEAD at the start; switched to main (fast-forward, nothing lost) before committing.
+
+## 2026-12-07 (nightly, unattended) — D13 why pen caps have a hole (slate row 1)
+- Retry step: no Buffer posts with status error in the last 2 days. Today (2026-12-07) was empty in Buffer, Metricool and posts.csv;
+  ready/queue.json empty -> made slate row 1 (D13 pen cap hole).
+- Facts re-checked (Snopes "holes in pen caps prevent choking" = true, quoting BIC's FAQ on ISO 11540 vented caps; Make Tech Easier
+  on BIC Cristal + ISO 11540: one hole, several holes/air channels or a cap too big to inhale; barrel hole balances pressure so ink
+  flows; Mental Floss: caps get inhaled while chewed). Slate twist said "if you swallow it" — changed to the windpipe (inhaling),
+  which is what the standard is about. Kept numbers off screen (no study figures). Caption adds "don't chew your pen caps".
+- LOCKED before the take: 88 words / 425 chars. ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **425 credits**
+  (account 3,555 -> 3,980 used of 39,428; **35,448 left**). Raw take 26.7 s, hook sentence ended at 2.14 s — no edit needed.
+  el_timings ASR matched 88/88 words (only "pen's" heard as "pen").
+- hookcheck: all PASS — first word 0.12 s, hook ends 2.14 s (9 words), 27.4 s, 88 words.
+- Visual gate (stills 0-27.3 s every <=2 s + 12 upload frames): PASS — cap already rolling/flying in at 0.0 s, no tab/labels before 2.0 s,
+  hero >= half width (cap ~60-75 %, head ~60 %, windpipe ~52 %, cap pair ~75 %, pen ~85 %), captions in the safe zone, strike on "ink",
+  continuous push from the head into the windpipe, callouts + yellow labels, hard cut back to the opening shot.
+  Fixed during review: cap looked like a battery (now tapered), ink drop overlapping the cap + MYTH stamp gone too fast,
+  air jet too faint, caption unreadable over the windpipe (dark band), SEALED stamp below the safe zone, ladder-flat windpipe rings,
+  pen tip + ink line cropped by the zoom, LIFESAVER stamp touching the tab, AIR GROOVES callout pointing at the clip / gone too early.
+- Built with HIW_MUSIC_START=14.03 (16.05 - 2.14 + 0.12). Upload 27.43 s, 8.8 MB, AAC audio, -15.0 LUFS.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b15a9a9584d9bf481e9128c, Instagram 6b15a9ab584d9bf481e91559, YouTube 6b15a9b00b3f568c37cc3e2d (media pinned to whatif-media d7c98d0).
+- Scoring: D11 foot asleep (posted 2026-12-05; metrics refreshed ~17-25 h after posting): TikTok 296 views, 8.66 s = **28.9 % (< 35 %)**;
+  Instagram 1,365 views, 11.76 s = 39.2 %; YouTube 1,333 views. No outlier vs the hook-first median (IG ~1,400, YT ~1,300, TikTok ~300).
+  TikTok watch % miss: per the plan the next video changes only the first 2 s — D13 opens on the object already flying in with the hole circled by 1.3 s.
