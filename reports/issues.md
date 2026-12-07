@@ -458,3 +458,27 @@
 - Scoring: D11 foot asleep (posted 2026-12-05; metrics refreshed ~17-25 h after posting): TikTok 296 views, 8.66 s = **28.9 % (< 35 %)**;
   Instagram 1,365 views, 11.76 s = 39.2 %; YouTube 1,333 views. No outlier vs the hook-first median (IG ~1,400, YT ~1,300, TikTok ~300).
   TikTok watch % miss: per the plan the next video changes only the first 2 s — D13 opens on the object already flying in with the hole circled by 1.3 s.
+
+## 2026-12-08 (nightly, unattended) — D14 try humming with your nose shut (slate row 1)
+- Retry step: no Buffer posts with status error in the last 2 days (only the old 2026-11-16 / 11-22 errors remain, already handled).
+  Today (2026-12-08) was empty in Buffer, Metricool and posts.csv; ready/queue.json empty -> made slate row 1 (D14 nose hum).
+- Facts re-checked (Grunge "Why it's impossible to hum when holding your nose", Interesting Facts, Straight Dope; basic speech
+  science): a hum = lips closed, vocal folds buzz only while air flows up past them, the air leaves through the nose; pinch it and
+  the air is trapped, pressure evens out, flow stops, the sound dies within about a second. Script says "dies in a second" (honest:
+  you get a brief sound first). Twist written as "It's not your voice that quits. It's the air." (strike on "voice").
+- LOCKED before the take: 82 words / 422 chars. ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **422 credits**
+  (account 3,980 -> 4,402 used of 39,428; **35,026 left**). Raw take 26.4 s; "You can't." ended at 3.08 s with the head silence
+  (over the 3.0 s rule) -> no retake (credits rule): tightened the pause after "hum." by 0.24 s in the SAME take (silence only,
+  10 ms crossfade). Original kept locally as vo_take_original.mp3. el_timings ASR matched 82/82 words (only "airflow" heard as "air flow").
+- hookcheck: all PASS — first word 0.12 s, hook phrase ends 1.80 s (7 words), full hook sentence ends 2.80 s, 26.9 s, 82 words.
+- Visual gate (stills 0-26.8 s every <=2 s + 8 upload frames): PASS — hand already closing on the nose + hum wave moving at 0.0 s,
+  no tab/labels before 2.0 s, hero >= half width (head + hand ~75-85 %, folds ring ~67 %, cross-section head ~70 %), captions in the
+  safe zone, strike on "voice", continuous push from the pinched nose down the throat into the vocal folds, callouts + yellow labels,
+  hard cut back to the opening shot. Fixed during review: palm cut off with a hard edge, zoom-out jump between twist and throat
+  (now one continuous push), folds too wide, AIR label under the hand, TRAPPED / NO HUM stamps touching the tab / gauge.
+- Built with HIW_MUSIC_START=13.37 (16.05 - 2.80 + 0.12). Upload 26.87 s, 8.8 MB, AAC audio, -15.4 LUFS.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b16fb72fe1b18a6f1a80bd0, Instagram 6b16fb73d77e45e9d1b2040f, YouTube 6b16fb74ef482d194dc7b9bb (media pinned to whatif-media 04a7f1e).
+- Scoring: D12 ice floats (posted 2026-12-06): TikTok 324 views, 11.32 s = 38.0 %; Instagram **348 views**, 13.14 s = 44.1 %;
+  YouTube 1,185 views. Watch % fine everywhere (>= 35 %). No outlier high. **Instagram views far below the hook-first median
+  (~1,400)** — but Buffer's IG metrics were last refreshed 2026-12-07 03:23 UTC (only ~17 h after posting), so it may be stale;
+  re-check D12 Instagram next run before reading anything into it.
