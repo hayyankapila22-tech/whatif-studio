@@ -1,0 +1,710 @@
+{
+ "duration": 28.48,
+ "phrases": [
+  {
+   "words": [
+    {
+     "w": "There's",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.12,
+     "t1": 0.36
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.36,
+     "t1": 0.48
+    },
+    {
+     "w": "tiny",
+     "kw": false,
+     "phrase": 0,
+     "t0": 0.48,
+     "t1": 0.78
+    },
+    {
+     "w": "hole",
+     "kw": true,
+     "phrase": 0,
+     "t0": 0.78,
+     "t1": 1.14
+    },
+    {
+     "w": "in",
+     "kw": false,
+     "phrase": 0,
+     "t0": 1.14,
+     "t1": 1.38
+    },
+    {
+     "w": "every",
+     "kw": false,
+     "phrase": 0,
+     "t0": 1.38,
+     "t1": 1.82
+    },
+    {
+     "w": "plane",
+     "kw": false,
+     "phrase": 0,
+     "t0": 1.82,
+     "t1": 2.14
+    },
+    {
+     "w": "window.",
+     "kw": false,
+     "phrase": 0,
+     "t0": 2.14,
+     "t1": 2.54
+    }
+   ],
+   "t0": 0.12,
+   "t1": 2.54
+  },
+  {
+   "words": [
+    {
+     "w": "Here's",
+     "kw": false,
+     "phrase": 1,
+     "t0": 2.98,
+     "t1": 3.24
+    },
+    {
+     "w": "why.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 3.24,
+     "t1": 3.46
+    }
+   ],
+   "t0": 2.98,
+   "t1": 3.46
+  },
+  {
+   "words": [
+    {
+     "w": "It's",
+     "kw": false,
+     "phrase": 0,
+     "t0": 4.18,
+     "t1": 4.32
+    },
+    {
+     "w": "not",
+     "kw": false,
+     "phrase": 0,
+     "t0": 4.32,
+     "t1": 4.46
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 0,
+     "t0": 4.46,
+     "t1": 4.6
+    },
+    {
+     "w": "crack.",
+     "kw": true,
+     "phrase": 0,
+     "t0": 4.6,
+     "t1": 4.88
+    }
+   ],
+   "t0": 4.18,
+   "t1": 4.88
+  },
+  {
+   "words": [
+    {
+     "w": "It's",
+     "kw": false,
+     "phrase": 1,
+     "t0": 5.46,
+     "t1": 5.56
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 1,
+     "t0": 5.56,
+     "t1": 5.64
+    },
+    {
+     "w": "safety",
+     "kw": true,
+     "phrase": 1,
+     "t0": 5.64,
+     "t1": 5.94
+    },
+    {
+     "w": "trick.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 5.94,
+     "t1": 6.28
+    }
+   ],
+   "t0": 5.46,
+   "t1": 6.28
+  },
+  {
+   "words": [
+    {
+     "w": "Your",
+     "kw": false,
+     "phrase": 0,
+     "t0": 6.94,
+     "t1": 7.02
+    },
+    {
+     "w": "window",
+     "kw": false,
+     "phrase": 0,
+     "t0": 7.02,
+     "t1": 7.3
+    },
+    {
+     "w": "is",
+     "kw": false,
+     "phrase": 0,
+     "t0": 7.3,
+     "t1": 7.56
+    },
+    {
+     "w": "three",
+     "kw": true,
+     "phrase": 0,
+     "t0": 7.56,
+     "t1": 7.9
+    },
+    {
+     "w": "panes,",
+     "kw": false,
+     "phrase": 0,
+     "t0": 7.9,
+     "t1": 8.52
+    }
+   ],
+   "t0": 6.94,
+   "t1": 8.52
+  },
+  {
+   "words": [
+    {
+     "w": "and",
+     "kw": false,
+     "phrase": 1,
+     "t0": 8.64,
+     "t1": 8.72
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 8.72,
+     "t1": 8.86
+    },
+    {
+     "w": "hole",
+     "kw": false,
+     "phrase": 1,
+     "t0": 8.86,
+     "t1": 9.1
+    },
+    {
+     "w": "is",
+     "kw": false,
+     "phrase": 1,
+     "t0": 9.1,
+     "t1": 9.38
+    },
+    {
+     "w": "in",
+     "kw": false,
+     "phrase": 1,
+     "t0": 9.38,
+     "t1": 9.48
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 9.48,
+     "t1": 9.56
+    },
+    {
+     "w": "middle.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 9.56,
+     "t1": 9.8
+    }
+   ],
+   "t0": 8.64,
+   "t1": 9.8
+  },
+  {
+   "words": [
+    {
+     "w": "Up",
+     "kw": false,
+     "phrase": 0,
+     "t0": 10.44,
+     "t1": 10.58
+    },
+    {
+     "w": "high,",
+     "kw": false,
+     "phrase": 0,
+     "t0": 10.58,
+     "t1": 10.9
+    }
+   ],
+   "t0": 10.44,
+   "t1": 10.9
+  },
+  {
+   "words": [
+    {
+     "w": "cabin",
+     "kw": false,
+     "phrase": 1,
+     "t0": 11.3,
+     "t1": 11.5
+    },
+    {
+     "w": "air",
+     "kw": false,
+     "phrase": 1,
+     "t0": 11.5,
+     "t1": 11.74
+    },
+    {
+     "w": "pushes",
+     "kw": false,
+     "phrase": 1,
+     "t0": 11.74,
+     "t1": 12.1
+    },
+    {
+     "w": "out",
+     "kw": true,
+     "phrase": 1,
+     "t0": 12.1,
+     "t1": 12.32
+    },
+    {
+     "w": "hard",
+     "kw": false,
+     "phrase": 1,
+     "t0": 12.32,
+     "t1": 12.72
+    },
+    {
+     "w": "on",
+     "kw": false,
+     "phrase": 1,
+     "t0": 12.72,
+     "t1": 12.9
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 12.9,
+     "t1": 13.0
+    },
+    {
+     "w": "window.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 13.0,
+     "t1": 13.24
+    }
+   ],
+   "t0": 11.3,
+   "t1": 13.24
+  },
+  {
+   "words": [
+    {
+     "w": "The",
+     "kw": false,
+     "phrase": 0,
+     "t0": 13.8,
+     "t1": 13.92
+    },
+    {
+     "w": "hole",
+     "kw": false,
+     "phrase": 0,
+     "t0": 13.92,
+     "t1": 14.22
+    },
+    {
+     "w": "lets",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.22,
+     "t1": 14.48
+    },
+    {
+     "w": "that",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.48,
+     "t1": 14.68
+    },
+    {
+     "w": "push",
+     "kw": false,
+     "phrase": 0,
+     "t0": 14.68,
+     "t1": 14.94
+    },
+    {
+     "w": "through,",
+     "kw": true,
+     "phrase": 0,
+     "t0": 14.94,
+     "t1": 15.3
+    }
+   ],
+   "t0": 13.8,
+   "t1": 15.3
+  },
+  {
+   "words": [
+    {
+     "w": "so",
+     "kw": false,
+     "phrase": 1,
+     "t0": 15.56,
+     "t1": 15.72
+    },
+    {
+     "w": "only",
+     "kw": false,
+     "phrase": 1,
+     "t0": 15.72,
+     "t1": 16.12
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 16.12,
+     "t1": 16.32
+    },
+    {
+     "w": "outer",
+     "kw": true,
+     "phrase": 1,
+     "t0": 16.32,
+     "t1": 16.64
+    },
+    {
+     "w": "pane",
+     "kw": false,
+     "phrase": 1,
+     "t0": 16.64,
+     "t1": 16.96
+    },
+    {
+     "w": "holds",
+     "kw": false,
+     "phrase": 1,
+     "t0": 16.96,
+     "t1": 17.3
+    },
+    {
+     "w": "it.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 17.3,
+     "t1": 17.5
+    }
+   ],
+   "t0": 15.56,
+   "t1": 17.5
+  },
+  {
+   "words": [
+    {
+     "w": "So",
+     "kw": false,
+     "phrase": 0,
+     "t0": 17.98,
+     "t1": 18.08
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.08,
+     "t1": 18.22
+    },
+    {
+     "w": "middle",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.22,
+     "t1": 18.48
+    },
+    {
+     "w": "pane",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.48,
+     "t1": 18.74
+    },
+    {
+     "w": "is",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.74,
+     "t1": 18.94
+    },
+    {
+     "w": "a",
+     "kw": false,
+     "phrase": 0,
+     "t0": 18.94,
+     "t1": 19.04
+    },
+    {
+     "w": "backup",
+     "kw": true,
+     "phrase": 0,
+     "t0": 19.04,
+     "t1": 19.38
+    }
+   ],
+   "t0": 17.98,
+   "t1": 19.38
+  },
+  {
+   "words": [
+    {
+     "w": "if",
+     "kw": false,
+     "phrase": 1,
+     "t0": 19.38,
+     "t1": 19.68
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 19.68,
+     "t1": 19.8
+    },
+    {
+     "w": "outer",
+     "kw": false,
+     "phrase": 1,
+     "t0": 19.8,
+     "t1": 20.08
+    },
+    {
+     "w": "one",
+     "kw": false,
+     "phrase": 1,
+     "t0": 20.08,
+     "t1": 20.3
+    },
+    {
+     "w": "breaks.",
+     "kw": true,
+     "phrase": 1,
+     "t0": 20.3,
+     "t1": 20.58
+    }
+   ],
+   "t0": 19.38,
+   "t1": 20.58
+  },
+  {
+   "words": [
+    {
+     "w": "The",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.28,
+     "t1": 21.38
+    },
+    {
+     "w": "hole",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.38,
+     "t1": 21.6
+    },
+    {
+     "w": "also",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.6,
+     "t1": 21.98
+    },
+    {
+     "w": "lets",
+     "kw": false,
+     "phrase": 0,
+     "t0": 21.98,
+     "t1": 22.22
+    },
+    {
+     "w": "moisture",
+     "kw": true,
+     "phrase": 0,
+     "t0": 22.22,
+     "t1": 22.64
+    },
+    {
+     "w": "out,",
+     "kw": false,
+     "phrase": 0,
+     "t0": 22.64,
+     "t1": 22.96
+    }
+   ],
+   "t0": 21.28,
+   "t1": 22.96
+  },
+  {
+   "words": [
+    {
+     "w": "so",
+     "kw": false,
+     "phrase": 1,
+     "t0": 22.96,
+     "t1": 23.22
+    },
+    {
+     "w": "your",
+     "kw": false,
+     "phrase": 1,
+     "t0": 23.22,
+     "t1": 23.36
+    },
+    {
+     "w": "window",
+     "kw": false,
+     "phrase": 1,
+     "t0": 23.36,
+     "t1": 23.6
+    },
+    {
+     "w": "doesn't",
+     "kw": false,
+     "phrase": 1,
+     "t0": 23.6,
+     "t1": 23.9
+    },
+    {
+     "w": "fog",
+     "kw": true,
+     "phrase": 1,
+     "t0": 23.9,
+     "t1": 24.06
+    },
+    {
+     "w": "up.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 24.06,
+     "t1": 24.32
+    }
+   ],
+   "t0": 22.96,
+   "t1": 24.32
+  },
+  {
+   "words": [
+    {
+     "w": "That",
+     "kw": false,
+     "phrase": 0,
+     "t0": 24.8,
+     "t1": 24.98
+    },
+    {
+     "w": "tiny",
+     "kw": false,
+     "phrase": 0,
+     "t0": 24.98,
+     "t1": 25.4
+    },
+    {
+     "w": "hole",
+     "kw": false,
+     "phrase": 0,
+     "t0": 25.4,
+     "t1": 25.76
+    }
+   ],
+   "t0": 24.8,
+   "t1": 25.76
+  },
+  {
+   "words": [
+    {
+     "w": "is",
+     "kw": false,
+     "phrase": 1,
+     "t0": 25.76,
+     "t1": 26.02
+    },
+    {
+     "w": "keeping",
+     "kw": false,
+     "phrase": 1,
+     "t0": 26.02,
+     "t1": 26.26
+    },
+    {
+     "w": "you",
+     "kw": false,
+     "phrase": 1,
+     "t0": 26.26,
+     "t1": 26.48
+    },
+    {
+     "w": "safe",
+     "kw": true,
+     "phrase": 1,
+     "t0": 26.48,
+     "t1": 26.78
+    },
+    {
+     "w": "the",
+     "kw": false,
+     "phrase": 1,
+     "t0": 26.78,
+     "t1": 26.98
+    },
+    {
+     "w": "whole",
+     "kw": false,
+     "phrase": 1,
+     "t0": 26.98,
+     "t1": 27.28
+    },
+    {
+     "w": "flight.",
+     "kw": false,
+     "phrase": 1,
+     "t0": 27.28,
+     "t1": 27.58
+    }
+   ],
+   "t0": 25.76,
+   "t1": 27.58
+  }
+ ]
+}

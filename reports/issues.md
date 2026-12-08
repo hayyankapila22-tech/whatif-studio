@@ -482,3 +482,35 @@
   YouTube 1,185 views. Watch % fine everywhere (>= 35 %). No outlier high. **Instagram views far below the hook-first median
   (~1,400)** — but Buffer's IG metrics were last refreshed 2026-12-07 03:23 UTC (only ~17 h after posting), so it may be stale;
   re-check D12 Instagram next run before reading anything into it.
+
+## 2026-12-09 (nightly, unattended) — D15 the tiny hole in plane windows (slate row 1)
+- Retry step: no Buffer posts with status error in the last 2 days. Today (2026-12-09) was empty in Buffer, Metricool and
+  posts.csv; ready/queue.json empty -> made slate row 1 (D15 plane window hole).
+- Facts re-checked (Mental Floss, ScienceAlert w/ GKN Aerospace quote, Time 4725944, GlobalAir 2025-08-22): 3 panes; the
+  breather/bleed hole is in the MIDDLE pane; it lets cabin pressure into the gap so only the OUTER pane carries the load, the
+  middle pane is the backup if the outer fails; it also lets moisture out so the panes don't fog. Twist written as
+  "It's not a crack. It's a safety trick." (strike on "crack").
+- LOCKED before the take: 87 words / 441 chars. ElevenLabs: ONE take (Mark, eleven_v4, generations_count 1) = **441 credits**
+  (account 4,402 -> 4,843 used of 39,428; **34,585 left**). Raw take 27.8 s, no edits. el_timings ASR matched 87/87 words
+  (only "plane" heard as "plain").
+- hookcheck: all PASS — first word 0.12 s, hook phrase ends 2.54 s (8 words), full hook sentence ("Here's why.") ends 3.46 s,
+  28.5 s, 87 words.
+- Visual gate (stills 0-28.3 s every <=2 s + 10 upload frames): PASS — clouds sliding + wing at 0.0 s, red circle on the hole
+  by ~1 s, no labels/tab before 2.0 s, hero >= half width (window bezel ~65 %, 3/4 panes ~63 %, side cross-section with plane
+  wall ~69 %), captions in the safe zone, strike on "crack", one continuous push from the window into its panes (3D rig front ->
+  3/4 -> side), hard cut back to the opening shot. Fixed during review: wing tip sat behind the hole, INNER/MIDDLE/OUTER labels
+  overlapping (more pane spacing), sky started mid-window in the side view (now starts at the outer pane), wall top touched
+  two-line captions, HOLDS IT label on top of the pane, MYTH stamp on the X.
+- Built with HIW_MUSIC_START=12.71 (16.05 - 3.46 + 0.12; drop right after "Here's why."). Upload 28.47 s, 8.9 MB, AAC audio,
+  -15.0 LUFS.
+- Buffer `upload_asset` now refuses ("connector requires additional permissions") — not needed: create_post still accepts the
+  video by URL (`{video:{id:null,url:<pinned raw URL>}}`), same as earlier posts. If create_post ever starts requiring an asset
+  id, the owner must reconnect Buffer with the extra permission.
+- Booked 18:00 +08:00 in Buffer: TikTok 6b184d0b8d18d3afeeea3f4a, Instagram 6b184d138266066a9565fb2d, YouTube 6b184d14b79bec2d728790cb (media pinned to whatif-media d9ceb71).
+- Scoring: D13 pen cap (posted 2026-12-07): TikTok 308 views, 11.75 s = 42.9 %; Instagram **189 views**, 28.26 s avg (= 103 %,
+  loops; metrics refreshed only ~17 h after posting); **YouTube 2 views** (metrics refreshed 2026-12-08 14:46 UTC, ~29 h after
+  posting) — far below the YouTube median (~1,300). Possible block/claim (Timeless music, Content ID) or the Short not being
+  pushed; Buffer shows status "sent" with a live link (youtube.com/shorts/RW_5FFYnCtU). **Owner: please check that Short in
+  YouTube Studio for a copyright claim or restriction.** Not an outlier high. Watch % fine (>= 35 %).
+  D12 Instagram re-check: 357 views (Buffer metrics still dated 2026-12-08 03:23 UTC, not refreshed since) — the IG drop on
+  D12 + D13 (~350 / ~190 vs ~1,400 median) looks real-ish but both reads are early; re-check next run.
