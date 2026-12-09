@@ -1,0 +1,10 @@
+parts/
+*.mp4
+*.wav
+*.mp3
+still_*.png
+grain*.png
+list.txt
+ln.json
+*.log
+shot_*/

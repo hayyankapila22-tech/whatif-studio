@@ -514,3 +514,23 @@
   YouTube Studio for a copyright claim or restriction.** Not an outlier high. Watch % fine (>= 35 %).
   D12 Instagram re-check: 357 views (Buffer metrics still dated 2026-12-08 03:23 UTC, not refreshed since) — the IG drop on
   D12 + D13 (~350 / ~190 vs ~1,400 median) looks real-ish but both reads are early; re-check next run.
+
+## 2026-12-09 (owner live in chat) — PREMIUM direction + D16 eggs made day-ahead
+- Owner: "today's video was amazing, the 3D visuals wow ... hella outstanding quality ... do you recommend Blender?"
+- Blender test on this 2-CPU cloud box (no GPU): Cycles 1080x1920 16 spp = 60 s/frame; 50 % size 8 spp + denoise = 10-25 s/frame
+  (near-identical after upscale); Eevee only via software GL = 56 s/frame and worse glass. -> Blender for 1-2 hero shots per video.
+- Built: tools/blender (bl.py, render.sh; bpy 5.3.1 venv in /home/claude/bpyenv, setup.sh installs it), engine Seq / motion_blur_frame /
+  light_sweep / soft_shadow, rig3d.py (smooth-shaded real-time 3D), tools/contact.py + tools/REVIEW.md (fresh-eyes review gate),
+  RUNBOOK_HIW top section (day-ahead + premium). New nightly prompt saved in howitworks/NIGHTLY_PROMPT.md — the scheduled task
+  could NOT be updated from this turn (needs the owner's OK in a new message); until then the old prompt runs (it will find
+  2026-12-10 booked and only score).
+- D16 eggs: facts re-checked (USDA ARS, Mental Floss, ANSI; NPR blocked). LOCKED 86 words / 437 chars; ONE ElevenLabs take = 437 credits
+  (4,843 -> 5,280 used of 39,428; **34,148 left**). ASR matched; hookcheck PASS (hook phrase 2.12 s, sentence 3.88 s, 29.8 s).
+  Blender: shot_a 221 frames (~20 s/frame, 75 min), shot_b 127 frames (~22 s/frame, 45 min). HIW_MUSIC_START=12.29. Upload 29.7 s,
+  8.9 MB, AAC, -15.3 LUFS. Booked 2026-12-10 18:00: TikTok 6b196893c2ac406dca342968, IG 6b1968942f4136d9d9890a79,
+  YouTube 6b196894c2ac406dca342a39 (media pinned to whatif-media e6cb97c).
+- Fresh-eyes reviews (each a new agent, contact sheets only): v1 6.1 FAIL (static 0-7 s + 11-24 s, weak frame 0, washed-out fridge side);
+  v2 6.8 FAIL (static opening, flat cross-section, caption collisions); v3 6.9 FAIL but every line >= 6 (thumb-stop 6, signature 6,
+  premium 6, pace 6) -> booked per REVIEW.md after fixing its technical flaws (edge strip, label stack, "PORES EXPOSED").
+  Lessons for next videos: the hook must change shot by ~1.5 s (not just a push-in); keep drawn mechanism scenes <= 6 s per camera
+  setup; make the signature 3D moment longer (3-4 s) and the hero; put a recognisable object cue on both sides of a split (fridge door).
