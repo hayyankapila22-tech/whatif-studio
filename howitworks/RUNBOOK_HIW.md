@@ -1,3 +1,32 @@
+# ★★★★★★ OWNER DIRECTION 2026-12-09 — PREMIUM QUALITY ("hella outstanding", overrides anything below it disagrees with)
+Owner after D15 (3D plane window): "the 3D visuals wow — put more effort into quality, the kind that makes people want to watch."
+Everything in the HOOK-FIRST section below still applies (hook rules, 8 lines, voice, credits rule, gate). On top of it:
+- **Day-ahead:** each nightly run makes TOMORROW's video and books it right away for tomorrow 18:00 (+08:00) on all three
+  channels. Today's slot was booked by the previous night. If today is somehow empty, first book a ready/ video; only if
+  there is none, make one for today (same quality bar) and then still make tomorrow's.
+- **Signature moment (plan it first):** write `prompt.md` with a shot list BEFORE the script is locked: 6-9 shots, each
+  tied to a line, and ONE signature moment people would rewatch (D15: the window turns and comes apart into 3 panes;
+  D16: the egg's coat lights up and a quarter slides away). The hook shot and the signature moment get the most care.
+- **3D everywhere:** `rig3d.py` (real-time shaded 3D: lathe / prism / box solids, smooth shading, depth sort, explode,
+  contact shadows) for turn-and-take-apart moves; drawn macro cross-sections get depth (a visible top face, like a cut
+  slice) instead of flat bands (see D16 `cross_section`).
+- **Blender hero shots (recommended, measured 2026-12-09):** `/home/claude/bpyenv` (setup.sh installs it). Cycles on CPU
+  only (no GPU; Eevee in software is slower and worse): 50 % size, 8-10 samples + denoise ≈ 15-25 s/frame. So 1-2 hero
+  shots per video, 4-7 s each (≈ 30-80 min of rendering, in the background while you build the 2D parts). Write
+  `shot_x.py` with `tools/blender/bl.py` (egg/box/cylinder, materials, studio lights, camera keys timed from timings.json,
+  boolean cut-aways), render ONE test frame first (`BL_TEST=<frame> bash ../../tools/blender/render.sh shot_x.py`), LOOK
+  at it, fix, then render the sequence in the background (`BL_SPP=8 bash ../../tools/blender/render.sh shot_x.py`;
+  one shot at a time; `shot_x/DONE` when finished). Composite with `Seq(f"{D}/shot_x", t0)` in episode.py and put the
+  docu accents / captions on top. Don't run test frames while a sequence renders (it halves the speed).
+  Reference: `episodes/d16_eggs_fridge` (shot_a split hook, shot_b cut-away, cross-section, motion blur).
+- **Polish:** motion blur is on in every render (`motion_blur_frame`, HIW_MB=3), `light_sweep` on reveals, `soft_shadow`
+  under drawn objects, sfx on every visual hit, slow push-ins on every shot (nothing static).
+- **Fresh-eyes review (gate):** after the build, `python3 tools/contact.py <upload.mp4> sheet.png 1.0` (+ a 0.25 s sheet of
+  the first 4 s) and spawn ONE separate reviewer agent with only the script, the sheets and `tools/REVIEW.md`. Pass =
+  every line ≥ 7 and average ≥ 8; else fix the named problems, rebuild and re-review (max 2 rounds). Log the scores.
+- Time budget per night: plan 20 min, voice + timings 5 min, Blender 30-80 min (background), 2D build 60-90 min, review
+  20 min. Start the Blender render as early as possible.
+
 # ★★★★★ OWNER DIRECTION 2026-12-02 — HOOK-FIRST FORMAT (overrides the docu-collage look and the script notes below)
 Plan doc (read it): https://claude.ai/artifact/TmnpmW4UbBEBbmHyxoG4Em ("Hook-First Shorts Plan"). Cadence stays 1 Short a day at
 18:00 Asia/Shanghai on TikTok + Instagram + YouTube via Buffer (section below). Episode ids continue D09, D10, …

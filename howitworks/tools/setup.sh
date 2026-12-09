@@ -20,4 +20,10 @@ if [ ! -x "$CBX/bin/python" ] || ! "$CBX/bin/python" -c "import chatterbox" 2>/d
 fi
 "$CBX/bin/python" -c "from chatterbox.tts import ChatterboxTTS; ChatterboxTTS.from_pretrained(device='cpu')" >/dev/null 2>&1 \
   && echo "Chatterbox ready ($CBX)" || echo "WARNING: Chatterbox not available -> tts.py falls back to Kokoro (log it in reports/issues.md)"
+# Blender (owner 2026-12-09): bpy module for hero shots (tools/blender/), own venv, ~430 MB wheel from PyPI, ~1 min.
+BPY=/home/claude/bpyenv
+if [ ! -x "$BPY/bin/python" ] || ! "$BPY/bin/python" -c "import bpy" 2>/dev/null; then
+  python3 -m venv "$BPY" && "$BPY/bin/pip" install -q bpy 2>&1 | grep -v -i warn || true
+fi
+"$BPY/bin/python" -c "import bpy; print('Blender', bpy.app.version_string, 'ready ($BPY)')" 2>/dev/null | tail -1 || echo "WARNING: bpy not available -> no Blender hero shots tonight (log it)"
 echo "HIW setup ok -> $A"

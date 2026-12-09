@@ -353,3 +353,71 @@ def grain(c, t, path):
         GRAIN = [skia.Image.open(f"{path}/grain{i}.png") for i in range(4)]
     gp = skia.Paint(); gp.setBlendMode(skia.BlendMode.kOverlay); gp.setAlphaf(0.10)
     c.drawImage(GRAIN[int(t * FPS) % 4], 0, 0, SAMP, gp)
+
+
+# ---------------- premium toolkit (owner 2026-12-09: "hella outstanding quality") ----------------
+class Seq:
+    """A rendered PNG sequence (Blender hero shot: shot_x/0000.png ...) placed on the episode timeline.
+    t0 = episode time of frame 0. draw() covers the frame (upscaled with mipmaps) with optional push-in zoom,
+    colour grade and a crop rect in source pixels; loop=False holds the last frame."""
+    def __init__(self, folder, t0, fps=FPS, loop=False):
+        self.folder = folder; self.t0 = t0; self.fps = fps; self.loop = loop; self.cache = {}
+        self.n = len([f for f in os.listdir(folder) if f[:4].isdigit() and f.endswith(".png")])
+
+    def image(self, t):
+        if self.n == 0: return None
+        i = int(round((t - self.t0) * self.fps))
+        i = i % self.n if self.loop else max(0, min(self.n - 1, i))
+        if i not in self.cache:
+            if len(self.cache) > 6: self.cache.pop(next(iter(self.cache)))
+            self.cache[i] = skia.Image.open(f"{self.folder}/{i:04d}.png")
+        return self.cache[i]
+
+    def draw(self, c, t, zoom=1.0, cx=W / 2, cy=H / 2, src=None, alpha=1.0, sat=1.0, bright=1.0, tint=None):
+        img = self.image(t)
+        if img is None: return
+        sw, sh = img.width(), img.height()
+        src = src or skia.Rect.MakeWH(sw, sh)
+        s = W / src.width()                                   # fit width
+        c.save(); c.translate(cx, cy); c.scale(zoom, zoom); c.translate(-W / 2, -H / 2)
+        p = skia.Paint(); p.setAlphaf(alpha)
+        if sat != 1.0 or bright != 1.0 or tint:
+            r_, g_, b_ = (0.2126, 0.7152, 0.0722); k = 1 - sat
+            m = [r_ * k + sat, g_ * k, b_ * k, 0, 0,
+                 r_ * k, g_ * k + sat, b_ * k, 0, 0,
+                 r_ * k, g_ * k, b_ * k + sat, 0, 0,
+                 0, 0, 0, 1, 0]
+            for row in range(3):
+                for col_ in range(3): m[row * 5 + col_] *= bright * (tint[row] if tint else 1)
+            p.setColorFilter(skia.ColorFilters.Matrix(m))
+        dst = skia.Rect.MakeXYWH(0, 0, W, src.height() * s)
+        c.drawImageRect(img, src, dst, skia.SamplingOptions(skia.CubicResampler.Mitchell()), p)
+        c.restore()
+
+
+def motion_blur_frame(frame_fn, t, n=3, shutter=0.5):
+    """temporal supersampling: average n sub-frames inside a half-frame shutter (real camera motion blur).
+    Use in episode.py's render loop: arr = motion_blur_frame(frame, fi / FPS). n=1 disables (stills)."""
+    import numpy as np
+    if n <= 1: return frame_fn(t)
+    acc = None
+    for k in range(n):
+        f = frame_fn(t + (k / (n - 1) - 0.5) * shutter / FPS).astype(np.float32)
+        acc = f if acc is None else acc + f
+    return (acc / n).astype(np.uint8)
+
+
+def soft_shadow(c, cx, cy, rx, ry, a=0.55):
+    """contact shadow under a drawn object (grounds it in space)"""
+    c.drawOval(skia.Rect.MakeLTRB(cx - rx, cy - ry, cx + rx, cy + ry), paint("#000000", a, blur=ry * 0.9 + 6))
+
+
+def light_sweep(c, path, t, t0, dur=0.6, w=120, a=0.5):
+    """a specular highlight sweeping across a shape (premium 'shine' on reveals)"""
+    u = prog(t, t0, dur)
+    if u <= 0 or u >= 1: return
+    b = path.getBounds(); x = lerp(b.left() - w * 2, b.right() + w, u)
+    c.save(); c.clipPath(path, doAntiAlias=True)
+    p = skia.Path(); p.moveTo(x, b.top()); p.lineTo(x + w, b.top()); p.lineTo(x + w - 260, b.bottom()); p.lineTo(x - 260, b.bottom()); p.close()
+    c.drawPath(p, paint("#ffffff", a * math.sin(math.pi * u), blur=18))
+    c.restore()
