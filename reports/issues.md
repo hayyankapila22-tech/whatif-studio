@@ -534,3 +534,17 @@
   premium 6, pace 6) -> booked per REVIEW.md after fixing its technical flaws (edge strip, label stack, "PORES EXPOSED").
   Lessons for next videos: the hook must change shot by ~1.5 s (not just a push-in); keep drawn mechanism scenes <= 6 s per camera
   setup; make the signature 3D moment longer (3-4 s) and the hero; put a recognisable object cue on both sides of a split (fridge door).
+
+## 2026-12-10 (scheduled run, 02:18 Asia/Shanghai) — today already booked, scoring only
+- No Buffer posts with status error in the last 2 days; nothing to retry.
+- 2026-12-10 18:00 already booked by last night's run (D16 eggs): TikTok 6b196893c2ac406dca342968, IG 6b1968942f4136d9d9890a79,
+  YouTube 6b196894c2ac406dca342a39 — all three still `scheduled`, media pinned to whatif-media e6cb97c. No new video made.
+- Day-ahead note: the runbook top section (2026-12-09) says each night makes TOMORROW's video, but the scheduled task's stored
+  prompt (still the 2026-12-02 version) says "if today is already booked, score and finish". Followed the stored prompt
+  (no ElevenLabs credits spent, 0 used). The next run (2026-12-11 ~02:18) will find 12-11 empty and make D17 (slate row 1,
+  cats landing) for that same day. Owner: approve howitworks/NIGHTLY_PROMPT.md as the task prompt to switch to day-ahead.
+- Scoring D14 nose hum (posted 2026-12-08): TikTok 351 views, 12.09 s = 45.0 %; Instagram 1,565 views, 14.06 s = 52.3 %
+  (best IG watch % of the hook-first run, IG back to normal after D12/D13); YouTube 1,181 views. No watch % under 35, no outlier.
+- **D13 pen cap YouTube still 2 views** (metrics refreshed 2026-12-09 16:41 UTC, ~2.3 days after posting) while D12 and D14
+  got ~1,180 each — this Short is blocked/limited, not slow. Owner: check youtube.com/shorts/RW_5FFYnCtU in YouTube Studio
+  (copyright claim on the Timeless bed, or "choking" topic flagged as harmful content?).
