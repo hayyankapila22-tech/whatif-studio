@@ -65,17 +65,16 @@ OWNER RULE (2026-11-17): topics must be SUPER common — things almost everyone 
 something odd about them that people genuinely question. "I've always wondered that!" is the test.
 HOOK-FIRST SLATE (owner-approved 2026-12-02, plan doc "Hook-First Shorts Plan"). Post in this order, top first. Each row:
 title | hook line (voice, ≤ 3.0 s) | frame 1 (picture at 0.0 s) | twist (line 2). Re-check the facts before locking.
-Remakes done: HIW15 knuckles -> D09, HIW06 OJ -> D10, HIW18 foot asleep -> D11 — compare their numbers. Slate row 1 (ice floats) -> D12, pen cap -> D13, nose hum -> D14, plane window hole -> D15, eggs -> D16 (first premium build).
-1. How Cats Land on Their Feet | A falling cat can twist in midair without touching anything. | cat upside down in mid-air | It turns its front half first, then its back half.
-2. Why You Can't Swallow and Breathe | Try to swallow and breathe at the same time. You can't. | throat cross-section, a flap closing over the windpipe | A little flap shuts your windpipe every time you swallow.
-3. Why Mirrors Never Flip Upside Down | A mirror flips your writing backwards. So why not upside down? | your name on paper held to a mirror | It's not flipping left and right at all. It flips front to back.
-4. The Rollercoaster Stomach Drop | That stomach-drop feeling on a rollercoaster is your organs floating. | coaster cresting, body cut-away with organs lifting | For a moment you're falling with nothing pushing back.
-5. Why Sunlight Makes You Sneeze | Walk into bright sun and some people sneeze. Every time. | stepping into bright sun, pupil snapping small | It runs in families, and roughly 1 in 4 people have it. (check the share)
-6. Why Phones Die at 30% in the Cold | Your phone just died at 30%. Blame the cold. | phone in snow showing 30%, screen snapping to black | Cold slows the battery's chemistry. Warm it up and the charge comes back.
-7. Why Your Ears Ring After Concerts (health) | That ringing after a concert is a warning from inside your ear. | inner-ear hairs bent flat by a sound wave | Loud sound knocks them flat, and they need time to recover.
-8. Why Magnets Stick to Fridges | This magnet sticks to your fridge but not to a soda can. | magnet sliding off a can, snapping onto a fridge | Your fridge door is full of tiny magnets waiting to line up.
-9. Why Your Nose Runs in the Cold | In the cold, your runny nose is partly your own breath. | breath fog, a droplet forming at a nostril | Your nose adds water to warm the air, and your breath condenses on the way out.
-10. Why Ice Cream Hurts Your Teeth (health) | Your teeth are full of tiny tunnels. Ice cream finds them. | tooth cross-section, a cold wave entering tiny tubes | Worn enamel exposes tiny tunnels that lead to the nerve.
-11. Why Bubbles Are Always Round | Every bubble you've ever blown is trying to shrink. | a wobbling bubble snapping into a sphere | The soap skin pulls tight, and a ball is the tightest shape.
-12. Why Mouth Cuts Heal So Fast (health) | A cut in your mouth heals way faster than one on your hand. | split screen: mouth and hand healing | Spit and a huge blood supply are on your side.
+Remakes done: HIW15 knuckles -> D09, HIW06 OJ -> D10, HIW18 foot asleep -> D11 — compare their numbers. Slate row 1 (ice floats) -> D12, pen cap -> D13, nose hum -> D14, plane window hole -> D15, eggs -> D16 (first premium build), cats landing -> D17 (2026-12-11, all-Blender cat).
+1. Why You Can't Swallow and Breathe | Try to swallow and breathe at the same time. You can't. | throat cross-section, a flap closing over the windpipe | A little flap shuts your windpipe every time you swallow.
+2. Why Mirrors Never Flip Upside Down | A mirror flips your writing backwards. So why not upside down? | your name on paper held to a mirror | It's not flipping left and right at all. It flips front to back.
+3. The Rollercoaster Stomach Drop | That stomach-drop feeling on a rollercoaster is your organs floating. | coaster cresting, body cut-away with organs lifting | For a moment you're falling with nothing pushing back.
+4. Why Sunlight Makes You Sneeze | Walk into bright sun and some people sneeze. Every time. | stepping into bright sun, pupil snapping small | It runs in families, and roughly 1 in 4 people have it. (check the share)
+5. Why Phones Die at 30% in the Cold | Your phone just died at 30%. Blame the cold. | phone in snow showing 30%, screen snapping to black | Cold slows the battery's chemistry. Warm it up and the charge comes back.
+6. Why Your Ears Ring After Concerts (health) | That ringing after a concert is a warning from inside your ear. | inner-ear hairs bent flat by a sound wave | Loud sound knocks them flat, and they need time to recover.
+7. Why Magnets Stick to Fridges | This magnet sticks to your fridge but not to a soda can. | magnet sliding off a can, snapping onto a fridge | Your fridge door is full of tiny magnets waiting to line up.
+8. Why Your Nose Runs in the Cold | In the cold, your runny nose is partly your own breath. | breath fog, a droplet forming at a nostril | Your nose adds water to warm the air, and your breath condenses on the way out.
+9. Why Ice Cream Hurts Your Teeth (health) | Your teeth are full of tiny tunnels. Ice cream finds them. | tooth cross-section, a cold wave entering tiny tubes | Worn enamel exposes tiny tunnels that lead to the nerve.
+10. Why Bubbles Are Always Round | Every bubble you've ever blown is trying to shrink. | a wobbling bubble snapping into a sphere | The soap skin pulls tight, and a ball is the tightest shape.
+11. Why Mouth Cuts Heal So Fast (health) | A cut in your mouth heals way faster than one on your hand. | split screen: mouth and hand healing | Spit and a huge blood supply are on your side.
 (older list items 30–39 are covered by rows 11, 15, 4, 9, 19, 16 above or were skipped; padlock hole stays rejected.)

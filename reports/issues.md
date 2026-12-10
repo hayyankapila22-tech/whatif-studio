@@ -548,3 +548,29 @@
 - **D13 pen cap YouTube still 2 views** (metrics refreshed 2026-12-09 16:41 UTC, ~2.3 days after posting) while D12 and D14
   got ~1,180 each — this Short is blocked/limited, not slow. Owner: check youtube.com/shorts/RW_5FFYnCtU in YouTube Studio
   (copyright claim on the Timeless bed, or "choking" topic flagged as harmful content?).
+
+## 2026-12-11 (scheduled run, 02:18 Asia/Shanghai) — D17 cats landing made + booked for today
+- No Buffer posts with status error in the last 2 days; nothing to retry. Buffer + Metricool had nothing for 2026-12-11 -> made D17
+  for today (stored prompt = "today"; the day-ahead switch in NIGHTLY_PROMPT.md still needs the owner's OK, so tomorrow 12-12 is
+  NOT made yet — the next run will make it for its own day).
+- Facts re-checked (Wikipedia "Cat righting reflex", Live Science). Script LOCKED 89 words / 440 chars; ONE ElevenLabs take
+  (Mark, eleven_v4) = **221.5 credits** (5,280 -> 5,502 used of 39,428; **33,926 left**). ASR matched; hookcheck PASS (hook phrase
+  1.76 s, 30.5 s, 89 words). HIW_MUSIC_START=14.41.
+- Build: everything is Blender this time — a metaball ginger cat (shots/cat.py: front and back halves are separate rigs that blend
+  into one body, cream belly patch so belly-up/down reads, red collar on the front half), 4 shots (918 frames, ~7 s/frame, ~2 h),
+  glowing rotation rings + axis rods, falling specks, floor rises for the landing. Blender exports per-frame screen positions of
+  body points (shot_x/track.json) so 2D callouts stick to the cat. Inner-ear inset in 2D.
+- Bugs found + fixed: metaball family needs numeric suffixes (Cat.001, not Cat.LFL); a regex edit corrupted camera values (repaired);
+  floor hide/show keyframes landed on the same frame (floor visible all shot D, re-rendered); rings edge-on in side view looked
+  like sticks (removed that flash, re-rendered half of shot C); **motion_blur_frame averaged sub-frames across cuts** (frame 0
+  showed a ghost of shot D) -> no motion blur on frames next to a cut (pattern worth copying into future episodes).
+- Fresh-eyes reviews (new agent each time, contact sheets only): R1 5.9 FAIL (ghost frame 0, grey cut flashes, labels at the edge,
+  "~10°" not in script); R2 7.0 FAIL (twist strike hides "luck", REAL SPEED pill cut off, FRONT SPINS on the caption);
+  R3 6.8 FAIL but every line >= 6 -> booked per REVIEW.md. Remaining notes for next time: starfield reads as "space" not
+  "falling" (add speed streaks / a ground cue); cat already upright at 3-4 s before the rewind (reviewers disliked the reset);
+  two rings + rods + labels = clutter in 10-23 s (one ring at a time); labels too small; inner-ear inset crowds the head.
+- Booked 2026-12-11 18:00 (+08:00): TikTok 6b1b1283299f10b829ee5b7c, IG 6b1b128f77b2a2a4c5fbd6bb, YouTube 6b1b1290a4c9558fa2eb0476
+  (media pinned to whatif-media 90467da). Buffer upload_asset is refused ("connector requires additional permissions") — attached
+  by URL as before, which works.
+- Scoring D15 plane window (posted 2026-12-09): TikTok 410 views, 11.73 s = 41.2 %; Instagram 836 views, 11.66 s = 40.9 %;
+  YouTube 981 views. No watch % under 35, no outlier (IG below its ~1,365 median, not a 3x outlier either way).
