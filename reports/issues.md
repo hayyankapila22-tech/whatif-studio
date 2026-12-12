@@ -574,3 +574,35 @@
   by URL as before, which works.
 - Scoring D15 plane window (posted 2026-12-09): TikTok 410 views, 11.73 s = 41.2 %; Instagram 836 views, 11.66 s = 40.9 %;
   YouTube 981 views. No watch % under 35, no outlier (IG below its ~1,365 median, not a 3x outlier either way).
+
+## 2026-12-12 (scheduled run, 02:19 Asia/Shanghai) — D18 swallow + breathe made + booked for today
+- No Buffer posts with status error in the last 2 days; nothing to retry. Buffer + Metricool had nothing for 2026-12-12, ready/ empty
+  -> made D18 (slate row 1) for today (stored prompt = "today"; the day-ahead switch in NIGHTLY_PROMPT.md still needs the owner's OK,
+  so 2026-12-13 is NOT made yet).
+- Facts re-checked (NCBI StatPearls "Physiology, Swallowing"; Cleveland Clinic "Epiglottis" + "wrong pipe"; Wikipedia "Epiglottis").
+  Note: StatPearls says vocal-fold closure is the main airway protection and the flap mostly steers food; the script says both.
+  Breathing pause per swallow ~0.5-1.5 s -> "about a second". Script LOCKED 90 words / 472 chars; ONE ElevenLabs take (Mark,
+  eleven_v4) = **236 credits** (5,502 -> 5,738 used of 39,428; **33,690 left**). ASR matched; hookcheck PASS (hook 2.52 s, 31.0 s,
+  90 words). HIW_MUSIC_START=13.65.
+- Build: ONE Blender scene (shot.py) for the whole video, driven per frame from episode time: x-ray glass head (extruded profile,
+  fresnel-rim material), nasal passage / mouth / throat / food pipe / windpipe with rings + voice box, yellow flap (epiglottis),
+  soft palate, food ball, cyan air specks that freeze while the windpipe is shut, cough burst. 797 frames at 50 % / 8 spp, ~31 s/frame
+  (~7 h). Tracked screen points (shot/track.json) for the 2D labels. 2D inserts: vocal cords from above clamping shut; breathing
+  trace going flat ~1 s with lungs.
+- Bugs: (1) coarse-then-fill render order skipped every 4th frame in the last range (FRAMES[::4] picks by list position, fill pass
+  skipped i % 4 == 0) -> 57 frames missing, found by counting before the build, rendered after; fixed in shot.py (fill = not in
+  coarse). (2) The container restarted mid-run (exit 137) and killed the render; files survived, re-launched with setsid.
+  (3) Background processes started with plain `nohup ... &` die when the tool call ends -> use `setsid nohup ... < /dev/null &`.
+- Fresh-eyes reviews (new agent each time, contact sheets only): R1 6.8 FAIL (weak frame 0, dead 12-13 s, chart looks cheap,
+  COUGH! over the disclaimer); R2 6.3 FAIL (no head context at frame 0 after the tight push, caption cross-fades, vocal cords read
+  as a tooth); R3 6.7 FAIL but every line >= 6 (thumb-stop 6, hook 6, premium 6, pace 6) -> booked per REVIEW.md after fixing its
+  technical flaws (leader lines without labels, disclaimer under leaders, label/stamp collisions). Lessons: one Blender scene for
+  the whole video = consistent look but ~7 h of rendering and every shot shares the same "toy tubes" look; the 540p render
+  softens when the 2D layer zooms in (keep 2D zoom <= 1.2 or render the hook at 75 %); 8-14 s needs a real cut, not one drifting
+  camera; reviewers dislike the engine's caption cross-fade (owner may want to look at Captions).
+- Booked 2026-12-12 18:00 (+08:00): TikTok 6b1cab77669944ad5fabb5b7, IG 6b1cab7f6424bceeb2f0b4b3, YouTube 6b1cab806424bceeb2f0b4b4
+  (media pinned to whatif-media 86394b1; attached by URL, upload_asset not used).
+- Scoring D16 eggs (posted 2026-12-10): TikTok 2,841 views, 14.83 s = 49.9 %; Instagram 2,832 views, 16.09 s = 54.2 %; YouTube 1,089.
+  **OUTLIER**: TikTok 9.2x the channel median (308), Instagram 3.4x (836) — best Short of the hook-first run (first premium Blender
+  build, US-vs-Europe split hook). Per the runbook: two more of that hook type within a week -> added two Claude-suggested
+  "country split" rows to TOPICS.md Next up (row 2 kettles US vs UK, row 5 British two-tap sinks; facts still to check).
