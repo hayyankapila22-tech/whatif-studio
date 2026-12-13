@@ -606,3 +606,32 @@
   **OUTLIER**: TikTok 9.2x the channel median (308), Instagram 3.4x (836) — best Short of the hook-first run (first premium Blender
   build, US-vs-Europe split hook). Per the runbook: two more of that hook type within a week -> added two Claude-suggested
   "country split" rows to TOPICS.md Next up (row 2 kettles US vs UK, row 5 British two-tap sinks; facts still to check).
+
+## 2026-12-13 (scheduled run, 02:17 Asia/Shanghai) — D19 mirrors made + booked for today
+- No Buffer posts with status error in the last 2 days; nothing to retry. Buffer + Metricool had nothing for 2026-12-13, ready/ empty
+  -> made D19 (slate row 1, "Why mirrors never flip upside down") for today (stored prompt = "today"; day-ahead still awaits the owner's OK).
+- Facts re-checked: John Baez, UCR Physics FAQ "Do mirrors reverse left and right?" (mirror reverses only in-out; up/right arrows keep
+  their direction, an arrow at the mirror points back). Paper spin vs flip = plain rotation geometry (checked by hand). No health topic.
+- Script LOCKED 86 words / 469 chars; ONE ElevenLabs take (Mark, eleven_v4) = **234 credits** (5,738 -> ~5,972 used of 39,428;
+  **~33,456 left**). ASR matched (only "turned" heard as "turn"). hookcheck PASS (first phrase ends 1.68 s, 31.0 s, 86 words).
+  Note: the full hook line incl. the question "So why not upside down?" ends at 3.74 s (rule says 3.0 s) — the take's natural pause;
+  no retake (credits rule). HIW_MUSIC_START=12.43 (beat drop after the question).
+- Build: ONE Blender scene (shot.py) for the whole video: 6 m framed mirror (ray-traced), glossy floor, light strips behind the camera
+  (so the mirror reflects a room), paper card RYAN (spin / flip driven from timings) + 3-arrow gizmo; track.json for the 2D labels.
+  913 frames at 50 % / 8 spp, ~12-14 s/frame (~3.3 h first pass). Lights set visible_glossy=False (they showed as white panels in the mirror).
+- Fresh-eyes reviews (new agent each time): R1 6.4 FAIL (see-through paper: the paper's subsurface scattering showed a forward-reading
+  RYAN ghost in the mirror; weak thumb-stop; dead frame at 8 s; arrow into captions at 15 s) -> paper made opaque, hook holds both
+  cards readable, UP arrow grows on the cut, gentler push; ~780 frames re-rendered. R2 6.3 FAIL (lines 3+4 = 5: hook card went blank
+  at 1.2 s, payoff flip small, caption "selection handle" look) -> card stays readable to 4.2 s, big push into the upside-down reflection,
+  MIRROR tags, "?" on the blank reflection; ~290 frames re-rendered. R3 6.8 FAIL but every line >= 6 (thumb-stop 7, hook 7, signature 6,
+  premium 6, picture=words 7, pace 6, captions 8, payoff 8, truth 6) -> booked per REVIEW.md after moving two red tags off the white arrow
+  and dropping two floating SAME tags. R3's "impossible reflection at 0 s" note is wrong (card is at ~100-118 deg: camera and mirror both
+  see its face) but reviewers keep reading the angled card as "facing the camera" — next time open on a cleaner over-the-shoulder setup.
+- engine.py: new opt-in Captions(solid=True, dim_amt=0.3) = solid keyword pills without outline/corner handle dots (3 reviewers in a row
+  read the handles as leftover editor boxes) and brighter already-spoken words. Default unchanged for older episodes; owner may want
+  solid=True as the new standard.
+- Booked 2026-12-13 18:00 (+08:00): TikTok 6b1dfad7bee0e9daaeb31c61, IG 6b1dfad7bee0e9daaeb31c62, YouTube 6b1dfad874fb133409269b3a
+  (media pinned to whatif-media a29954f; attached by URL).
+- Scoring D17 cats (posted 2026-12-11): TikTok 359 views, 11.66 s = 38.2 %; Instagram 1,437 views, 15.47 s = 50.7 %; YouTube 27 views
+  (Buffer's YouTube metrics last refreshed 2026-12-11 20:54, ~11 h after posting, so likely stale; re-check, ~40x below the YT median 1,089).
+  No watch % under 35, no outlier.

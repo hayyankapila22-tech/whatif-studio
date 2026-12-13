@@ -190,8 +190,10 @@ SPACE = CAP_FONT.measureText(" ")
 
 
 class Captions:
-    def __init__(self, phrases, kwcol, emph, dur):
-        self.P = phrases; self.kwcol = kwcol; self.emph = emph; self.dur = dur
+    def __init__(self, phrases, kwcol, emph, dur, solid=False, dim_amt=0.55):
+        """solid=True (D19+): keywords sit on a solid rounded pill (no outline / corner handle dots, which reviewers read
+        as editor selection boxes); dim_amt = how much already-spoken words fade (0.55 default, 0.3 keeps them readable)."""
+        self.P = phrases; self.kwcol = kwcol; self.emph = emph; self.dur = dur; self.solid = solid; self.dim_amt = dim_amt
         self.layouts = [self.layout(p) for p in phrases]
 
     def layout(self, ph):
@@ -254,7 +256,7 @@ class Captions:
                 t0 = first["w"]["t0"]
                 if t < t0:
                     continue
-                shown = [words[j] for j in g if t >= words[j]["w"]["t0"]]
+                shown = [words[j] for j in g if t >= words[j]["w"]["t0"] + (0.06 if self.solid else 0.0)] or [words[g[0]]]
                 key = " ".join(words[j]["w"]["w"] for j in g)
                 kc = self.color_for(key)
                 neutral = kc == "#FFFFFF"
@@ -265,7 +267,11 @@ class Captions:
                 x0 = shown[0]["x"]; x1 = shown[-1]["x"] + shown[-1]["ww"]
                 y = first["y"]
                 rect = skia.Rect.MakeLTRB(x0 - pad, y - 58 - pad + 6, x1 + pad, y + 14 + pad - 4)
-                if bp > 0 and a > 0:
+                if self.solid and bp > 0 and a > 0:
+                    rr = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0 - pad - 4, rect.top(), lerp(x0, x1, bp) + pad + 4, rect.bottom()), 14, 14)
+                    c.drawRRect(rr, paint("#000000", 0.35 * a, blur=10))
+                    c.drawRRect(rr, paint(bc, (0.22 if neutral else 0.95) * a))
+                elif bp > 0 and a > 0:
                     c.drawRect(rect, paint(bc, (0.12 if neutral else (0.18 if not light else 0.22)) * bp * a))
                     path = skia.Path(); path.addRect(rect)
                     pp = paint(bc, a, stroke=2)
@@ -285,7 +291,7 @@ class Captions:
                     continue
                 e = eout(prog(t, w["t0"], 0.14))
                 nt = ph["words"][j + 1]["t0"] if j + 1 < len(ph["words"]) else 1e9
-                dim = 1 - 0.55 * prog(t, nt, 0.2)
+                dim = 1 - self.dim_amt * prog(t, nt, 0.2)
                 a = e * exit_a
                 if a <= 0.01:
                     continue
@@ -299,7 +305,9 @@ class Captions:
                 c.translate(x + ww / 2, y - 24 + dy); c.scale(sc, sc); c.translate(-(x + ww / 2), -(y - 24))
                 if "group" in o:
                     kc = self.color_for(o["group"][1])
-                    if kc == "#FFFFFF":
+                    if self.solid and kc != "#FFFFFF":
+                        tcol = "#FFFFFF" if kc in ("#E5332A", RED) else "#111111"
+                    elif kc == "#FFFFFF":
                         tcol = fg
                     elif light:
                         tcol = {YELLOW: YELLOW_INK, MINT: MINT_INK}.get(kc, kc)
