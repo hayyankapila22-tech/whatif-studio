@@ -635,3 +635,30 @@
 - Scoring D17 cats (posted 2026-12-11): TikTok 359 views, 11.66 s = 38.2 %; Instagram 1,437 views, 15.47 s = 50.7 %; YouTube 27 views
   (Buffer's YouTube metrics last refreshed 2026-12-11 20:54, ~11 h after posting, so likely stale; re-check, ~40x below the YT median 1,089).
   No watch % under 35, no outlier.
+
+## 2026-12-14 (scheduled run, 02:17 Asia/Shanghai) — D20 kettles made + booked for today
+- No Buffer posts with status error in the last 2 days; nothing to retry. Buffer + Metricool had nothing for 2026-12-14, ready/ empty
+  -> made D20 (slate row 1, "Why Americans barely use kettles", country-split hook #1 after the D16 outlier) for today.
+- Facts re-checked: Business Insider "Why Europeans use electric kettles but Americans don't" (US 100-127 V, UK 220-240 V; quoting
+  mrreid.org: UK kettle ~2800 W vs US ~1500 W; 1 litre 15->100 C ideal: 127 s vs 237 s); SlashGear; Currys (stovetop + microwave are
+  the US alternatives; no reliable ownership share found -> script says "Mostly not", not "hardly any"). No health topic.
+- Script LOCKED 84 words / 480 chars; ONE ElevenLabs take (Mark, eleven_v4) = **240 credits** (5,972 -> 6,212 used of 39,428;
+  **33,216 left**). Raw take was 33.6 s (34.3 s padded, over the 33 s limit) -> no retake: trimmed 9 long pauses (keep 0.24-0.32 s)
+  + atempo 1.02 + HIW_TAIL=0.5 -> 32.4 s (original kept as vo_el_original.mp3). ASR matched (only "wait" heard as "weight").
+  hookcheck PASS (first word 0.12 s, hook ends 1.76 s, 5 words, 32.4 s, 84 words). HIW_MUSIC_START=14.41.
+- Build: ONE Blender kitchen scene (shot.py): two glass kettles (UK rolling boil, US lazy bubbles, glowing element rings), UK double
+  socket + US duplex with real plugs/cords on a tiled wall, divider, mugs of tea, gas stove + stovetop kettle, microwave.
+  959 frames at 50 % / 10 spp, ~14 s/frame (~3.8 h). Point lights render as visible balls in Blender 5.3 even with
+  visible_camera=False -> use shadow_soft_size 0.02. Tested a non-refractive bubble material in round 2: not clearly better, not re-rendered.
+- Fresh-eyes reviews (new agent each time): R1 7.1 FAIL (thumb-stop 6, hook 6, picture=words 6: US kettle "present" on "Mostly not",
+  overlays over kettles, 0 V dial flash) -> US half greyed + red X on "Mostly not", stronger 2D push + steam, SAME CURRENT on the wall,
+  opaque bars, crisper label exits, UP TO 3,000 W, loop frame keeps tags. R2 7.2 FAIL (thumb-stop 6, signature 6, premium 6, hook 6;
+  boiling reads as "gold shards") -> US side cold/grey from frame 0, HALF THE POWER stamp dropped, scene dimmed behind power bars.
+  R3 7.2 FAIL but every line >= 6 (thumb-stop 6, hook 7, signature 6, premium 7, picture=words 7, pace 8, captions 7, payoff 8,
+  truth 9) -> booked per REVIEW.md. Recurring notes for next time: glass+water refraction makes boiling read as glitter (use a
+  simpler water look or opaque kettles with a cut-away), give the hook ONE bright subject, avoid engine caption cross-fades over cuts.
+- Booked 2026-12-14 18:00 (+08:00): TikTok 6b1f205abee0e9daae0a2800, IG 6b1f2062cc218f1d97d17afb, YouTube 6b1f2063bee0e9daae0a281f
+  (media pinned to whatif-media acfc0c1; attached by URL — Buffer upload_asset refused: "connector requires additional permissions").
+- Scoring D18 swallow (posted 2026-12-12, length 30.9 s): TikTok 251 views, 11.64 s = 37.7 %; Instagram 1,512 views, 11.43 s = 37.0 %;
+  YouTube 1,106. No watch % under 35, no outlier (medians TikTok 316, IG 1,382, YT 1,098). Watch % has slid from ~50 % (D16) to
+  ~37 % on both platforms. D17 YouTube re-checked: 30 views (metrics refreshed 2026-12-12 23:10) — a real miss, not stale data.
