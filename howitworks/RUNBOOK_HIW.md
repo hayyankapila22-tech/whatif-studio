@@ -1,3 +1,7 @@
+# OWNER NOTE 2026-12-15 — VOICE STAYS THE SAME
+The voice is ALWAYS ElevenLabs "Mark - Natural Conversations" (UgBBYS2sOqTuMpoF3BR0, eleven_v4, one take), even when we copy
+another creator's style (owner is studying @speedy_devv's reels to raise quality: copy their visuals/pacing/hooks, never their voice).
+
 # ★★★★★★ OWNER DIRECTION 2026-12-09 — PREMIUM QUALITY ("hella outstanding", overrides anything below it disagrees with)
 Owner after D15 (3D plane window): "the 3D visuals wow — put more effort into quality, the kind that makes people want to watch."
 Everything in the HOOK-FIRST section below still applies (hook rules, 8 lines, voice, credits rule, gate). On top of it:
