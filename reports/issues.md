@@ -727,3 +727,27 @@
 - D22 upload built (31 s, -15 LUFS). Waiting for the owner's OK before booking 2026-12-16 18:00 — **if the nightly run finds
   no answer and no booking, book D22 as-is (media + caption per the bible template) rather than making a new video.**
 - Nightly scheduled-task prompt update to the bible rules was blocked by auto mode (needs owner approval); runbook top carries them.
+
+## 2026-12-16 (nightly run, 02:17 Asia/Shanghai, owner not reachable)
+- Retry step: D21 YouTube (Buffer 6b20841c48a3319c5507aeee) failed with "daily posting limit" -> not retried in Buffer
+  (runbook); re-booked in **Metricool for 2026-12-16 21:00** (post 469941500). posts.csv YouTube column updated.
+- No answer from the owner on D22 and nothing booked for today -> booked D22 as-is, per the 2026-12-15 note.
+  The upload file was only on the old workspace, so the Blender shot was re-rendered from the committed shot.py
+  (845 frames, 8 spp, ~11 s/frame on 2 CPUs, ~2 h 30 min) and rebuilt with the 2D layer as committed (same code as the
+  R3 7.11 build, so no new review round). vo_raw.wav was rebuilt from the paid vo_full.mp3 (el_timings ASR matched,
+  timings identical to the committed timings.json, which was kept; voice padded to 31.0 s). hookcheck PASS (first word
+  0.12 s, phrase 1 ends 1.42 s, 31.0 s, 78 words). HIW_MUSIC_START=11.85 (drop after "Every time." at 4.32 s).
+  Gate stills 0/1/2 s + every 2 s checked: frame 0 mid-sneeze in the sun with a caption word, stack at 2 s, crowd at 4 s,
+  captions top ~y 350, nothing cut off. Upload 31.0 s, h264 + aac, -15 LUFS, 8.8 MB.
+- **Buffer `upload_asset` is refused ("connector requires additional permissions — reconnect it")**, and create_post
+  no longer accepts a video by URL. So D22 was booked in **Metricool** for all three (TikTok + Instagram reel + YouTube
+  short) at 2026-12-16 18:00 Asia/Shanghai, one post id 470175695, media whatif-media 5eec19f. Owner: reconnect Buffer
+  with upload permission, or keep using Metricool.
+- Caption = style-bible template (owner 2026-12-15, overrides the nightly prompt's hashtag template): hook word for word,
+  the comment question shown in the video's CTA, "More how-it-works every day.", "Follow for more.", plus the
+  "Educational only, not medical advice." line (health-adjacent row). No hashtags.
+- ElevenLabs: 0 credits used tonight (reused the D22 take). 7,294 used of 39,428 -> 32,134 left.
+- Scoring D20 kettles (posted 2026-12-14, 32.4 s): TikTok 307 views, 12.38 s = 38.2 %; Instagram 1,760, 19.02 s = 58.7 %;
+  YouTube 1,195. No watch % under 35, no outlier (medians TikTok 308, IG 1,418, YT 1,109).
+- No day-ahead video for 2026-12-17 was made this run (the whole night went to re-rendering D22). Next run must make D23
+  (slate row 1: British two taps) for 2026-12-17 18:00.
