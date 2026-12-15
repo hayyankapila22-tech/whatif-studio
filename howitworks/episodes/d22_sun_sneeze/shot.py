@@ -139,6 +139,7 @@ HEAD = link(bpy.data.objects.new("head_root", None))
 skin_m = bl.mat_basic("porcelain", (0.86, 0.88, 0.92), rough=0.22, coat=1.0, sss=0.08, sss_radius=(1.0, 0.7, 0.5))
 class _Dummy: default_value = 0.0
 SKIN_EDGE = _Dummy()
+SKIN_BC = skin_m.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
 mb = bpy.data.metaballs.new("head"); mb.resolution = 0.03; mb.render_resolution = 0.016; mb.threshold = 0.6
 mb.materials.append(skin_m)
 
@@ -195,7 +196,7 @@ cut(head, True, 0.0)            # shellA: the far half (+y), stays put; its flat
 cut(shellB, False, 0.0)         # shellB: the camera-side half (-y), swings away to open the head
 SHELLB = shellB
 
-brain_m = bl.mat_basic("brain", (1.0, 0.3, 0.42), rough=0.35, coat=0.6, sss=0.15, sss_radius=(1.0, 0.4, 0.4))
+brain_m = bl.mat_basic("brain", (0.8, 0.14, 0.3), rough=0.35, coat=0.6, sss=0.1, sss_radius=(1.0, 0.4, 0.4))
 bmb = bpy.data.metaballs.new("brain"); bmb.resolution = 0.03; bmb.render_resolution = 0.02; bmb.materials.append(brain_m)
 for co, r in [((-0.12, 0.0, 0.28), 0.5), ((0.08, 0.0, 0.3), 0.4), ((-0.28, 0.0, 0.12), 0.36), ((-0.15, 0, 0.0), 0.24)]:
     e = bmb.elements.new(type="ELLIPSOID"); e.co = co; e.radius = r; e.size_y = 1.25; e.size_z = 0.85
@@ -252,10 +253,11 @@ GL = link(bpy.data.objects.new("glasses", None)); GL.parent = HEAD
 lens_m = bl.mat_basic("lens", (0.02, 0.02, 0.03), rough=0.05, coat=1.0, spec=1.0)
 frame_m = bl.mat_basic("gframe", (0.04, 0.04, 0.05), rough=0.3, coat=0.6)
 for s_ in (-1, 1):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.085, depth=0.015, location=(0.46, 0.17 * s_, 0.07), rotation=(0, math.pi / 2, 0))
-    o = bpy.context.object; o.scale = (1.0, 1.25, 1.0); bl.smooth(o, 0); bl.assign(o, lens_m); o.parent = GL
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.12, depth=0.02, location=(0.47, 0.17 * s_, 0.07), rotation=(0, math.pi / 2, 0))
+    o = bpy.context.object; o.scale = (1.0, 1.35, 0.85); bl.smooth(o, 0); bl.assign(o, lens_m); o.parent = GL
     tube("arm", [(0.46, 0.27 * s_, 0.09), (0.25, 0.4 * s_, 0.1), (-0.04, 0.44 * s_, 0.06)], 0.012, frame_m, par=GL)
-tube("bridge", [(0.47, -0.08, 0.1), (0.5, 0, 0.11), (0.47, 0.08, 0.1)], 0.012, frame_m, par=GL)
+tube("bridge", [(0.47, -0.06, 0.11), (0.51, 0, 0.12), (0.47, 0.06, 0.11)], 0.02, frame_m, par=GL)
+tube("brow_bar", [(0.47, -0.3, 0.16), (0.5, 0, 0.17), (0.47, 0.3, 0.16)], 0.018, frame_m, par=GL)
 
 # exterior eye in shellB's socket (the real camera-side eye sits on the cut face inside)
 c_ext = Vector((0.39, -0.17, 0.06))
@@ -332,7 +334,7 @@ for gk in GRID_LIT:
 
 
 def stack_gap(t):
-    return 0.07 + 0.44 * ease(prog(t, STK0 + 0.05, 0.75))
+    return 0.07 + 0.44 * ease(prog(t, STK0, 0.32))
 
 
 def stack_cam(t):
@@ -406,7 +408,7 @@ def cam_pose(t):
         u = ease(prog(t, FIREW - 0.25, 0.5))
         return hp + vlerp(CROSS[-1] + Vector((0.05, 0, 0)), (0.42, 0, -0.08), u), hp + vlerp(CROSS[-1] + Vector((0.02, -0.66, 0.16)), (1.55, -1.7, 0.2), u), 38
     u = ease(prog(t, G0, GLASSW - G0))                                        # G: 3/4 front, sunglasses
-    return hp + Vector((0.38, 0, -0.38)), hp + vlerp((1.55, -1.65, 0.2), (1.35, -1.45, 0.15), u), 38
+    return hp + Vector((0.38, 0, -0.2)), hp + vlerp((1.55, -1.65, 0.2), (1.35, -1.45, 0.15), u), 38
 
 
 FOC = link(bpy.data.objects.new("focus", None))
@@ -478,11 +480,12 @@ def apply(t):
         cam.location = loc; bl.look_at(cam, tgt); cam.data.lens = lens; FOC.location = tgt; cam.data.dof.aperture_fstop = 8.0
         return
     o_ = open_amt(t)
+    SKIN_BC.default_value = tuple(lerp_ * (1 - o_) + dk * o_ for lerp_, dk in zip((0.86, 0.88, 0.92), (0.035, 0.042, 0.06))) + (1,)
     SHELLB.location = Vector((-0.75 * o_, -0.55 * o_, 0.1 * o_)); SHELLB.rotation_euler = (0, 0, -1.0 * o_)
     hp, pitch = head_pose(t)
     HEAD.location = hp; HEAD.rotation_euler = (0, pitch, 0)
     s = sun_amt(t)
-    SUN.data.energy = 60 + 2600 * s; FILL.data.energy = 140 - 60 * s
+    SUN.data.energy = (60 + 2600 * s) * (1 - 0.8 * open_amt(t)); FILL.data.energy = (140 - 60 * s) * (1 - 0.5 * open_amt(t))
     BACK_C.default_value = (0.02 + 0.2 * s, 0.03 + 0.08 * s, 0.06 - 0.03 * s, 1)
     DUST_S.default_value = 4.0 * s
     SKIN_EDGE.default_value = (1.6 + 0.6 * s) * (0.45 if C0 <= t < FIREW - 0.25 else 1.0)
@@ -491,11 +494,12 @@ def apply(t):
     # eye nerve: pulses stream while the sun is on (and strongly from "eye nerve")
     on_o = s * (0.5 + 0.5 * ease(prog(t, EYEW - 0.4, 0.5))) if t < INS0 or t >= H0 else 0.0
     OPT_S.default_value = 1.0 + 2.2 * on_o
+    big = 2.2 if B0 <= t < C0 else 1.0
     for k, o in enumerate(OPUL):
         side = -1 if k % 2 == 0 else 1
         u = ((t * 0.55) + k / len(OPUL)) % 1.0
         o.location = along(OPT[side], u); o.hide_render = on_o < 0.15
-        o.scale = (1, 1, 1)
+        o.scale = (big, big, big)
     # spill-over: sparks jump the gap; sneeze nerve blazes
     spill = 0.0
     for ts, w in ((SNZ1 - 0.45, 0.5), (SNZ2 - 0.4, 0.45), (CROSSW + 0.1, 0.8), (SPILLW + 0.1, 1.6)):

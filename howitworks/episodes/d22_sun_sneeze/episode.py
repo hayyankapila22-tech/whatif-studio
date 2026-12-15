@@ -59,16 +59,42 @@ def shot_img(t):
     return _CACHE[i]
 
 
+def xf(t):
+    """per-shot 2D framing fix (scale, centre x, centre y, drop): keep subjects in the middle band, clear of the
+    caption band above and the mascot zone below"""
+    if STK0 <= t < CRW0: return 1.0, 540, 960, 170
+    if CRW0 <= t < HEAD1: return 0.9, 540, 900, 110
+    if INS1 <= t < G0: return 0.8, 540, 700, 120
+    return 1.0, 540, 960, 0
+
+
 def tr(name, t):
     i = max(0, min(max(TRACK), int(round(t * FPS))))
-    return TRACK[i][name][:2]
+    x, y = TRACK[i][name][:2]
+    s_, cx, cy, dy = xf(t)
+    return cx + (x - cx) * s_, cy + (y - cy) * s_ + dy
 
 
 def draw_shot(c, t):
     img = shot_img(t)
     if img is None: c.drawRect(skia.Rect.MakeWH(W, H), paint("#0E0E10")); return
-    c.drawImageRect(img, skia.Rect.MakeWH(img.width(), img.height()), skia.Rect.MakeWH(W, H),
+    s_, cx, cy, dy = xf(t)
+    if dy or s_ != 1.0:                             # seamless fill: the same shot, blurred and stretched, underneath
+        bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(40, 40))
+        c.drawImageRect(img, skia.Rect.MakeWH(img.width(), img.height()), skia.Rect.MakeLTRB(-80, -80, W + 80, H + 80),
+                        skia.SamplingOptions(), bp)
+    if s_ != 1.0:                                   # feathered edges so the scaled shot melts into its blurred copy
+        c.saveLayer(skia.Rect.MakeWH(W, H), skia.Paint())
+    c.drawImageRect(img, skia.Rect.MakeWH(img.width(), img.height()),
+                    skia.Rect.MakeXYWH(cx - cx * s_, cy - cy * s_ + dy, W * s_, H * s_),
                     skia.SamplingOptions(skia.CubicResampler.Mitchell()), skia.Paint())
+    if s_ != 1.0:
+        x0, y0 = cx - cx * s_, cy - cy * s_ + dy; x1, y1 = x0 + W * s_, y0 + H * s_; fe = 110
+        for p1, p2 in (((x0, 0), (x1, 0)), ((0, y0), (0, y1))):
+            fr = fe / max(1.0, abs(p2[0] - p1[0]) + abs(p2[1] - p1[1]))
+            m = paint(shader=linear(p1, p2, [col("#000000", 0), col("#000000", 1), col("#000000", 1), col("#000000", 0)], [0, fr, 1 - fr, 1]))
+            m.setBlendMode(skia.BlendMode.kDstIn); c.drawRect(skia.Rect.MakeWH(W, H), m)
+        c.restore()
 
 
 def ka(t, t0, t1, fi=0.2, fo=0.15):
@@ -109,9 +135,9 @@ def scene_3d(c, t):
     elif t < CRW0:                                                                   # exploded layer stack, labels alternate L/R
         for k, (nm, sub) in enumerate(STACK_TXT):
             px, py = tr(f"plate{k}", t); right = k % 2 == 1
-            a = ka(t, STK0 + 0.35 + 0.09 * k, CRW0, 0.15, 0.05)
-            lx = (px + 120) if right else (px - 120)
-            sb_label(c, nm, px, py, max(110, min(970, lx)), py - 18, a, size=38, sub=sub, mono=False)
+            a = ka(t, STK0 + 0.22 + 0.06 * k, CRW0, 0.12, 0.05)
+            lx = (px + 110) if right else (px - 110)
+            sb_label(c, nm, px, py, max(110, min(970, lx)), py - 18, a, size=44, sub=sub, mono=False, pill=True)
     elif t < HEAD1:                                                                  # crowd: some people sneeze, every time
         for gk, ts in ((1, CRW0 + 0.15), (6, CRW0 + 0.27), (8, CRW0 + 0.39)):
             gx, gy = tr(f"grid{gk}", t)
@@ -120,20 +146,20 @@ def scene_3d(c, t):
     elif t < B0:                                                                     # head opens: crossed wires
         cx_, cy_ = tr("cross", t); ox, oy = tr("optic", t); tx, ty = tr("trigem", t)
         a = ka(t, L2 + 0.55, B0)
-        sb_label(c, "eye nerve", ox, oy, max(110, ox - 170), oy - 90, a, size=38)
-        sb_label(c, "sneeze nerve", tx, ty, min(960, tx + 150), ty + 110, a, size=38)
+        sb_label(c, "eye nerve", ox, oy, max(110, ox - 170), oy - 90, a, size=42, pill=True)
+        sb_label(c, "sneeze nerve", tx, ty, min(960, tx + 150), ty + 110, a, size=42, pill=True)
         if t > CROSSW - 0.1:
             c.drawCircle(cx_, cy_, 70 + 6 * math.sin(t * 8), paint("#FFFFFF", 0.85 * ka(t, CROSSW - 0.1, B0), stroke=4))
             sb_pill(c, "crossed wires", cx_, cy_ + 150, ka(t, CROSSW + 0.05, B0), size=40)
     elif t < C0:                                                                     # the eye: pupil shrinks
         ex, ey = tr("eye", t); ox, oy = tr("optic", t)
-        sb_label(c, "eye nerve", ox, oy, max(110, ox - 120), oy + 160, ka(t, EYEW - 0.1, C0), size=38, sub="optic nerve")
-        sb_label(c, "pupil", ex, ey, min(960, ex + 200), ey - 170, ka(t, B0 + 0.3, C0), size=38)
+        sb_label(c, "eye nerve", ox, oy, max(110, ox - 120), oy + 160, ka(t, EYEW - 0.1, C0), size=42, sub="optic nerve", pill=True)
+        sb_label(c, "pupil", ex, ey, min(960, ex + 200), ey - 170, ka(t, B0 + 0.3, C0), size=42, pill=True)
         sb_pill(c, "shrinks in bright light", 540, 1180, ka(t, SHRINKW - 0.05, C0), size=40)
     elif t < D0:                                                                     # the two nerves side by side
         ox, oy = tr("optic", t); tx, ty = tr("trigem", t)
-        sb_label(c, "eye nerve", ox, oy, max(110, ox - 160), oy - 120, ka(t, C0 + 0.15, D0), size=38, sub="optic nerve")
-        sb_label(c, "sneeze nerve", tx, ty, min(960, tx + 140), ty + 140, ka(t, TRIGW - 0.1, D0), size=38, sub="trigeminal nerve")
+        sb_label(c, "eye nerve", ox, oy, max(110, ox - 160), oy - 120, ka(t, C0 + 0.15, D0), size=42, sub="optic nerve", pill=True)
+        sb_label(c, "sneeze nerve", tx, ty, min(960, tx + 140), ty + 140, ka(t, TRIGW - 0.1, D0), size=42, sub="trigeminal nerve", pill=True)
     elif t < INS0:                                                                   # spills over -> the sneeze fires
         cx_, cy_ = tr("cross", t)
         if t < FIREW - 0.25:
@@ -142,14 +168,14 @@ def scene_3d(c, t):
         nx, ny = tr("nose", t)
         sb_pill(c, "achoo!", min(880, nx + 150), ny - 40, ka(t, FIREW + 0.05, INS0 - 0.05, 0.06, 0.12), size=48)
     elif INS1 <= t < G0:                                                             # about 1 in 4 + harmless
-        sb_big_number(c, "1 in 4", 540, 690, prog(t, FOURW, 0.3), size=150, colr="#F2F2F2")
+        sb_big_number(c, "about 1 in 4", 540, 650, prog(t, FOURW, 0.3) * (1 - prog(t, HARMW - 0.12, 0.12)), size=110, colr="#F2F2F2")
         if t > HARMW - 0.05:
             u = ka(t, HARMW - 0.05, G0 + 0.2)
-            c.drawCircle(392, 1262, 30, paint(GREEN, u)); tk = skia.Path(); tk.moveTo(377, 1262); tk.lineTo(389, 1275); tk.lineTo(408, 1250)
-            c.drawPath(tk, paint("#FFFFFF", u, stroke=6)); sb_pill(c, "harmless", 560, 1278, u, size=46, anchor="center")
+            c.drawCircle(400, 618, 34, paint(GREEN, u)); tk = skia.Path(); tk.moveTo(384, 618); tk.lineTo(397, 632); tk.lineTo(418, 604)
+            c.drawPath(tk, paint("#FFFFFF", u, stroke=6)); sb_pill(c, "harmless", 450, 640, u, size=60, anchor="left")
     if t >= G0:                                                                      # sunglasses
         gx, gy = tr("glasses", t)
-        sb_label(c, "sunglasses", gx, gy, min(960, gx + 170), gy - 160, ka(t, GLASSW + 0.1, CTA0 + 2.0), size=40)
+        sb_label(c, "sunglasses", gx, gy, min(960, gx + 170), max(700, gy + 220), ka(t, GLASSW + 0.1, CTA0 + 2.0), size=42, pill=True)
         sb_pill(c, "light blocked: no sneeze", 540, 1160, ka(t, GLASSW + 0.45, CTA0 + 0.2), size=40)
 
 
@@ -176,11 +202,10 @@ def white_card(c, t):
         for k, x in enumerate((230, 437, 643, 850)):
             c.drawLine(x, y0 + 400, x, y0 + 470, paint("#A1A1AA", u * ku, stroke=3))
             node(x, y0 + 520, 42, k in (0, 2) and t >= PASSW + 0.1 + 0.12 * k, "child")
-        c.drawString("each child: a 50 / 50 chance", 120, y0 + 710, fm, paint("#6B6B6B", u * ku))
 
 
 def scene_footnote(c, t):
-    a = window(t, INS0, G0 + 0.1, 0.3, 0.2)
+    a = window(t, INS0, INS1, 0.3, 0.2)
     if a <= 0: return
     f = skia.Font(TF_MED, 28); s_ = "Educational only, not medical advice."; w_ = f.measureText(s_)
     c.drawString(s_, 540 - w_ / 2, 610, f, paint("#9A9A9A", a))
@@ -196,7 +221,10 @@ def flash(c, t, t0, d=0.12):
     if 0 < u < 1: c.drawRect(skia.Rect.MakeWH(W, H), paint("#ffffff", 0.22 * (1 - u)))
 
 
-CAPS = BibleCaptions(P, DUR, end=CTA0 + 0.05)
+_CTA_WORDS = ["Tell", "me", "in", "the", "comments."]
+P_CAP = P + [dict(t0=CTA0 + 0.35, t1=CTA0 + 1.4, words=[dict(w=w_, kw=(w_ == "comments."), phrase=0, t0=CTA0 + 0.35 + 0.17 * k,
+                                                          t1=CTA0 + 0.5 + 0.17 * k) for k, w_ in enumerate(_CTA_WORDS)])]
+CAPS = BibleCaptions(P_CAP, DUR, end=DUR + 1)
 
 
 def caption_strike(c, t):
@@ -223,7 +251,7 @@ def frame(t):
     c.restore()
     for cu in CUTS[1:]: flash(c, t, cu)
     vignette(c, False)
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 560), paint(shader=linear((0, 0), (0, 560), [col("#000000", 0.45), col("#000000", 0)])))
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 620), paint(shader=linear((0, 0), (0, 620), [col("#05070a", 0.82), col("#05070a", 0.6), col("#05070a", 0)], [0, 0.55, 1])))
     scene_footnote(c, t)
     # bible ending: fake Instagram comment sheet; the mascot leans on its top edge and waves
     if t >= CTA0:

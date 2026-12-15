@@ -410,11 +410,12 @@ class BibleCaptions:
             else: cur = trial
         lines.append(cur)
         out = []
-        for li, ln in enumerate(lines[:2] if len(lines) <= 2 else [sum(lines[:-1], []), lines[-1]]):
+        for li, ln in enumerate(lines):                      # max 2 lines on screen: lines 3-4 form a second "page"
+            page = li // 2
             wid = sum(self.fb.measureText(x["w"]) for x in ln) + self.sp * (len(ln) - 1)
             x = 540 - wid / 2
             for w in ln:
-                ww = self.fb.measureText(w["w"]); out.append(dict(w=w, x=x, y=self.y0 + li * 100, ww=ww)); x += ww + self.sp
+                ww = self.fb.measureText(w["w"]); out.append(dict(w=w, x=x, y=self.y0 + (li % 2) * 100, ww=ww, page=page)); x += ww + self.sp
         return dict(words=out)
 
     def draw(self, c, t):
@@ -427,6 +428,18 @@ class BibleCaptions:
             shown = [o for o in words if t >= (0.0 if o["w"]["t0"] < 0.25 else o["w"]["t0"] - 0.03)]
             if not shown: return
             newest = shown[-1]
+            shown = [o for o in shown if o.get("page", 0) == newest.get("page", 0)]
+            groups, g = [], None                          # consecutive payoff words on one line share ONE box
+            for o in shown:
+                if o["w"]["kw"] and g is not None and g[-1]["y"] == o["y"]: g.append(o)
+                elif o["w"]["kw"]: g = [o]; groups.append(g)
+                else: g = None
+            for g in groups:
+                e = min(1.0 if o["w"]["t0"] < 0.25 else eout(prog(t, o["w"]["t0"] - 0.03, 4 / FPS)) for o in g[:1])
+                r = skia.Rect.MakeLTRB(g[0]["x"] - 9, g[0]["y"] - 66, g[-1]["x"] + g[-1]["ww"] + 9, g[0]["y"] + 20)
+                c.drawRect(r, paint(SB_NAVY, 0.62 * e)); c.drawRect(r, paint(SB_BLUE, e, stroke=3))
+                for hx, hy in ((r.left(), r.top()), (r.right(), r.bottom())):
+                    c.drawCircle(hx, hy, 6.5, paint("#FFFFFF", e)); c.drawCircle(hx, hy, 6.5, paint(SB_BLUE, e, stroke=2.5))
             for o in shown:
                 w = o["w"]; x, y, ww = o["x"], o["y"], o["ww"]
                 crisp = w["t0"] < 0.25
@@ -434,13 +447,8 @@ class BibleCaptions:
                 blur = 6 * (1 - e)
                 key = w["kw"]
                 white = key or o is newest
-                if key:
-                    r = skia.Rect.MakeLTRB(x - 9, y - 66, x + ww + 9, y + 20)
-                    c.drawRect(r, paint(SB_NAVY, 0.62 * e))
-                    c.drawRect(r, paint(SB_BLUE, e, stroke=3))
-                    for hx, hy in ((r.left(), r.top()), (r.right(), r.bottom())):
-                        c.drawCircle(hx, hy, 6.5, paint("#FFFFFF", e)); c.drawCircle(hx, hy, 6.5, paint(SB_BLUE, e, stroke=2.5))
                 f = self.fb if white else self.fm
+                c.drawString(w["w"], x, y + 2, f, paint("#000000", 0.4 * e, blur=10))      # soft separation on bright shots
                 c.drawString(w["w"], x, y, f, paint("#FFFFFF" if white else SB_GREY, e, blur=blur if blur > 0.3 else None))
             return
 
@@ -489,13 +497,19 @@ def sb_pill(c, txt, x, y, a=1.0, size=40, mono=False, anchor="center"):
     c.drawRRect(r, paint(SB_PILL, 0.82 * a)); c.drawString(txt, x0, y, f, paint("#FFFFFF", a))
 
 
-def sb_label(c, txt, px, py, lx, ly, a=1.0, size=34, sub=None, mono=False):
+def sb_label(c, txt, px, py, lx, ly, a=1.0, size=34, sub=None, mono=False, pill=False):
     """bible leader-line label: 1-2 px white line from the part (px,py) to plain white text at (lx,ly); optional grey mono sub"""
     if a <= 0: return
     c.drawCircle(px, py, 5, paint("#FFFFFF", a))
     c.drawLine(px, py, lx, ly - size * 0.35, paint("#FFFFFF", 0.9 * a, stroke=2))
     f = skia.Font(TF_MONO_M if mono else TF_MED, size); w = f.measureText(txt)
     tx = lx + 12 if lx >= px else lx - 12 - w
+    fsw = skia.Font(TF_MONO_M, size * 0.62).measureText(sub) if sub else 0
+    tx = max(70, min(1010 - max(w, fsw), tx))                     # never clipped by the frame edge
+    if pill:
+        bw = max(w, fsw); bh = size * (1.75 if sub else 1.0)
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(tx - 16, ly - size * 0.95, tx + bw + 16, ly - size * 0.95 + bh + size * 0.5), 12, 12), paint(SB_PILL, 0.82 * a))
+    c.drawString(txt, tx, ly + 2, f, paint("#000000", 0.45 * a, blur=6))
     c.drawString(txt, tx, ly, f, paint("#FFFFFF", a))
     if sub:
         fs = skia.Font(TF_MONO_M, size * 0.62); c.drawString(sub, tx, ly + size * 0.95, fs, paint(SB_GREY, a))
@@ -536,9 +550,9 @@ def ig_comment_sheet(c, t, t0, question, answer, user="mia.wonders", y_top=1010)
     sheet = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0, y, W, H + 60), 36, 36)
     c.drawRRect(sheet, paint("#000000", 0.5, blur=30)); c.drawRRect(sheet, paint("#262626"))
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(W / 2 - 40, y + 16, 80, 8), 4, 4), paint("#6B6B6B"))
-    ft = skia.Font(TF_SEMI, 38); s_ = "Comments"; c.drawString(s_, W / 2 - ft.measureText(s_) / 2, y + 78, ft, paint("#FFFFFF"))
+    ft = skia.Font(TF_SEMI, 44); s_ = "Comments"; c.drawString(s_, W / 2 - ft.measureText(s_) / 2, y + 78, ft, paint("#FFFFFF"))
     c.drawLine(0, y + 108, W, y + 108, paint("#3A3A3A", 1, stroke=2))
-    fu = skia.Font(TF_SEMI, 32); fx = skia.Font(TF_REG, 36)
+    fu = skia.Font(TF_SEMI, 36); fx = skia.Font(TF_REG, 44)
     # pinned question (from the channel)
     cy = y + 175
     c.drawCircle(84, cy, 32, paint(SB_BLUE)); c.drawString("?", 74, cy + 13, skia.Font(TF_BLACK, 38), paint("#FFFFFF"))
@@ -549,7 +563,7 @@ def ig_comment_sheet(c, t, t0, question, answer, user="mia.wonders", y_top=1010)
     if posted:
         py = y + 300; pa = eout(prog(tt, 0.95, 0.25))
         c.drawCircle(84, py, 32, paint("#C13584", pa)); c.drawString(user, 136, py - 12, fu, paint("#A8A8A8", pa))
-        c.drawString(answer, 136, py + 32, skia.Font(TF_SEMI, 40), paint("#FFFFFF", pa))
+        c.drawString(answer, 136, py + 38, skia.Font(TF_SEMI, 48), paint("#FFFFFF", pa))
         hp = skia.Path(); hx, hy = 1000, py; hp.moveTo(hx, hy + 14); hp.cubicTo(hx - 26, hy - 4, hx - 10, hy - 24, hx, hy - 8)
         hp.cubicTo(hx + 10, hy - 24, hx + 26, hy - 4, hx, hy + 14); c.drawPath(hp, paint("#FF3B5C", pa))
     # reactions row + input bar
