@@ -30,7 +30,7 @@ def p1(i): return P[i]["t1"]
 SUNW = wt(0, 3); SNZ1 = kw(1) + 0.12; SNZ2 = wt(2, 1) + 0.05; L2 = p0(3); CROSSW = kw(4)
 B0 = p0(5) - 0.14; EYEW = wt(5, 7); SHRINKW = kw(6, 1); C0 = p0(7) - 0.14; NEXTW = wt(7, 1); TRIGW = kw(8)
 D0 = p0(9) - 0.14; SPILLW = kw(10); FIREW = kw(11); INS0 = p0(12) - 0.12; G0 = p0(16) - 0.14; GLASSW = kw(17)
-H0 = p1(17) + 0.06
+H0 = DUR - 0.3; SNZ0 = 0.08
 RANGES = [(0.0, INS0 + 0.05), (G0 - 0.05, DUR + 0.05)]
 FRAMES = [i for i in range(int(DUR * 30) + 1) if any(a <= i / 30 <= b for a, b in RANGES)]
 
@@ -203,8 +203,8 @@ def specks(n, r, mat):
 OPUL = specks(16, 0.0095, pul_m); SPARK = specks(16, 0.008, spk_m); TPUL = specks(16, 0.009, tpl_m)
 spray_m, _, _ = emit_mat("spray", (0.85, 0.97, 1.0), 12.0)
 SPRAY = []
-for k in range(70):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.Random(k).uniform(0.012, 0.03)); o = bpy.context.object
+for k in range(120):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.Random(k).uniform(0.005, 0.014)); o = bpy.context.object
     bl.assign(o, spray_m); o.parent = HEAD; SPRAY.append(o)
 
 # sunglasses (slide down onto the face at the end)
@@ -225,9 +225,9 @@ bl.area_light((-2.5, 2.5, 1.5), (0, 0, 0), 160, 1.5, (0.6, 0.8, 1.0))
 # ---------------- choreography ----------------
 def sun_amt(t):
     """0 = shade, 1 = full sun"""
-    if t >= H0: return sun_amt(t - DUR) if t - DUR > -1 else 0.0
-    if t < 0: return 0.0
-    if t < INS0: return ease(prog(t, 0.15, SUNW + 0.2))
+    if t >= H0: return sun_amt(t - DUR) if t - DUR > -1.2 else 0.0
+    if t < 0: return ease(prog(t, -0.3, 0.25))                       # loop tail: the sun blazes back in
+    if t < INS0: return 1.0                                           # frame 0: already in blazing sun, mid-sneeze
     if t < GLASSW: return 1.0
     return 1.0 - 0.6 * ease(prog(t, GLASSW + 0.1, 0.5))
 
@@ -242,7 +242,7 @@ def pupil_r(t):
 def sneeze(t):
     """head snap (0..1 curve) for each sneeze"""
     v = 0.0
-    for ts in (SNZ1, SNZ2, FIREW + 0.05):
+    for ts in (SNZ0, SNZ1, SNZ2, FIREW + 0.05, DUR + SNZ0):
         d = t - ts
         if -0.35 < d < 0: v = max(v, -0.35 * ease((d + 0.35) / 0.35))           # wind-up: head tips back
         if 0 <= d < 0.6: v = max(v, (1 - ease(d / 0.6))) if d > 0.05 else max(v, d / 0.05)
@@ -262,8 +262,8 @@ def cam_pose(t):
     tt = t if t < H0 else t - DUR
     if tt < B0:                                                               # A: 3/4 front, walking into the sun; push in on "crossed wires"
         u = ease(prog(tt, L2 + 0.3, B0 - L2 - 0.3))
-        tgt = hp + vlerp((0.42, 0, -0.08), (0.2, -0.12, 0.02), u)
-        loc = hp + vlerp((1.55, -1.75, 0.2), (0.95, -0.95, 0.2), u)
+        tgt = hp + vlerp((0.3, 0, -0.02), (0.2, -0.12, 0.02), u)
+        loc = hp + vlerp((1.85, -2.05, 0.28), (0.95, -0.95, 0.2), u)
         return tgt, loc, 35 + 5 * u
     if t < C0:                                                                # B: the eye, front 3/4, pulses leave down the nerve
         u = ease(prog(t, B0, C0 - B0))
@@ -271,15 +271,15 @@ def cam_pose(t):
         return hp + e + Vector((0.03, 0, 0)), hp + e + vlerp((0.62, -0.42, 0.1), (0.42, -0.36, 0.08), u), 50
     if t < D0:                                                                # C: track along both nerves, front to back
         u = ease(prog(t, C0, D0 - C0))
-        tgt = hp + vlerp((0.38, -0.13, -0.04), (0.15, -0.12, 0.0), u)
-        return tgt, tgt + Vector((0.12, -0.55, 0.12)), 42
+        tgt = hp + vlerp((0.3, -0.12, -0.04), (0.16, -0.12, 0.0), u)
+        return tgt, tgt + Vector((0.06, -0.9, 0.24)), 40
     if t < FIREW - 0.25:                                                      # D: the crossing close-up (signature)
         u = ease(prog(t, D0, FIREW - 0.25 - D0))
         c = CROSS[-1]
-        return hp + c + Vector((0.05, 0, 0)), hp + c + vlerp((0.38, -0.78, 0.16), (0.26, -0.62, 0.12), u), 40
+        return hp + c + Vector((0.03, 0, -0.01)), hp + c + vlerp((0.04, -0.88, 0.22), (0.02, -0.66, 0.16), u), 40
     if t < INS0 + 0.1:                                                        # D2: pull back for the sneeze
         u = ease(prog(t, FIREW - 0.25, 0.5))
-        return hp + vlerp(CROSS[-1] + Vector((0.05, 0, 0)), (0.42, 0, -0.08), u), hp + vlerp(CROSS[-1] + Vector((0.26, -0.62, 0.12)), (1.55, -1.7, 0.2), u), 38
+        return hp + vlerp(CROSS[-1] + Vector((0.05, 0, 0)), (0.42, 0, -0.08), u), hp + vlerp(CROSS[-1] + Vector((0.02, -0.66, 0.16)), (1.55, -1.7, 0.2), u), 38
     u = ease(prog(t, G0, GLASSW - G0))                                        # G: 3/4 front, sunglasses
     return hp + Vector((0.38, 0, -0.05)), hp + vlerp((1.55, -1.65, 0.2), (1.35, -1.45, 0.15), u), 38
 
@@ -296,7 +296,7 @@ def apply(t):
     SUN.data.energy = 60 + 2600 * s; FILL.data.energy = 140 - 60 * s
     BACK_C.default_value = (0.02 + 0.2 * s, 0.03 + 0.08 * s, 0.06 - 0.03 * s, 1)
     DUST_S.default_value = 4.0 * s
-    SKIN_EDGE.default_value = 1.6 + 0.6 * s
+    SKIN_EDGE.default_value = (1.6 + 0.6 * s) * (0.45 if C0 <= t < FIREW - 0.25 else 1.0)
     for pu in PUPILS:
         r = pupil_r(t); pu.scale = (r, r, 1)
     # eye nerve: pulses stream while the sun is on (and strongly from "eye nerve")
@@ -329,14 +329,14 @@ def apply(t):
     # sneeze spray from the nose
     for k, o in enumerate(SPRAY):
         r = random.Random(900 + k); vis = False
-        for ts in (SNZ1, SNZ2, FIREW + 0.05):
-            d = t - ts - r.uniform(0, 0.06)
+        for ts in (SNZ0 - 0.25, SNZ1, SNZ2, FIREW + 0.05):
+            d = (t if t < H0 else t - DUR) - ts - r.uniform(0, 0.06)
             if 0 < d < 0.75:
-                vis = True; sp = r.uniform(1.4, 3.0); dirv = Vector((1.0, r.uniform(-0.45, 0.45), r.uniform(-0.55, 0.25))).normalized()
+                vis = True; sp = r.uniform(1.2, 3.6); dirv = Vector((1.0, r.uniform(-0.75, 0.75), r.uniform(-0.8, 0.4))).normalized()
                 o.location = Vector((0.64, 0, -0.16)) + dirv * sp * d * (1 - 0.35 * d) + Vector((0, 0, -0.25 * d * d))
         o.hide_render = not vis
     # sunglasses slide down from above on "Sunglasses"
-    g = ease(prog(t, GLASSW - 0.25, 0.45)) if G0 - 0.1 <= t < H0 else 0.0
+    g = ease(prog(t, GLASSW - 0.45, 0.45)) if G0 - 0.1 <= t < H0 else 0.0
     GL.location = Vector((0.12 * (1 - g), 0, 0.9 * (1 - g))); GL.hide_render = g <= 0.001
     for o in GL.children: o.hide_render = g <= 0.001
     tgt, loc, lens = cam_pose(t)
@@ -348,7 +348,7 @@ def apply(t):
 
 TRACK_PTS = {"eye": lambda: HEAD.matrix_world @ (EYES[-1] + Vector((0.08, 0, 0))),
              "eye_far": lambda: HEAD.matrix_world @ (EYES[1] + Vector((0.08, 0, 0))),
-             "optic": lambda: HEAD.matrix_world @ along(OPT[-1], 0.45),
+             "optic": lambda: HEAD.matrix_world @ along(OPT[-1], 0.62),
              "trigem": lambda: HEAD.matrix_world @ along(TRI[-1], 0.25),
              "cross": lambda: HEAD.matrix_world @ CROSS[-1],
              "nose": lambda: HEAD.matrix_world @ Vector((0.64, 0, -0.16)),

@@ -34,8 +34,8 @@ def kw(i, n=0):
 SUNW = wt(0, 3); SNZW = kw(1); SNZ1 = SNZW + 0.12; EVERYW = wt(2, 0); SNZ2 = wt(2, 1) + 0.05; L2 = p0(3); ALLW = kw(3)
 CROSSW = kw(4); B0 = p0(5) - 0.14; EYEW = wt(5, 7); SIGW = wt(5, 4); PUPW = kw(6); SHRINKW = kw(6, 1); C0 = p0(7) - 0.14
 NEXTW = wt(7, 1); TRIGW = kw(8); D0 = p0(9) - 0.14; SPILLW = kw(10); FIREW = kw(11); INS0 = p0(12) - 0.12
-FAMW = kw(12, 3); PARW = wt(13, 1); PASSW = wt(13, 3); INS1 = p0(14) - 0.12; FOURW = kw(14, 2); HARMW = kw(15)
-G0 = p0(16) - 0.14; GLASSW = kw(17); H0 = p1(17) + 0.06
+FAMW = kw(12, 2); PARW = wt(13, 1); PASSW = wt(13, 3); INS1 = p0(14) - 0.12; FOURW = kw(14, 2); HARMW = kw(15)
+G0 = p0(16) - 0.14; GLASSW = kw(17); H0 = DUR - 0.3; SNZ0 = 0.08
 VEND = H0
 TAB = 2.0
 
@@ -169,11 +169,11 @@ def arrow(c, x, y, dy, u, colr=HI, w=16, a=0.95, head=30):
 
 
 def series_tab(c, t):
-    u = eout(prog(t, TAB, 0.3)) * (1 - prog(t, VEND - 0.2, 0.2))
-    if u <= 0: return
+    u = eout(prog(t, TAB, 0.3)); a = 1 - prog(t, VEND - 0.25, 0.2)
+    if u <= 0 or a <= 0: return
     f = skia.Font(TF_BLACK, 34); s = "HOW IT WORKS"; w = f.measureText(s)
-    c.drawRect(skia.Rect.MakeLTRB(60, 1490, 60 + (w + 36) * u, 1546), paint(HI))
-    if u > 0.6: c.drawString(s, 78, 1530, f, paint("#111111"))
+    c.drawRect(skia.Rect.MakeLTRB(60, 1490, 60 + (w + 36) * u, 1546), paint(HI, a))
+    if u > 0.6: c.drawString(s, 78, 1530, f, paint("#111111", a))
 
 
 def burst(c, x, y, t, t0, colr="#ffffff", n=10, r0=40, r1=170):
@@ -199,15 +199,24 @@ def sun_flare(c, t, amt):
     """warm sun bloom from the top-right while in the sun"""
     if amt <= 0: return
     c.drawCircle(1080, 260, 900, paint(shader=radial(1080, 260, 900, [col(SUNC, 0.38 * amt), col(SUNC, 0.12 * amt), col(SUNC, 0)], [0, 0.45, 1])))
+    # the sun itself: a blazing disc in the top-right corner with slowly turning rays aimed at the face
+    sx_, sy_ = 960, 560
+    for k in range(14):
+        an = k / 14 * 6.283 + t * 0.25
+        ln = 260 + 90 * math.sin(k * 1.7 + t * 2)
+        c.drawLine(sx_ + math.cos(an) * 110, sy_ + math.sin(an) * 110, sx_ + math.cos(an) * ln, sy_ + math.sin(an) * ln,
+                   paint("#FFE9B0", 0.35 * amt, stroke=10, blur=6))
+    c.drawCircle(sx_, sy_, 150, paint("#FFD27A", 0.45 * amt, blur=40))
+    c.drawCircle(sx_, sy_, 86, paint("#FFF6DC", 0.95 * amt, blur=4))
     for k, (d, r, a) in enumerate(((0.35, 60, 0.18), (0.55, 34, 0.22), (0.8, 90, 0.1))):
-        x = lerp(1080, 300, d); y = lerp(260, 1500, d)
+        x = lerp(sx_, 200, d); y = lerp(sy_, 1500, d)
         c.drawCircle(x, y, r, paint("#FFE2A8", a * amt))
 
 
 def sun_amt(t):
     tt = t if t < H0 else t - DUR
-    if tt < 0: return 0.0
-    if tt < INS0: return eio(prog(tt, 0.15, SUNW + 0.2))
+    if tt < 0: return eio(prog(tt, -0.3, 0.25))
+    if tt < INS0: return 1.0
     if t >= G0: return 1.0 - 0.6 * eio(prog(t, GLASSW + 0.1, 0.5))
     return 0.0
 
@@ -231,6 +240,7 @@ def scene_3d(c, t):
             u = eout(prog(t, 0.6, 0.35)) * (1 - prog(t, SNZ1 - 0.2, 0.2))
             if u > 0:
                 marker_circle(c, ex, ey, 80, 70, u, w=8, colr="#ffffff", a=0.9)
+            sneeze_word(c, t, SNZ0 - 0.2, nx + 160, ny + 40, size=130)
             sneeze_word(c, t, SNZ1, nx + 160, ny + 40)
             sneeze_word(c, t, SNZ2, nx + 120, ny - 60, size=100)
             label(c, "EVERY TIME", 540, 1330, ck(t, EVERYW, L2 - 0.1), col_=HI, size=56, center=True)
@@ -242,7 +252,9 @@ def scene_3d(c, t):
         ex, ey = tr("eye", t); ox, oy = tr("optic", t)
         callout(c, ox, oy, 1000, 1240, "EYE NERVE", ck(t, EYEW - 0.1, C0), col_=OPT, size=56)
         marker_circle(c, ex, ey, 150, 150, prog(t, PUPW - 0.1, 0.4), w=10, colr="#ffffff", a=0.9 * window(t, PUPW - 0.1, C0, 0.2, 0.2))
-        label(c, "PUPIL SHRINKS", 540, 760, ck(t, SHRINKW - 0.05, C0), col_=HI, size=54, center=True)
+        lb = ck(t, SHRINKW - 0.05, C0)
+        if lb > 0: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(300, 738, 780, 838), 14, 14), paint("#05080c", 0.75 * lb))
+        label(c, "PUPIL SHRINKS", 540, 760, lb, col_=HI, size=54, center=True)
     if C0 <= t < D0:
         ox, oy = tr("optic", t); tx, ty = tr("trigem", t)
         callout(c, ox, oy, 1000, 760, "EYE NERVE", ck(t, C0 + 0.1, D0), col_=OPT, size=52)
@@ -258,32 +270,37 @@ def scene_3d(c, t):
 
 # ---------------- insert 1: it runs in families (one parent passes it on) ----------------
 def person(c, x, y, s, lit, a=1.0):
-    colr = HI if lit else "#5b6b7d"
-    c.drawCircle(x, y - 70 * s, 34 * s, paint(colr, a))
+    """glassy x-ray head + shoulders (same look as the 3D head); sneezers glow with a warm core"""
+    rim = "#9FD8FF"; hx, hy, hr = x, y - 70 * s, 34 * s
     p = skia.Path(); p.moveTo(x - 50 * s, y + 40 * s); p.cubicTo(x - 50 * s, y - 30 * s, x + 50 * s, y - 30 * s, x + 50 * s, y + 40 * s); p.close()
-    c.drawPath(p, paint(colr, a))
+    for path_draw in ((lambda pt: c.drawPath(p, pt)), (lambda pt: c.drawCircle(hx, hy, hr, pt))):
+        path_draw(paint(rim, 0.12 * a)); path_draw(paint(rim, 0.85 * a, stroke=max(2, 4 * s)))
     if lit:
-        c.drawCircle(x, y - 70 * s, 52 * s, paint(HI, 0.25 * a, stroke=5))
+        c.drawCircle(hx, hy, hr * 1.9, paint(HI, 0.22 * a, blur=18 * s))
+        c.drawCircle(hx, hy, hr * 0.62, paint(HI, a))
+        c.drawCircle(hx, hy, hr * 1.25, paint(HI, 0.6 * a, stroke=4))
+    else:
+        c.drawCircle(hx, hy, hr * 0.45, paint("#5b6b7d", 0.8 * a))
 
 
 def scene_family(c, t):
     c.drawRect(skia.Rect.MakeWH(W, H), paint(shader=radial(540, 960, 1300, [col("#1b2430"), col("#0e141b"), col("#06090d")], [0, 0.55, 1])))
-    z = 1.0 + 0.05 * eio(prog(t, INS0, INS1 - INS0))
-    c.save(); c.translate(540, 1000); c.scale(z, z); c.translate(-540, -1000)
+    z = 1.14 + 0.05 * eio(prog(t, INS0, INS1 - INS0))
+    c.save(); c.translate(540, 1080); c.scale(z, z); c.translate(-540, -1030)
     pa = eout(prog(t, INS0 + 0.05, 0.3)); lit_p = prog(t, PARW - 0.05, 0.2) > 0.5
-    person(c, 380, 820, 1.2, lit_p, pa); person(c, 700, 820, 1.2, False, pa)
-    c.drawLine(380, 900, 700, 900, paint("#ffffff", 0.5 * pa, stroke=5)); c.drawLine(540, 900, 540, 1010, paint("#ffffff", 0.5 * pa, stroke=5))
+    person(c, 380, 930, 1.2, lit_p, pa); person(c, 700, 930, 1.2, False, pa)
+    c.drawLine(380, 1010, 700, 1010, paint("#ffffff", 0.5 * pa, stroke=5)); c.drawLine(540, 1010, 540, 1110, paint("#ffffff", 0.5 * pa, stroke=5))
     kids_a = eout(prog(t, PASSW - 0.4, 0.35))
-    c.drawLine(240, 1010, 840, 1010, paint("#ffffff", 0.5 * kids_a, stroke=5))
+    c.drawLine(240, 1110, 840, 1110, paint("#ffffff", 0.5 * kids_a, stroke=5))
     for k, x in enumerate((240, 440, 640, 840)):
-        c.drawLine(x, 1010, x, 1070, paint("#ffffff", 0.5 * kids_a, stroke=5))
+        c.drawLine(x, 1110, x, 1170, paint("#ffffff", 0.5 * kids_a, stroke=5))
         lit = k in (0, 2) and prog(t, PASSW + 0.1 + 0.12 * k, 0.15) > 0.5
-        person(c, x, 1210, 0.95, lit, kids_a)
+        person(c, x, 1300, 0.95, lit, kids_a)
     c.restore()
     f = skia.Font(TF_BLACK, 50); s = "RUNS IN FAMILIES"
-    label(c, s, 540, 640 if False else 720, eout(prog(t, FAMW - 0.1, 0.3)), col_=HI, size=50, center=True)
+    label(c, s, 540, 720, eout(prog(t, FAMW - 0.1, 0.3)), col_=HI, size=50, center=True)
     if lit_p:
-        callout(c, 380, 760, 80, 1380, "ONE PARENT", ck(t, PARW, INS1), right=False, col_=HI, size=48)
+        callout(c, 335, 1024, 70, 1044, "ONE PARENT", ck(t, PARW, INS1), right=False, col_=HI, size=44)
 
 
 # ---------------- insert 2: about one in four ----------------
@@ -292,22 +309,30 @@ def scene_grid(c, t):
     lit_set = {1, 6, 8, 13, 19}
     for k in range(20):
         r, q = divmod(k, 4)
-        x = 230 + q * 207; y = 820 + r * 150
+        x = 230 + q * 207; y = 930 + r * 128
         a = eout(prog(t, INS1 + 0.03 * k, 0.25))
         lit = k in lit_set and prog(t, FOURW + 0.05 + 0.06 * sorted(lit_set).index(k), 0.12) > 0.5
         person(c, x, y, 0.62, lit, a)
-    f = skia.Font(TF_BLACK, 150); s = "1 IN 4"; u = prog(t, FOURW, 0.25)
+    f = skia.Font(TF_BLACK, 110); s = "ABOUT 1 IN 4"; u = prog(t, FOURW, 0.25) * (1 - prog(t, HARMW - 0.1, 0.15))
     if u > 0:
         w = f.measureText(s)
         c.save(); c.translate(540, 760); c.scale(eback(u), eback(u))
         c.drawString(s, -w / 2 + 6, 6, f, paint("#000000", 0.5)); c.drawString(s, -w / 2, 0, f, paint(HI)); c.restore()
-    stamp(c, "HARMLESS", 560, 1470, prog(t, HARMW + 0.05, 0.25), rot=-6, size=96, colr=HI)
+    stamp(c, "HARMLESS", 540, 790, prog(t, HARMW, 0.25), rot=-5, size=110, colr=HI)
 
 
 # ---------------- assembly ----------------
 def flash(c, t, t0, d=0.14):
     u = prog(t, t0, d)
     if 0 < u < 1: c.drawRect(skia.Rect.MakeWH(W, H), paint("#ffffff", 0.3 * (1 - u)))
+
+
+def footnote(c, t):
+    fa = window(t, INS1, H0 + 0.1, 0.3, 0.2)
+    if fa <= 0: return
+    f = skia.Font(TF_BOLD, 32); s_ = "Educational only, not medical advice."; w_ = f.measureText(s_)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - w_ / 2 - 14, 568, 540 + w_ / 2 + 14, 614), 10, 10), paint("#05080c", 0.7 * fa))
+    c.drawString(s_, 540 - w_ / 2, 602, f, paint("#ffffff", 0.85 * fa))
 
 
 def draw_world(c, t):
@@ -318,6 +343,8 @@ def draw_world(c, t):
     if G0 <= t < H0:
         gx, gy = tr("glasses", t)
         callout(c, gx, gy, 1000, 1250, "SUNGLASSES", ck(t, GLASSW + 0.15, H0 + 0.2), col_=HI, size=56)
+        stamp(c, "NO ACHOO", 560, 1430, prog(t, GLASSW + 0.3, 0.25) * (1 - prog(t, H0 - 0.15, 0.15)), rot=-6, size=92, colr=HI)
+
 
 
 KWCOL = {"sneeze.": "#ffffff", "allergies.": RED_M, "crossed": HI, "wires.": HI, "pupils": HI, "shrink.": HI, "triggers": TRI,
@@ -351,6 +378,7 @@ def frame(t):
     if t < VEND:
         CAPS.draw(c, t, False)
         caption_strike(c, t)
+    footnote(c, t)
     series_tab(c, t)
     grain(c, t, D)
     return surf.makeImageSnapshot().toarray()
