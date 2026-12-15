@@ -697,3 +697,15 @@
   signals = leading theory, worded "in some people"; harmless; sunglasses help). Script LOCKED 78 words / 436 chars; ONE take =
   **218 credits** (27.7 s; ASR matched; hookcheck PASS). Folder episodes/d22_sun_sneeze (shot.py + episode.py drafted).
 - ElevenLabs credits today: 226.5 (D21) + 218 (D22) = ~444; 6,656 used of 39,428 -> **32,772 left**.
+- **D22 NOT booked (day-ahead attempt for 2026-12-16).** Built fully (one Blender x-ray head scene + 2D family tree / 1-in-4 inserts,
+  episodes/d22_sun_sneeze, upload file built locally only), but 3 fresh-eyes reviews failed: R1 6.56 (thumb-stop 5: dark static
+  frame 0, no sun) -> opened mid-step into the sun, bigger sun disc + rays, wider hook framing, NO ACHOO payoff, glassy figures,
+  ABOUT 1 IN 4, footnote. R2 6.3 (thumb-stop 5: sneeze only at 2.8 s; glasses on the face for ~0.25 s) -> frame 0 is now
+  mid-sneeze in blazing sun, glasses land on "Sunglasses" and hold ~1 s with NO ACHOO, HARMLESS/1-IN-4 relaid. R3 6.78 FAIL with
+  **premium look 5** (thumb-stop 7, hook 7, signature 6, premium 5, picture=words 7, pace 7, captions 6, payoff 8, truth 8)
+  -> below the "every line >= 6" fallback, so not booked. **Next run (2026-12-16 02:17): finish D22 for 18:00 that day** — REUSE
+  vo_full.mp3 / timings.json (credits already spent, no new take). Main fix the reviewers agree on: the metaball head reads as a
+  "blob on a peg neck" with eyes bulging past the face — rebuild it (proper skull/jaw/nose silhouette, neck into shoulders, eyes
+  seated in sockets, nerves inside the skull, warm sun-side rim), make the 17-18 s spark jump bright and big (signature), keep
+  12-15 s framed so the whole eye is in shot, keep labels off objects (EYE NERVE at 12-15 s, NO ACHOO above the tab), and
+  consider 3D heads instead of the flat 2D icons at 20-25 s. Hook timing in shot.py/episode.py is already fixed (frame 0 mid-sneeze).

@@ -318,7 +318,7 @@ def scene_grid(c, t):
         w = f.measureText(s)
         c.save(); c.translate(540, 760); c.scale(eback(u), eback(u))
         c.drawString(s, -w / 2 + 6, 6, f, paint("#000000", 0.5)); c.drawString(s, -w / 2, 0, f, paint(HI)); c.restore()
-    stamp(c, "HARMLESS", 540, 790, prog(t, HARMW, 0.25), rot=-5, size=110, colr=HI)
+    stamp(c, "HARMLESS", 540, 755, prog(t, HARMW, 0.25), rot=-4, size=96, colr=HI)
 
 
 # ---------------- assembly ----------------
