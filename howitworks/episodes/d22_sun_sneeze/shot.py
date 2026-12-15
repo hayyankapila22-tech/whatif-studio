@@ -30,8 +30,10 @@ def p1(i): return P[i]["t1"]
 SUNW = wt(0, 3); SNZ1 = kw(1) + 0.12; SNZ2 = wt(2, 1) + 0.05; L2 = p0(3); CROSSW = kw(4)
 B0 = p0(5) - 0.14; EYEW = wt(5, 7); SHRINKW = kw(6, 1); C0 = p0(7) - 0.14; NEXTW = wt(7, 1); TRIGW = kw(8)
 D0 = p0(9) - 0.14; SPILLW = kw(10); FIREW = kw(11); INS0 = p0(12) - 0.12; G0 = p0(16) - 0.14; GLASSW = kw(17)
-H0 = DUR - 0.3; SNZ0 = 0.08
-RANGES = [(0.0, INS0 + 0.05), (G0 - 0.05, DUR + 0.05)]
+H0 = DUR + 99; SNZ0 = 0.08          # style bible: no loop (the video ends on the fake-Instagram CTA)
+STK0 = 1.2; CRW0 = 2.38; HEAD1 = p1(2) + 0.02; CTA0 = p1(17) + 0.15
+PARW = wt(13, 1); PASSW = wt(13, 3); INS1 = p0(14) - 0.12; FOURW = kw(14, 2)
+RANGES = [(0.0, INS0 + 0.05), (INS1 - 0.05, DUR + 0.05)]     # INS0..INS1 = flat white family-tree card (2D only)
 FRAMES = [i for i in range(int(DUR * 30) + 1) if any(a <= i / 30 <= b for a, b in RANGES)]
 
 
@@ -134,7 +136,9 @@ me = bpy.data.meshes.new("dust"); bm.to_mesh(me); bm.free(); link(bpy.data.objec
 
 # ---------------- head (local frame: faces +x, z up) ----------------
 HEAD = link(bpy.data.objects.new("head_root", None))
-skin_m, SKIN_EDGE, _, SKIN_COL = xray_mat("skin", (0.55, 0.8, 1.0), edge=1.6, fill=0.03)
+skin_m = bl.mat_basic("porcelain", (0.86, 0.88, 0.92), rough=0.22, coat=1.0, sss=0.08, sss_radius=(1.0, 0.7, 0.5))
+class _Dummy: default_value = 0.0
+SKIN_EDGE = _Dummy()
 mb = bpy.data.metaballs.new("head"); mb.resolution = 0.03; mb.render_resolution = 0.016; mb.threshold = 0.6
 mb.materials.append(skin_m)
 
@@ -154,16 +158,51 @@ mball((0.22, 0, -0.1), 0.6, "ELLIPSOID", sx=0.8, sy=0.85, sz=1.0)       # face
 mball((0.26, 0, -0.42), 0.32, "ELLIPSOID", sx=1.0, sy=1.3, sz=0.8)        # jaw / chin
 mball(None, 0.1, "CAPSULE", a=(0.45, 0, 0.05), b=(0.56, 0, -0.12))       # nose bridge -> tip
 mball((0.56, 0, -0.14), 0.1)                                              # nose tip
-mball(None, 0.3, "CAPSULE", a=(-0.08, 0, -0.5), b=(-0.12, 0, -1.3))     # neck
+mball(None, 0.32, "CAPSULE", a=(-0.08, 0, -0.5), b=(-0.1, 0, -0.85))     # neck
+mball((-0.12, 0, -1.22), 0.98, "ELLIPSOID", sx=0.55, sy=1.55, sz=0.45)  # shoulders / chest
 for s_ in (-1, 1):
     mball((-0.06, 0.44 * s_, -0.02), 0.13, "ELLIPSOID", sx=0.6, sy=0.4, sz=1.2)   # ears
 head = link(bpy.data.objects.new("head", mb)); head.parent = HEAD
 
-brain_m, BRAIN_E, BRAIN_F, _ = xray_mat("brain", (1.0, 0.55, 0.7), edge=0.9, fill=0.06, fill_emit=0.1)
+
+def to_mesh(o):
+    bpy.ops.object.select_all(action="DESELECT"); bpy.context.view_layer.objects.active = o; o.select_set(True)
+    bpy.ops.object.convert(target="MESH"); m = bpy.context.object; m.select_set(False); return m
+
+
+def cut(o, keep_pos_y, y0):
+    """boolean-cut a mesh object at plane y = y0 (keep +y side if keep_pos_y), applied"""
+    cutter = bl.box(o.name + "_cut", (0, (y0 - 5) if keep_pos_y else (y0 + 5), 0), (20, 10, 20), 0)
+    m = o.modifiers.new("cut", "BOOLEAN"); m.object = cutter; m.operation = "DIFFERENCE"; m.solver = "EXACT"
+    bpy.ops.object.select_all(action="DESELECT"); bpy.context.view_layer.objects.active = o; o.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="cut"); bpy.data.objects.remove(cutter); return o
+
+
+def holes(o, centers, r):
+    for k, c_ in enumerate(centers):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c_, segments=32, ring_count=16); h_ = bpy.context.object
+        m = o.modifiers.new(f"hole{k}", "BOOLEAN"); m.object = h_; m.operation = "DIFFERENCE"; m.solver = "EXACT"
+        bpy.ops.object.select_all(action="DESELECT"); bpy.context.view_layer.objects.active = o; o.select_set(True)
+        bpy.ops.object.modifier_apply(modifier=f"hole{k}"); bpy.data.objects.remove(h_)
+    return o
+
+
+head = to_mesh(head); head.parent = HEAD; head.name = "head_full"
+for pg in head.data.polygons: pg.use_smooth = True
+FULL_MESH = head.data.copy()
+shellB = head.copy(); shellB.data = head.data.copy(); link(shellB); shellB.parent = HEAD; shellB.name = "shellB"
+cut(head, True, 0.0)            # shellA: the far half (+y), stays put; its flat cut face shows the inside
+cut(shellB, False, 0.0)         # shellB: the camera-side half (-y), swings away to open the head
+SHELLB = shellB
+
+brain_m = bl.mat_basic("brain", (1.0, 0.3, 0.42), rough=0.35, coat=0.6, sss=0.15, sss_radius=(1.0, 0.4, 0.4))
 bmb = bpy.data.metaballs.new("brain"); bmb.resolution = 0.03; bmb.render_resolution = 0.02; bmb.materials.append(brain_m)
 for co, r in [((-0.12, 0.0, 0.28), 0.5), ((0.08, 0.0, 0.3), 0.4), ((-0.28, 0.0, 0.12), 0.36), ((-0.15, 0, 0.0), 0.24)]:
     e = bmb.elements.new(type="ELLIPSOID"); e.co = co; e.radius = r; e.size_y = 1.25; e.size_z = 0.85
 brain = link(bpy.data.objects.new("brain", bmb)); brain.parent = HEAD
+brain = to_mesh(brain); brain.parent = HEAD
+for pg in brain.data.polygons: pg.use_smooth = True
+cut(brain, True, -0.006)        # brain cross-section sits just proud of the shell's cut face
 
 # eyes: white ball + iris + pupil (pupil radius animated)
 eye_w = bl.mat_basic("sclera", (0.95, 0.95, 0.95), rough=0.15, coat=1.0, emit=(1, 1, 1), emit_str=0.15)
@@ -171,7 +210,7 @@ iris_m = bl.mat_basic("iris", (0.12, 0.55, 0.45), rough=0.3, emit=(0.15, 0.7, 0.
 pupil_m = bl.mat_basic("pupil", (0.0, 0.0, 0.0), rough=0.1, coat=1.0)
 PUPILS = []; EYES = {}
 for s_ in (-1, 1):
-    c = Vector((0.335, 0.17 * s_, 0.06))
+    c = Vector((0.39, 0.17 * s_, 0.06)) if s_ > 0 else Vector((0.335, -0.075, 0.06))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.085, segments=40, ring_count=24, location=c); e_ = bpy.context.object
     bl.smooth(e_, 0); bl.assign(e_, eye_w); e_.parent = HEAD
     ir = bl.cylinder("iris", c + Vector((0.075, 0, 0)), 0.048, 0.012, rot=(0, math.pi / 2, 0), verts=40); bl.assign(ir, iris_m); ir.parent = HEAD
@@ -184,12 +223,13 @@ opt_m, OPT_S, OPT_COL = emit_mat("optic", OPT_C, 1.2)
 tri_m, TRI_S, TRI_COL = emit_mat("trigem", TRI_C, 0.6)
 OPT = {}; TRI = {}
 for s_ in (-1, 1):
-    op = [(0.26, 0.17 * s_, 0.06), (0.16, 0.12 * s_, 0.035), (0.05, 0.04 * s_, 0.02), (-0.08, 0.08 * s_, 0.04), (-0.3, 0.14 * s_, 0.1)]
-    tp = [(0.55, 0.05 * s_, -0.1), (0.4, 0.16 * s_, -0.1), (0.25, 0.17 * s_, -0.03), (0.155, 0.135 * s_, 0.005),
-          (0.04, 0.1 * s_, -0.03), (-0.1, 0.08 * s_, -0.14), (-0.16, 0.05 * s_, -0.3)]
-    tube("optic", op, 0.009, opt_m, par=HEAD); tube("trigem", tp, 0.008, tri_m, par=HEAD)
+    yy = (lambda v: 0.17 * s_ * v) if s_ > 0 else (lambda v: -0.03 - 0.02 * v)
+    op = [(0.26, yy(1.0), 0.06), (0.16, yy(0.7), 0.035), (0.05, yy(0.25), 0.02), (-0.08, yy(0.5), 0.04), (-0.3, yy(0.8), 0.1)]
+    tp = [(0.55, yy(0.3), -0.1), (0.4, yy(0.9), -0.1), (0.25, yy(1.0), -0.03), (0.155, yy(0.8), 0.005),
+          (0.04, yy(0.6), -0.03), (-0.1, yy(0.5), -0.14), (-0.16, yy(0.3), -0.3)]
+    tube("optic", op, 0.012, opt_m, par=HEAD); tube("trigem", tp, 0.011, tri_m, par=HEAD)
     OPT[s_] = polyline(op); TRI[s_] = polyline(tp)
-CROSS = {s_: Vector((0.16, 0.13 * s_, 0.015)) for s_ in (-1, 1)}     # where the two run side by side
+CROSS = {1: Vector((0.16, 0.13, 0.015)), -1: Vector((0.16, -0.045, 0.012))}     # where the two run side by side
 
 # light pulses along the eye nerves, sparks across the gap, pulses along the sneeze nerve
 pul_m, PUL_S, _ = emit_mat("pulse", (0.7, 0.97, 1.0), 14.0)
@@ -216,6 +256,91 @@ for s_ in (-1, 1):
     o = bpy.context.object; o.scale = (1.0, 1.25, 1.0); bl.smooth(o, 0); bl.assign(o, lens_m); o.parent = GL
     tube("arm", [(0.46, 0.27 * s_, 0.09), (0.25, 0.4 * s_, 0.1), (-0.04, 0.44 * s_, 0.06)], 0.012, frame_m, par=GL)
 tube("bridge", [(0.47, -0.08, 0.1), (0.5, 0, 0.11), (0.47, 0.08, 0.1)], 0.012, frame_m, par=GL)
+
+# exterior eye in shellB's socket (the real camera-side eye sits on the cut face inside)
+c_ext = Vector((0.39, -0.17, 0.06))
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.085, segments=40, ring_count=24, location=c_ext); e_ = bpy.context.object
+bl.smooth(e_, 0); bl.assign(e_, eye_w); e_.parent = SHELLB
+ir = bl.cylinder("iris_x", c_ext + Vector((0.075, 0, 0)), 0.048, 0.012, rot=(0, math.pi / 2, 0), verts=40); bl.assign(ir, iris_m); ir.parent = SHELLB
+pu = bl.cylinder("pupil_x", c_ext + Vector((0.083, 0, 0)), 1.0, 0.006, rot=(0, math.pi / 2, 0), verts=40); bl.assign(pu, pupil_m); pu.parent = SHELLB
+PUPILS.append(pu)
+HEAD_PARTS = [o for o in bpy.data.objects if o.parent in (HEAD, SHELLB, GL) or o in (HEAD,)]
+
+# ---------------- 3D crowd for "runs in families" / "one in four" (replaces the flat 2D icons) ----------------
+CROWD = link(bpy.data.objects.new("crowd_root", None)); CROWD.location = (0, 0, -40)
+lit_m = bl.mat_basic("lit", (1.0, 0.55, 0.12), rough=0.25, coat=1.0, emit=(1.0, 0.42, 0.04), emit_str=1.8)
+HALO_M = emit_mat("halo", (1.0, 0.38, 0.03), 2.4)[0]
+dim_m = bl.mat_basic("dim", (0.24, 0.28, 0.35), rough=0.3, coat=0.8)
+eye_dim = bl.mat_basic("eye_dim", (0.08, 0.09, 0.11), rough=0.2, coat=1.0)
+def crowd_head(name, loc, sc):
+    out = {}
+    for kind, mat in (("dim", dim_m), ("lit", lit_m)):
+        o = bpy.data.objects.new(f"{name}_{kind}", FULL_MESH.copy()); link(o); o.data.materials.clear(); o.data.materials.append(mat)
+        o.parent = CROWD; o.location = loc; o.scale = (sc, sc, sc); out[kind] = o
+    bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.75 * sc, fill_type="NGON", location=(0, 0, 0), rotation=(0, math.pi / 2, 0))
+    halo = bpy.context.object; bl.assign(halo, HALO_M); halo.parent = CROWD; halo.location = Vector(loc) + Vector((-0.6, 0, 0.1 * sc))
+    out["halo"] = halo
+    return out
+FAMILY = [crowd_head("par0", (0, -0.85, 1.05), 1.0), crowd_head("par1", (0, 0.85, 1.05), 1.0)] + \
+         [crowd_head(f"kid{k}", (0, y, -1.05), 0.62) for k, y in enumerate((-2.0, -0.67, 0.67, 2.0))]
+GRID = [crowd_head(f"g{k}", (0, -1.8 + 1.2 * (k % 4), 1.25 - 1.25 * (k // 4)), 0.55) for k in range(12)]
+GRID_LIT = {1: 0, 6: 1, 8: 2}          # grid index -> order it lights up (3 of 12 = about 1 in 4)
+bpy.ops.mesh.primitive_plane_add(size=30, location=(-3.0, 0, -40), rotation=(0, math.radians(90), 0)); cb = bpy.context.object
+bl.assign(cb, emit_mat("crowd_bg", (0.025, 0.035, 0.06), 1.0)[0])
+CL = [bl.area_light((5.0, -3.0, -37.0), (0, 0, -40), 1400, 3.0, (1.0, 0.85, 0.65)),
+      bl.area_light((-2.0, 3.0, -38.0), (0, 0, -40), 700, 2.0, (0.55, 0.75, 1.0))]
+
+# ---------------- exploded LAYER STACK (style bible signature shot, 1.2-2.4 s) ----------------
+STACK = link(bpy.data.objects.new("stack_root", None)); STACK.location = (0, 0, -80)
+plate_m = bl.mat_basic("plate", (0.035, 0.04, 0.055), rough=0.45, coat=0.15, spec=0.3)
+LAYERS = [("sunlight", (1.0, 0.78, 0.2)), ("eye", (0.35, 0.85, 1.0)), ("eye nerve", (0.2, 0.7, 1.0)),
+          ("sneeze nerve", (1.0, 0.45, 0.08)), ("brain", (1.0, 0.35, 0.5)), ("nose", (0.85, 0.9, 1.0))]
+PLATES = []
+for k, (nm, colr) in enumerate(LAYERS):
+    g = link(bpy.data.objects.new(f"layer{k}", None)); g.parent = STACK
+    o = bl.box(f"plate{k}", (0, 0, 0), (1.5, 1.1, 0.05), bevel=0.04); bl.assign(o, plate_m); o.parent = g
+    rim = bl.box(f"rim{k}", (0, 0, -0.012), (1.54, 1.14, 0.03), bevel=0.04); bl.assign(rim, emit_mat(f"rim{k}", colr, 5.0)[0]); rim.parent = g
+    PLATES.append(g)
+def on(k, o): o.parent = PLATES[k]; return o
+sun_s = on(0, bl.cylinder("sun_disc", (0, 0, 0.1), 0.22, 0.06, verts=48)); bl.assign(sun_s, emit_mat("sun_disc", (1.0, 0.8, 0.3), 8.0)[0])
+for j in range(10):
+    a_ = j / 10 * 2 * math.pi
+    r_ = on(0, bl.cylinder("ray", (0.36 * math.cos(a_), 0.36 * math.sin(a_), 0.06), 0.018, 0.16, rot=(0, math.pi / 2, a_), verts=12))
+    bl.assign(r_, emit_mat("ray", (1.0, 0.75, 0.25), 6.0)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(0, 0, 0.22)); eb = on(1, bpy.context.object); bl.smooth(eb, 0); bl.assign(eb, eye_w)
+ib = on(1, bl.cylinder("iris_s", (0.17, 0, 0.22), 0.11, 0.03, rot=(0, math.pi / 2, 0), verts=40)); bl.assign(ib, iris_m)
+pb = on(1, bl.cylinder("pupil_s", (0.19, 0, 0.22), 0.05, 0.012, rot=(0, math.pi / 2, 0), verts=40)); bl.assign(pb, pupil_m)
+on(2, tube("st_optic", [(-0.55, -0.2, 0.08), (-0.2, 0.15, 0.09), (0.2, -0.15, 0.09), (0.55, 0.2, 0.08)], 0.035, opt_m))
+on(3, tube("st_trig", [(-0.55, 0.2, 0.08), (-0.2, -0.15, 0.09), (0.2, 0.15, 0.09), (0.55, -0.2, 0.08)], 0.035, tri_m))
+for co, r in [((-0.1, 0, 0.17), 0.2), ((0.12, 0.05, 0.16), 0.17), ((0.0, -0.12, 0.15), 0.15)]:
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=co); bb = on(4, bpy.context.object); bb.scale = (1.3, 1.0, 0.7); bl.smooth(bb, 0); bl.assign(bb, brain_m)
+nz = on(5, bl.cylinder("nose_s", (0, 0, 0.16), 0.13, 0.24, rot=(0, math.radians(60), 0), verts=40)); bl.assign(nz, skin_m)
+for j in range(14):
+    rr_ = random.Random(j); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rr_.uniform(0.015, 0.03), location=(0.25 + rr_.uniform(0, 0.45), rr_.uniform(-0.3, 0.3), 0.12 + rr_.uniform(0, 0.25)))
+    bl.assign(on(5, bpy.context.object), spray_m)
+STK_L = [bl.area_light((2.5, -3.0, 3.5), (0, 0, 0), 900, 3.0, (1.0, 0.95, 0.9)), bl.area_light((-3, 2.5, 2.0), (0, 0, 0), 600, 2.0, (0.5, 0.7, 1.0))]
+for L in STK_L: L.location = Vector(L.location) + Vector((0, 0, -80)); bl.look_at(L, (0, 0, -80))
+bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, -82.5)); fl_ = bpy.context.object
+bl.assign(fl_, bl.mat_basic("stack_floor", (0.015, 0.017, 0.022), rough=0.55))
+GRID_SPRAY = {}
+for gk in GRID_LIT:
+    sp_ = []
+    for j in range(24):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.Random(50 + j).uniform(0.012, 0.03)); o = bpy.context.object
+        bl.assign(o, spray_m); o.parent = CROWD; sp_.append(o)
+    GRID_SPRAY[gk] = sp_
+
+
+def stack_gap(t):
+    return 0.07 + 0.44 * ease(prog(t, STK0 + 0.05, 0.75))
+
+
+def stack_cam(t):
+    u = ease(prog(t, STK0, CRW0 - STK0))
+    tgt = Vector((0, 0, -80 + 2.5 * stack_gap(t) + 0.05))
+    loc = tgt + Vector((2.0 - 0.25 * u, -2.6 + 0.3 * u, 1.75 + 0.2 * u))
+    return tgt, loc, 30
+
 
 # ---------------- lights ----------------
 SUN = bl.area_light((4.0, -2.4, 2.4), (0.3, 0, 0), 50, 2.5, (1.0, 0.82, 0.55))
@@ -262,7 +387,7 @@ def cam_pose(t):
     tt = t if t < H0 else t - DUR
     if tt < B0:                                                               # A: 3/4 front, walking into the sun; push in on "crossed wires"
         u = ease(prog(tt, L2 + 0.3, B0 - L2 - 0.3))
-        tgt = hp + vlerp((0.3, 0, -0.02), (0.2, -0.12, 0.02), u)
+        tgt = hp + vlerp((0.3, 0, -0.32), (0.2, -0.12, -0.12), u)
         loc = hp + vlerp((1.85, -2.05, 0.28), (0.95, -0.95, 0.2), u)
         return tgt, loc, 35 + 5 * u
     if t < C0:                                                                # B: the eye, front 3/4, pulses leave down the nerve
@@ -281,7 +406,7 @@ def cam_pose(t):
         u = ease(prog(t, FIREW - 0.25, 0.5))
         return hp + vlerp(CROSS[-1] + Vector((0.05, 0, 0)), (0.42, 0, -0.08), u), hp + vlerp(CROSS[-1] + Vector((0.02, -0.66, 0.16)), (1.55, -1.7, 0.2), u), 38
     u = ease(prog(t, G0, GLASSW - G0))                                        # G: 3/4 front, sunglasses
-    return hp + Vector((0.38, 0, -0.05)), hp + vlerp((1.55, -1.65, 0.2), (1.35, -1.45, 0.15), u), 38
+    return hp + Vector((0.38, 0, -0.38)), hp + vlerp((1.55, -1.65, 0.2), (1.35, -1.45, 0.15), u), 38
 
 
 FOC = link(bpy.data.objects.new("focus", None))
@@ -289,7 +414,71 @@ cam = bl.camera((2, -2, 0), (0, 0, 0), lens=35, dof_obj=FOC, fstop=2.8)
 cam.data.clip_start = 0.02
 
 
+def open_amt(t):
+    """0 = closed porcelain head, 1 = camera-side half swung away (exploded cut-away)"""
+    tt = t if t < H0 else t - DUR
+    if tt < 0: return 0.0
+    if tt < 3.0: return 0.0
+    if tt < INS0: return ease(prog(tt, L2 + 0.1, 0.45)) * (1 - ease(prog(tt, FIREW - 0.35, 0.25)))
+    return 0.0
+
+
+def crowd_cam(t):
+    if t < HEAD1:                                    # "some people sneeze. Every time." — low 3/4 on the grid
+        u = ease(prog(t, CRW0, HEAD1 - CRW0))
+        return Vector((0, 0, -40.3)), Vector((6.4 - 0.5 * u, -2.6 + 0.6 * u, -40.6)), 30
+    if t < INS1:
+        u = ease(prog(t, INS0, INS1 - INS0))
+        return Vector((0, 0, -40.2)), Vector((7.4 - 0.6 * u, -0.5 + 0.5 * u, -39.8)), 27
+    u = ease(prog(t, INS1, G0 - INS1))
+    return Vector((0, 0, -40.1)), Vector((7.6 - 0.6 * u, 0.4 - 0.4 * u, -39.7)), 26
+
+
 def apply(t):
+    in_stack = STK0 <= t < CRW0
+    in_crowdA = CRW0 <= t < HEAD1
+    in_crowd = INS0 <= t < G0 or in_crowdA
+    for o in HEAD_PARTS: o.hide_render = in_crowd or in_stack
+    for k, g in enumerate(PLATES):
+        g.location = Vector((0, 0, (len(PLATES) - 1 - k) * stack_gap(t)))
+        g.rotation_euler = (0, 0, 0.25 * ease(prog(t, STK0, 1.2)) + 0.04 * math.sin(t * 2 + k))
+    if in_stack:
+        tgt, loc, lens = stack_cam(t)
+        cam.location = loc; bl.look_at(cam, tgt); cam.data.lens = lens; FOC.location = tgt; cam.data.dof.aperture_fstop = 8.0
+        for grp in (FAMILY, GRID):
+            for h_ in grp:
+                for o in h_.values(): o.hide_render = True
+        for sp_ in GRID_SPRAY.values():
+            for o in sp_: o.hide_render = True
+        return
+    for gk, sp_ in GRID_SPRAY.items():
+        hd = GRID[gk]["lit"].location
+        for j, o in enumerate(sp_):
+            r = random.Random(900 + j + gk); vis = False
+            for ts in (CRW0 + 0.15 + 0.12 * GRID_LIT[gk], SNZ1, SNZ2 + 0.1 * GRID_LIT[gk]):
+                d = t - ts - r.uniform(0, 0.05)
+                if in_crowdA and 0 < d < 0.6:
+                    vis = True; dirv = Vector((1.0, r.uniform(-0.6, 0.6), r.uniform(-0.7, 0.3))).normalized()
+                    o.location = hd + Vector((0.36, 0, -0.1)) + dirv * r.uniform(0.8, 1.8) * d
+            o.hide_render = not vis
+    for o in HEAD_PARTS: o.hide_render = in_crowd
+    for grp, active in ((FAMILY, False), (GRID, in_crowd)):
+        for k, h_ in enumerate(grp):
+            if grp is FAMILY: lit = (k == 0 and t >= PARW) or (k in (2, 4) and t >= PASSW + 0.1 + 0.12 * (k - 2))
+            else: lit = k in GRID_LIT and (in_crowdA or t >= FOURW + 0.05 + 0.12 * GRID_LIT[k])
+            h_["dim"].hide_render = not active or lit; h_["lit"].hide_render = not active or not lit; h_["halo"].hide_render = not active or not lit
+            snap = 0.0
+            if in_crowdA and k in GRID_LIT:
+                for ts in (CRW0 + 0.15 + 0.12 * GRID_LIT[k], SNZ1, SNZ2 + 0.1 * GRID_LIT[k]):
+                    d = t - ts
+                    if 0 <= d < 0.5: snap = max(snap, 1 - ease(d / 0.5))
+            h_["dim"].rotation_euler = h_["lit"].rotation_euler = (0, math.radians(16) * snap, 0.12 * math.sin(t * 1.3 + k))
+    if in_crowd:
+        tgt, loc, lens = crowd_cam(t)
+        cam.location = loc; bl.look_at(cam, tgt); cam.data.lens = lens; FOC.location = tgt; cam.data.dof.aperture_fstop = 8.0
+        return
+    o_ = open_amt(t)
+    SHELLB.location = Vector((-0.75 * o_, -0.55 * o_, 0.1 * o_)); SHELLB.rotation_euler = (0, 0, -1.0 * o_)
     hp, pitch = head_pose(t)
     HEAD.location = hp; HEAD.rotation_euler = (0, pitch, 0)
     s = sun_amt(t)
@@ -346,7 +535,9 @@ def apply(t):
     cam.data.dof.aperture_fstop = 4.5 + 1.5 * max(0.0, dist - 0.6)
 
 
-TRACK_PTS = {"eye": lambda: HEAD.matrix_world @ (EYES[-1] + Vector((0.08, 0, 0))),
+TRACK_PTS = {**{f"plate{k}": (lambda k=k: PLATES[k].matrix_world @ Vector((0.75 * (1 if k % 2 else -1), 0, 0.02))) for k in range(len(PLATES))},
+             **{f"grid{k}": (lambda k=k: GRID[k]["lit"].matrix_world @ Vector((0.0, 0, 0.75))) for k in GRID_LIT},
+             "eye": lambda: HEAD.matrix_world @ (EYES[-1] + Vector((0.08, 0, 0))),
              "eye_far": lambda: HEAD.matrix_world @ (EYES[1] + Vector((0.08, 0, 0))),
              "optic": lambda: HEAD.matrix_world @ along(OPT[-1], 0.62),
              "trigem": lambda: HEAD.matrix_world @ along(TRI[-1], 0.25),

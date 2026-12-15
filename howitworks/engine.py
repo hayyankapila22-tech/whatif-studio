@@ -380,6 +380,217 @@ class SelectCaptions:
             return
 
 
+# ================= STYLE BIBLE KIT (owner 2026-12-15: replicate the speedy_devv style 1:1, see STYLE_BIBLE.md) =================
+TF_MED = skia.Typeface.MakeFromFile(FONT + "Inter-Medium.otf")
+TF_SEMI = skia.Typeface.MakeFromFile(FONT + "Inter-SemiBold.otf")
+SB_BLUE = "#3B82F6"; SB_GREY = "#9A9A9A"; SB_NAVY = "#1B2A55"; SB_PILL = "#1C1C1E"
+
+
+class BibleCaptions:
+    """Bible captions: top-centre (baseline ~y 350), max ~750 px wide, max 2 lines, word by word synced to the voice.
+    The newest word is bold white; earlier words turn mid-grey (Medium); the PAYOFF word(s) of each phrase (script *keyword*)
+    stay bold white inside a thin blue box (2-3 px, square corners, 8 px padding, navy fill) with 2 handle dots
+    (top-left + bottom-right). Entry = soft fade + de-blur over 4 frames, no bounce; the very first word is crisp at 0.0 s.
+    The phrase is replaced at the next phrase boundary. No keyword colours, no outline, no drop shadow."""
+    SIZE = 82
+
+    def __init__(self, phrases, dur, max_w=750, y0=350, end=None):
+        self.P = phrases; self.dur = dur; self.max_w = max_w; self.y0 = y0; self.end = end if end is not None else dur
+        self.fb = skia.Font(TF_BOLD, self.SIZE); self.fm = skia.Font(TF_MED, self.SIZE)
+        for f in (self.fb, self.fm): f.setEdging(skia.Font.Edging.kSubpixelAntiAlias)
+        self.sp = self.fb.measureText(" ")
+        self.layouts = [self.layout(p) for p in phrases]
+
+    def layout(self, ph):
+        lines, cur = [], []
+        for w in ph["words"]:
+            trial = cur + [w]
+            wid = sum(self.fb.measureText(x["w"]) for x in trial) + self.sp * (len(trial) - 1)
+            if cur and wid > self.max_w: lines.append(cur); cur = [w]
+            else: cur = trial
+        lines.append(cur)
+        out = []
+        for li, ln in enumerate(lines[:2] if len(lines) <= 2 else [sum(lines[:-1], []), lines[-1]]):
+            wid = sum(self.fb.measureText(x["w"]) for x in ln) + self.sp * (len(ln) - 1)
+            x = 540 - wid / 2
+            for w in ln:
+                ww = self.fb.measureText(w["w"]); out.append(dict(w=w, x=x, y=self.y0 + li * 100, ww=ww)); x += ww + self.sp
+        return dict(words=out)
+
+    def draw(self, c, t):
+        P = self.P
+        for i, ph in enumerate(P):
+            nxt = P[i + 1]["t0"] if i + 1 < len(P) else self.end
+            start = 0.0 if i == 0 else ph["t0"] - 0.03
+            if not (start <= t < nxt): continue
+            words = self.layouts[i]["words"]
+            shown = [o for o in words if t >= (0.0 if o["w"]["t0"] < 0.25 else o["w"]["t0"] - 0.03)]
+            if not shown: return
+            newest = shown[-1]
+            for o in shown:
+                w = o["w"]; x, y, ww = o["x"], o["y"], o["ww"]
+                crisp = w["t0"] < 0.25
+                e = 1.0 if crisp else eout(prog(t, w["t0"] - 0.03, 4 / FPS))
+                blur = 6 * (1 - e)
+                key = w["kw"]
+                white = key or o is newest
+                if key:
+                    r = skia.Rect.MakeLTRB(x - 9, y - 66, x + ww + 9, y + 20)
+                    c.drawRect(r, paint(SB_NAVY, 0.62 * e))
+                    c.drawRect(r, paint(SB_BLUE, e, stroke=3))
+                    for hx, hy in ((r.left(), r.top()), (r.right(), r.bottom())):
+                        c.drawCircle(hx, hy, 6.5, paint("#FFFFFF", e)); c.drawCircle(hx, hy, 6.5, paint(SB_BLUE, e, stroke=2.5))
+                f = self.fb if white else self.fm
+                c.drawString(w["w"], x, y, f, paint("#FFFFFF" if white else SB_GREY, e, blur=blur if blur > 0.3 else None))
+            return
+
+
+class Mascot:
+    """Channel mascot "Bolt" (howitworks/mascot/, our own design). schedule = [(t, pose), ...] (poses: idle present point
+    shield stop wave thumbs wow). Slides up from below at the first scheduled time (0.45 s ease-out), switches pose with a
+    small squash-pop, optional exit at `hide` (slides down). Drawn full-frame (the renders are framed bottom-centre, cropped
+    at the waist, ~25 % of frame height). dx shifts it sideways (e.g. +260 to stand right of a fake-UI sheet)."""
+    def __init__(self, schedule, hide=None, root=None):
+        self.S = sorted(schedule); self.hide = hide
+        self.root = root or os.path.join(os.path.dirname(os.path.abspath(__file__)), "mascot")
+        self.cache = {}
+
+    def img(self, pose, k):
+        key = (pose, k)
+        if key not in self.cache:
+            if len(self.cache) > 12: self.cache.pop(next(iter(self.cache)))
+            fp = os.path.join(self.root, pose, f"{k:04d}.webp")
+            if not os.path.exists(fp): fp = fp[:-5] + ".png"
+            self.cache[key] = skia.Image.open(fp)
+        return self.cache[key]
+
+    def draw(self, c, t, dx=0.0, a=1.0):
+        if not self.S or t < self.S[0][0]: return
+        cur = [p for p in self.S if p[0] <= t][-1]; t_in = self.S[0][0]
+        up = eback(prog(t, t_in, 0.45), 1.2)
+        if self.hide is not None: up *= 1 - eio(prog(t, self.hide, 0.35))
+        if up <= 0: return
+        k = int((t - cur[0]) * FPS) % 30
+        pop = 1 + 0.06 * math.sin(math.pi * prog(t, cur[0], 0.18)) if cur[0] > t_in else 1.0
+        im = self.img(cur[1], k)
+        c.save(); c.translate(dx, (1 - up) * 560)
+        c.translate(540, 1920); c.scale(pop, 2 - pop); c.translate(-540, -1920)
+        p = skia.Paint(); p.setAlphaf(a)
+        c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.CubicResampler.Mitchell()), p)
+        c.restore()
+
+
+def sb_pill(c, txt, x, y, a=1.0, size=40, mono=False, anchor="center"):
+    """dark rounded pill label (#1C1C1E @ 80 %, white Inter Medium) — secondary on-object caption"""
+    if a <= 0: return
+    f = skia.Font(TF_MONO_M if mono else TF_MED, size); w = f.measureText(txt)
+    x0 = x - w / 2 if anchor == "center" else (x if anchor == "left" else x - w)
+    r = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0 - 22, y - size * 0.95, x0 + w + 22, y + size * 0.45), 14, 14)
+    c.drawRRect(r, paint(SB_PILL, 0.82 * a)); c.drawString(txt, x0, y, f, paint("#FFFFFF", a))
+
+
+def sb_label(c, txt, px, py, lx, ly, a=1.0, size=34, sub=None, mono=False):
+    """bible leader-line label: 1-2 px white line from the part (px,py) to plain white text at (lx,ly); optional grey mono sub"""
+    if a <= 0: return
+    c.drawCircle(px, py, 5, paint("#FFFFFF", a))
+    c.drawLine(px, py, lx, ly - size * 0.35, paint("#FFFFFF", 0.9 * a, stroke=2))
+    f = skia.Font(TF_MONO_M if mono else TF_MED, size); w = f.measureText(txt)
+    tx = lx + 12 if lx >= px else lx - 12 - w
+    c.drawString(txt, tx, ly, f, paint("#FFFFFF", a))
+    if sub:
+        fs = skia.Font(TF_MONO_M, size * 0.62); c.drawString(sub, tx, ly + size * 0.95, fs, paint(SB_GREY, a))
+
+
+def sb_big_number(c, txt, x, y, u, size=170, colr="#E8E8E8", mono=False):
+    if u <= 0: return
+    f = skia.Font(TF_MONO if mono else TF_BLACK, size); w = f.measureText(txt)
+    c.save(); c.translate(x, y); s = 0.92 + 0.08 * eout(clamp(u)); c.scale(s, s)
+    c.drawString(txt, -w / 2, 0, f, paint(colr, clamp(u * 1.5))); c.restore()
+
+
+def _react_icons(c, x, y, r):
+    """emoji-row stand-ins (no colour emoji font in the cloud box): heart, flame, laughing, wow, clap-star, love-eyes"""
+    def heart(cx, cy):
+        p = skia.Path(); p.moveTo(cx, cy + r * 0.9); p.cubicTo(cx - r * 1.4, cy - r * 0.1, cx - r * 0.6, cy - r * 1.2, cx, cy - r * 0.35)
+        p.cubicTo(cx + r * 0.6, cy - r * 1.2, cx + r * 1.4, cy - r * 0.1, cx, cy + r * 0.9); c.drawPath(p, paint("#FF3B5C"))
+    def flame(cx, cy):
+        p = skia.Path(); p.moveTo(cx, cy - r); p.cubicTo(cx + r, cy - r * 0.2, cx + r * 0.8, cy + r, cx, cy + r)
+        p.cubicTo(cx - r * 0.8, cy + r, cx - r, cy - r * 0.2, cx, cy - r); c.drawPath(p, paint("#FF8A1F"))
+        c.drawCircle(cx, cy + r * 0.35, r * 0.45, paint("#FFD23F"))
+    def face(cx, cy, kind):
+        c.drawCircle(cx, cy, r, paint("#FFC83D"))
+        for ex in (-0.35, 0.35): c.drawCircle(cx + ex * r, cy - 0.25 * r, 0.12 * r, paint("#3A2A10"))
+        if kind == "laugh": c.drawArc(skia.Rect.MakeLTRB(cx - 0.5 * r, cy - 0.1 * r, cx + 0.5 * r, cy + 0.6 * r), 0, 180, True, paint("#3A2A10"))
+        else: c.drawCircle(cx, cy + 0.35 * r, 0.2 * r, paint("#3A2A10"))
+    items = [heart, flame, lambda a_, b_: face(a_, b_, "laugh"), lambda a_, b_: face(a_, b_, "wow"), heart, flame]
+    for k, fn in enumerate(items): fn(x + k * r * 2.9, y)
+
+
+def ig_comment_sheet(c, t, t0, question, answer, user="mia.wonders", y_top=1010):
+    """fake Instagram comments sheet sliding up over the lower part: title, reaction row, a pinned question comment,
+    the viewer's reply typing letter by letter into the input bar, then the blue send arrow tapped and the reply posted.
+    Returns the screen y of the sheet top (for placing the mascot)."""
+    u = eout(prog(t, t0, 0.4))
+    if u <= 0: return None
+    y = lerp(H + 40, y_top, u)
+    sheet = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0, y, W, H + 60), 36, 36)
+    c.drawRRect(sheet, paint("#000000", 0.5, blur=30)); c.drawRRect(sheet, paint("#262626"))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(W / 2 - 40, y + 16, 80, 8), 4, 4), paint("#6B6B6B"))
+    ft = skia.Font(TF_SEMI, 38); s_ = "Comments"; c.drawString(s_, W / 2 - ft.measureText(s_) / 2, y + 78, ft, paint("#FFFFFF"))
+    c.drawLine(0, y + 108, W, y + 108, paint("#3A3A3A", 1, stroke=2))
+    fu = skia.Font(TF_SEMI, 32); fx = skia.Font(TF_REG, 36)
+    # pinned question (from the channel)
+    cy = y + 175
+    c.drawCircle(84, cy, 32, paint(SB_BLUE)); c.drawString("?", 74, cy + 13, skia.Font(TF_BLACK, 38), paint("#FFFFFF"))
+    c.drawString("howitworks · Pinned", 136, cy - 12, fu, paint("#A8A8A8")); c.drawString(question, 136, cy + 32, fx, paint("#FFFFFF"))
+    # typing the reply
+    tt = t - t0 - 0.55; n = int(clamp(tt / 0.6) * len(answer))
+    posted = tt > 0.95
+    if posted:
+        py = y + 300; pa = eout(prog(tt, 0.95, 0.25))
+        c.drawCircle(84, py, 32, paint("#C13584", pa)); c.drawString(user, 136, py - 12, fu, paint("#A8A8A8", pa))
+        c.drawString(answer, 136, py + 32, skia.Font(TF_SEMI, 40), paint("#FFFFFF", pa))
+        hp = skia.Path(); hx, hy = 1000, py; hp.moveTo(hx, hy + 14); hp.cubicTo(hx - 26, hy - 4, hx - 10, hy - 24, hx, hy - 8)
+        hp.cubicTo(hx + 10, hy - 24, hx + 26, hy - 4, hx, hy + 14); c.drawPath(hp, paint("#FF3B5C", pa))
+    # reactions row + input bar
+    ry = y + 430
+    _react_icons(c, 96, ry, 26)
+    bar = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(40, ry + 60, W - 40, ry + 150), 45, 45)
+    c.drawRRect(bar, paint("#3A3A3A", 1, stroke=3))
+    typed = "" if posted else answer[:n]
+    c.drawString(typed if typed else "Add a comment...", 80, ry + 118, fx, paint("#FFFFFF" if typed else "#8E8E8E"))
+    if not posted and typed and int(t * 2.5) % 2 == 0:
+        cx_ = 80 + fx.measureText(typed) + 6; c.drawLine(cx_, ry + 82, cx_, ry + 126, paint("#FFFFFF", 1, stroke=3))
+    sx, sy = W - 105, ry + 105; tap = prog(tt, 0.7, 0.25)
+    c.drawCircle(sx, sy, 34 * (1 + 0.25 * math.sin(math.pi * tap)), paint(SB_BLUE if typed or posted else "#2A4A80"))
+    ap = skia.Path(); ap.moveTo(sx - 14, sy + 12); ap.lineTo(sx + 16, sy); ap.lineTo(sx - 14, sy - 12); ap.lineTo(sx - 8, sy); ap.close()
+    c.drawPath(ap, paint("#FFFFFF"))
+    if 0 < tap < 1: c.drawCircle(sx, sy, 34 + 40 * tap, paint("#FFFFFF", 0.5 * (1 - tap), stroke=4))
+    return y
+
+
+def ig_share_sheet(c, t, t0, who, names=("sam", "lena.k", "dev_omar", "maya"), y_top=980):
+    """fake Instagram share sheet: search bar, 4 friend avatars, the first gets ticked, blue "✓ Sent" button."""
+    u = eout(prog(t, t0, 0.4))
+    if u <= 0: return None
+    y = lerp(H + 40, y_top, u)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0, y, W, H + 60), 36, 36), paint("#262626"))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(W / 2 - 40, y + 16, 80, 8), 4, 4), paint("#6B6B6B"))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(40, y + 50, W - 40, y + 120), 18, 18), paint("#3A3A3A"))
+    fx = skia.Font(TF_REG, 34); c.drawString("Search", 80, y + 97, fx, paint("#8E8E8E"))
+    fu = skia.Font(TF_MED, 30); tick = prog(t, t0 + 0.7, 0.2)
+    for k, nm in enumerate(names):
+        cx_ = 150 + k * 260; cy_ = y + 230
+        c.drawCircle(cx_, cy_, 70, paint(["#5B8DEF", "#E86A92", "#F2A541", "#47B39C"][k]))
+        c.drawString(nm, cx_ - fu.measureText(nm) / 2, cy_ + 115, fu, paint("#FFFFFF"))
+        if k == 0 and tick > 0:
+            c.drawCircle(cx_ + 50, cy_ + 50, 24 * eback(tick), paint(SB_BLUE))
+    bt = prog(t, t0 + 1.0, 0.2); bx = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(60, y + 400, W - 60, y + 490), 16, 16)
+    c.drawRRect(bx, paint(SB_BLUE))
+    fb_ = skia.Font(TF_SEMI, 40); s_ = "✓ Sent" if bt > 0.5 else "Send"; c.drawString(s_, W / 2 - fb_.measureText(s_) / 2, y + 459, fb_, paint("#FFFFFF"))
+    return y
+
+
 # ---------------- post ----------------
 rnd = random.Random(3)
 DUST = [(rnd.random() * W, rnd.random() * H, rnd.random() * 2.5 + 1.5, rnd.random() * 6.28, rnd.random() * 6.28) for _ in range(16)]
