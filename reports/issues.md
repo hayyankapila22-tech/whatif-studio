@@ -662,3 +662,38 @@
 - Scoring D18 swallow (posted 2026-12-12, length 30.9 s): TikTok 251 views, 11.64 s = 37.7 %; Instagram 1,512 views, 11.43 s = 37.0 %;
   YouTube 1,106. No watch % under 35, no outlier (medians TikTok 316, IG 1,382, YT 1,098). Watch % has slid from ~50 % (D16) to
   ~37 % on both platforms. D17 YouTube re-checked: 30 views (metrics refreshed 2026-12-12 23:10) — a real miss, not stale data.
+
+## 2026-12-15 (scheduled run, 02:17 Asia/Shanghai) — D21 coaster stomach made + booked for today; D22 started day-ahead
+- No Buffer posts with status error in the last 2 days; nothing to retry. Buffer + Metricool had nothing for 2026-12-15, ready/ empty
+  -> made D21 (slate row 1, "The rollercoaster stomach drop") for today.
+- Facts re-checked: Science Focus (organs loosely suspended, lag behind; nerves + inner ear add to it; "no one knows for sure"),
+  Perimeter Institute (you and the seat fall together, "no support means no weight"), How It Works, How Everything Works.
+  Script says "organs floating" / "lag behind and float up" — no numbers, no studies. Not a health row.
+- Script LOCKED 81 words / 453 chars (trimmed from 89 before the take: D20's 84 words ran 33.6 s). ONE ElevenLabs take (Mark,
+  eleven_v4) = **226.5 credits**; 28.8 s raw, 29.5 s padded, no edits needed. ASR matched. hookcheck PASS (first word 0.12 s,
+  hook ends 1.86 s, 6 words, 29.5 s, 81 words). HIW_MUSIC_START=14.31. (el_timings marked "hang" as a keyword after "*guts*";
+  fixed by hand in timings.json.)
+- Build: ONE Blender night-coaster scene (shot.py): steel track over a crest with chase lights + city lights, red car, x-ray metaball
+  rider with a glowing stomach + coiled guts hung on strands from the spine, spine, nerve strands, inner-ear spiral, harness.
+  Organs lift relative to the body whenever the car falls. 886 frames at 50 % / 8 spp, ~11 s/frame.
+- **The cloud workspace restarted mid-render (~05:00)** and killed the Blender process at 758/886 frames; files survived and the
+  render resumed (resumable by design). No other loss. Lesson: commit WIP scripts early.
+- Fresh-eyes reviews (new agent each time): R1 7.0 FAIL (thumb-stop 6, signature 6: hook showed no drop, no visible crest on
+  "over the top", gauge didn't drain on "vanishes", float too subtle) -> hook re-shot mid-plunge, wide crest shot that pushes in,
+  bigger organ lift, more camera movement on line 3, smooth gauge drain, readable labels, wind streaks, loop ring
+  (~700 frames re-rendered). R2 6.78 FAIL (thumb-stop 6, signature 6, premium 6, pace 6, captions 6) -> 2D-only: faster hook
+  push-in + up-arrows from frame 0, labels moved off the subject, brighter spoken words, push onto the floating organs.
+  R3 6.78 FAIL but every line >= 6 (thumb-stop 6, hook 7, signature 6, premium 6, picture=words 6, pace 7, captions 8,
+  payoff 7, truth 8) -> booked per REVIEW.md after removing a white flash at 2.8 s that R3 read as a glitch.
+  Recurring notes for next time: frosted x-ray bodies + close inside shots read as "milky blobs" — keep inside shots mid-distance
+  with ONE bright subject; give the payoff its own visual (organs thud back down with a squash) instead of a label; reviewers
+  keep asking for <= 3 colours per scene (this one had red car + purple sky + blue body + orange organs + yellow accents).
+- Booked 2026-12-15 18:00 (+08:00): TikTok 6b20841bcc963722843ac3d2, IG 6b20841b48a3319c5507ac2f, YouTube 6b20841c48a3319c5507aeee
+  (media pinned to whatif-media a3f2726; attached by URL).
+- Scoring D19 mirrors (posted 2026-12-13, 30.9 s): TikTok 282 views, 12.0 s = 38.8 %; Instagram 1,954 views, 18.32 s = 59.3 %
+  (best IG watch % so far); YouTube 1,112. No watch % under 35, no outlier (medians TikTok 308, IG 1,398, YT 1,106).
+- D22 (slate row 1 now: "Why sunlight makes you sneeze", for 2026-12-16) started day-ahead: facts checked (Cleveland Clinic 18-35 %,
+  PBS 10-35 %, SciAm "up to a third" -> "about one in four"; dominant trait -> "one parent can pass it on"; crossed optic/trigeminal
+  signals = leading theory, worded "in some people"; harmless; sunglasses help). Script LOCKED 78 words / 436 chars; ONE take =
+  **218 credits** (27.7 s; ASR matched; hookcheck PASS). Folder episodes/d22_sun_sneeze (shot.py + episode.py drafted).
+- ElevenLabs credits today: 226.5 (D21) + 218 (D22) = ~444; 6,656 used of 39,428 -> **32,772 left**.
