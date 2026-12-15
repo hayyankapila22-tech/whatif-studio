@@ -2,6 +2,25 @@
 The voice is ALWAYS ElevenLabs "Mark - Natural Conversations" (UgBBYS2sOqTuMpoF3BR0, eleven_v4, one take), even when we copy
 another creator's style (owner is studying @speedy_devv's reels to raise quality: copy their visuals/pacing/hooks, never their voice).
 
+# ★★★★★★★★ OWNER DIRECTION 2026-12-15 (afternoon) — REPLICATE THE speedy_devv STYLE BIBLE 1:1 (howitworks/STYLE_BIBLE.md)
+Read STYLE_BIBLE.md in full; it is the visual spec now and wins over every section below where they disagree. Owner's choices:
+- **Voice:** final videos = ElevenLabs Mark (one take, script locked). **Prototypes / tests / format experiments = the free
+  Chatterbox voice** (`python3 ../../tools/tts.py`) — never spend ElevenLabs credits until the video is locked ("fixed cut").
+- **Mascot: OUR OWN** presenter in the same role (bottom-centre, cropped at the waist, 22-28 % of frame height, slides up at
+  ~5-8 s, one pose per beat: present / point up / shield eyes / binoculars-or-look / stop hand / wave / thumbs up). It must NOT
+  copy his look (no brown quiff + green mirrored sport sunglasses + red tee). Assets: howitworks/mascot/ (see README there).
+- **Ending: the bible's CTA ending, NO loop.** Last ~3 s = fake Instagram comment sheet (binary question, a comment typing the
+  one-word answer, send tapped) OR share sheet (named person, "Sent"); mascot waves / thumbs up; last frame is a static CTA.
+  The script's last line should SAY the CTA ("Genius or mistake? Tell me in the comments.").
+- **Layout layers:** captions top ~25 % (baseline y ~ 350), subject in the middle ~45 %, bottom ~30 % kept for the mascot +
+  Instagram's own UI. Hook = 3 different shots in 3 s (hero wide 0-1.2 s, exploded labelled layer stack 1.2-2.4 s, a scale
+  shot 2.4-3 s). Then 3-4 explain beats (hero close-up / fake UI or macro / comparison / big-number reveal), shot change on
+  each caption phrase. One white UI scene per video to break the dark rhythm.
+- **Captions:** engine `BibleCaptions` (spec in STYLE_BIBLE.md "Captions spec"): grey earlier words, white current word, the
+  PAYOFF word of each phrase (script *keywords*) in a thin blue box with 2 handle dots, fade+de-blur entry, crisp first word.
+- **Post caption template:** hook question word for word + "More how-it-works every day." + "Follow for more." — no hashtags.
+- Length stays 25-33 s (the bible's "25-33 s version" checklist). Fresh-eyes review = REVIEW.md + the bible's checklist.
+
 # ★★★★★★★ OWNER DIRECTION 2026-12-15 — "UP THE QUALITY": THE @speedy_devv RULES (overrides anything below it disagrees with)
 Owner asked to raise quality by copying what works for @speedy_devv (292k followers; touchscreen 18.4M, phone keyboard 10.9M,
 Elon "Terafab" 8.0M, open server 3.3M, gaming-PC build 1.6M). Full research: reports/speedy_devv_breakdown.txt.
