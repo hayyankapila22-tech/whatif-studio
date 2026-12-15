@@ -709,3 +709,21 @@
   seated in sockets, nerves inside the skull, warm sun-side rim), make the 17-18 s spark jump bright and big (signature), keep
   12-15 s framed so the whole eye is in shot, keep labels off objects (EYE NERVE at 12-15 s, NO ACHOO above the tab), and
   consider 3D heads instead of the flat 2D icons at 20-25 s. Hook timing in shot.py/episode.py is already fixed (frame 0 mid-sneeze).
+
+## 2026-12-15 (afternoon, owner live) — speedy_devv style bible adopted; D22 rebuilt to it
+- Owner shared the @speedy_devv research + "style bible: replicate it 1:1" (howitworks/STYLE_BIBLE.md). Owner choices: OUR OWN
+  mascot (built: "Bolt" robot, howitworks/mascot/), bible CTA ending (no loop), keep D22's paid voice (no new take), and
+  **prototypes/tests use the free Chatterbox voice — ElevenLabs only for the locked final take**. Runbook top section updated.
+- Engine kit added: BibleCaptions (grey->white, payoff words share one blue handle box, crisp first word, 2-line pages),
+  Mascot, sb_pill, sb_label (leader lines, dark-pill option), sb_big_number, ig_comment_sheet, ig_share_sheet.
+- D22 rebuilt: glossy porcelain head (no x-ray), exploded LAYER STACK at 1.2-2.4 s, sneezing crowd, head opens into a dark
+  cut-away (crossed nerves glow), eye macro, white "Runs in families" card, 3D 1-in-4 grid, wraparound sunglasses, fake
+  Instagram comment-sheet CTA with "Tell me in the comments." Length 31 s (voice padded).
+- Reviews (bible build): R1 6.44 FAIL -> dark cut-away base, faster stack, pill labels, sunglasses, grid clear of the mascot,
+  CTA caption (~600 frames re-rendered). R2 6.89 FAIL -> 2D: caption backing on white-head shots, no red strike (bible), big
+  animated family card + disclaimer pill, nerve-to-nerve pulse, bigger sub-labels. R3 **7.11** FAIL but every line >= 6
+  (thumb 8, hook 7, signature 7, premium 6, picture=words 6, pace 7, captions 8, payoff/CTA 7, truth 8) -> bookable.
+  Known limits from the pre-bible voice: hook is a statement ending at 4.3 s; no spoken CTA.
+- D22 upload built (31 s, -15 LUFS). Waiting for the owner's OK before booking 2026-12-16 18:00 — **if the nightly run finds
+  no answer and no booking, book D22 as-is (media + caption per the bible template) rather than making a new video.**
+- Nightly scheduled-task prompt update to the bible rules was blocked by auto mode (needs owner approval); runbook top carries them.

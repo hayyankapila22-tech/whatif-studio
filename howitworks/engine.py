@@ -504,7 +504,7 @@ def sb_label(c, txt, px, py, lx, ly, a=1.0, size=34, sub=None, mono=False, pill=
     c.drawLine(px, py, lx, ly - size * 0.35, paint("#FFFFFF", 0.9 * a, stroke=2))
     f = skia.Font(TF_MONO_M if mono else TF_MED, size); w = f.measureText(txt)
     tx = lx + 12 if lx >= px else lx - 12 - w
-    fsw = skia.Font(TF_MONO_M, size * 0.62).measureText(sub) if sub else 0
+    fsw = skia.Font(TF_MONO_M, size * 0.72).measureText(sub) if sub else 0
     tx = max(70, min(1010 - max(w, fsw), tx))                     # never clipped by the frame edge
     if pill:
         bw = max(w, fsw); bh = size * (1.75 if sub else 1.0)
@@ -512,7 +512,7 @@ def sb_label(c, txt, px, py, lx, ly, a=1.0, size=34, sub=None, mono=False, pill=
     c.drawString(txt, tx, ly + 2, f, paint("#000000", 0.45 * a, blur=6))
     c.drawString(txt, tx, ly, f, paint("#FFFFFF", a))
     if sub:
-        fs = skia.Font(TF_MONO_M, size * 0.62); c.drawString(sub, tx, ly + size * 0.95, fs, paint(SB_GREY, a))
+        fs = skia.Font(TF_MONO_M, size * 0.72); c.drawString(sub, tx, ly + size * 1.0, fs, paint("#C4C4C4", a))
 
 
 def sb_big_number(c, txt, x, y, u, size=170, colr="#E8E8E8", mono=False):

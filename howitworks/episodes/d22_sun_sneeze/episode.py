@@ -97,6 +97,15 @@ def draw_shot(c, t):
         c.restore()
 
 
+def burst(c, x, y, t, t0, colr="#ffffff", n=10, r0=40, r1=170):
+    u = prog(t, t0, 0.45)
+    if u <= 0 or u >= 1: return
+    for k in range(n):
+        an = k / n * 6.283 + 0.3
+        a0, a1 = lerp(r0, r1, eout(u) * 0.55), lerp(r0, r1, eout(u))
+        c.drawLine(x + math.cos(an) * a0, y + math.sin(an) * a0, x + math.cos(an) * a1, y + math.sin(an) * a1, paint(colr, 0.9 * (1 - u), stroke=8))
+
+
 def ka(t, t0, t1, fi=0.2, fo=0.15):
     """appear/hold/disappear alpha for an overlay"""
     return window(t, t0, t1, fi, fo)
@@ -164,6 +173,14 @@ def scene_3d(c, t):
         cx_, cy_ = tr("cross", t)
         if t < FIREW - 0.25:
             c.drawCircle(cx_, cy_, 80 + 8 * math.sin(t * 9), paint("#FFFFFF", 0.85 * ka(t, D0 + 0.2, FIREW - 0.3), stroke=4))
+            ox, oy = tr("optic", t); tx, ty = tr("trigem", t)
+            for k in range(3):                                  # pulses: eye nerve -> crossing -> sneeze nerve
+                u = ((t - SPILLW + 0.1) * 1.1 + k / 3) % 1.0
+                if t < SPILLW - 0.1: break
+                px_, py_ = (lerp(ox, cx_, u * 2), lerp(oy, cy_, u * 2)) if u < 0.5 else (lerp(cx_, tx, u * 2 - 1), lerp(cy_, ty, u * 2 - 1))
+                colr_ = OPT if u < 0.5 else TRI
+                c.drawCircle(px_, py_, 34, paint(colr_, 0.35, blur=14)); c.drawCircle(px_, py_, 13, paint("#FFFFFF"))
+            burst(c, cx_, cy_, t, SPILLW + 0.05, "#FFFFFF", n=12, r0=60, r1=190)
             sb_pill(c, "signal spills over", cx_, cy_ + 170, ka(t, SPILLW - 0.05, FIREW - 0.3), size=40)
         nx, ny = tr("nose", t)
         sb_pill(c, "achoo!", min(880, nx + 150), ny - 40, ka(t, FIREW + 0.05, INS0 - 0.05, 0.06, 0.12), size=48)
@@ -180,32 +197,38 @@ def scene_3d(c, t):
 
 
 def white_card(c, t):
-    """the one white UI scene (bible): a clean flat web-diagram card of the family tree"""
+    """the one white UI scene (bible): a big flat web-diagram card; the tree draws itself, parent then children light up"""
     c.drawRect(skia.Rect.MakeWH(W, H), paint("#0E0E10"))
-    u = eout(prog(t, INS0, 0.3)); y0 = lerp(760, 690, u)
-    card = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(70, y0, W - 70, y0 + 760), 28, 28)
+    u = eout(prog(t, INS0, 0.3)); z = 1.0 + 0.05 * eio(prog(t, INS0, INS1 - INS0))
+    c.save(); c.translate(540, 1000); c.scale(z, z); c.translate(-540, -1000)
+    y0 = lerp(640, 600, u)
+    card = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(40, y0, W - 40, y0 + 820), 30, 30)
     c.drawRRect(card, paint("#000000", 0.5 * u, blur=30)); c.drawRRect(card, paint("#FAFAFA", u))
-    ft = skia.Font(TF_SEMI, 40); fm = skia.Font(TF_MONO_M, 26); fs = skia.Font(TF_MED, 32)
-    c.drawString("Photic sneeze reflex", 120, y0 + 80, ft, paint("#111111", u))
-    c.drawString("inheritance: dominant", 120, y0 + 122, fm, paint("#6B6B6B", u))
-    c.drawLine(120, y0 + 150, W - 120, y0 + 150, paint("#E2E2E2", u, stroke=2))
+    ft = skia.Font(TF_SEMI, 52); fs = skia.Font(TF_MED, 40)
+    c.drawString("Runs in families", 90, y0 + 95, ft, paint("#111111", u))
+    c.drawLine(90, y0 + 130, W - 90, y0 + 130, paint("#E2E2E2", u, stroke=2))
     lit_p = t >= PARW - 0.05
-    def node(x, y, r, lit, label):
-        c.drawCircle(x, y, r, paint("#F2994A" if lit else "#D4D4D8", u)); c.drawCircle(x, y, r, paint("#111111", 0.15 * u, stroke=3))
-        if lit: c.drawCircle(x, y, r + 12, paint("#F2994A", 0.35 * u, stroke=5))
-        c.drawString(label, x - fs.measureText(label) / 2, y + r + 46, fs, paint("#3F3F46", u))
-    c.drawLine(380, y0 + 260, 700, y0 + 260, paint("#A1A1AA", u, stroke=3)); c.drawLine(540, y0 + 260, 540, y0 + 400, paint("#A1A1AA", u, stroke=3))
-    node(380, y0 + 260, 56, lit_p, "parent"); node(700, y0 + 260, 56, False, "parent")
-    ku = eout(prog(t, PASSW - 0.35, 0.3))
+    def node(x, y, r, lit, label, a_):
+        c.drawCircle(x, y, r, paint("#F2994A" if lit else "#D4D4D8", a_)); c.drawCircle(x, y, r, paint("#111111", 0.15 * a_, stroke=3))
+        if lit: c.drawCircle(x, y, r + 14, paint("#F2994A", 0.35 * a_, stroke=6))
+        c.drawString(label, x - fs.measureText(label) / 2, y + r + 52, fs, paint("#3F3F46", a_))
+    l1 = eout(prog(t, INS0 + 0.25, 0.4))
+    c.drawLine(360, y0 + 270, lerp(360, 720, l1), y0 + 270, paint("#A1A1AA", u, stroke=4))
+    c.drawLine(540, y0 + 270, 540, lerp(y0 + 270, y0 + 430, eout(prog(t, INS0 + 0.5, 0.3))), paint("#A1A1AA", u, stroke=4))
+    node(360, y0 + 270, 70, lit_p, "parent", u); node(720, y0 + 270, 70, False, "parent", u)
+    ku = eout(prog(t, PASSW - 0.45, 0.35))
     if ku > 0:
-        c.drawLine(230, y0 + 400, 850, y0 + 400, paint("#A1A1AA", u * ku, stroke=3))
-        for k, x in enumerate((230, 437, 643, 850)):
-            c.drawLine(x, y0 + 400, x, y0 + 470, paint("#A1A1AA", u * ku, stroke=3))
-            node(x, y0 + 520, 42, k in (0, 2) and t >= PASSW + 0.1 + 0.12 * k, "child")
+        c.drawLine(lerp(540, 200, ku), y0 + 430, lerp(540, 880, ku), y0 + 430, paint("#A1A1AA", u, stroke=4))
+        for k, x in enumerate((200, 427, 653, 880)):
+            c.drawLine(x, y0 + 430, x, y0 + 430 + 80 * ku, paint("#A1A1AA", u * ku, stroke=4))
+            node(x, y0 + 575, 54, k in (0, 2) and t >= PASSW + 0.1 + 0.12 * k, "child", u * ku)
+    c.restore()
+    sb_pill(c, "Educational only, not medical advice.", 540, 1525, window(t, INS0 + 0.3, INS1, 0.3, 0.1), size=34)
 
 
 def scene_footnote(c, t):
-    a = window(t, INS0, INS1, 0.3, 0.2)
+    return                                          # disclaimer now a pill on the white card
+    a = 0
     if a <= 0: return
     f = skia.Font(TF_MED, 28); s_ = "Educational only, not medical advice."; w_ = f.measureText(s_)
     c.drawString(s_, 540 - w_ / 2, 610, f, paint("#9A9A9A", a))
@@ -251,7 +274,9 @@ def frame(t):
     c.restore()
     for cu in CUTS[1:]: flash(c, t, cu)
     vignette(c, False)
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 620), paint(shader=linear((0, 0), (0, 620), [col("#05070a", 0.82), col("#05070a", 0.6), col("#05070a", 0)], [0, 0.55, 1])))
+    head_shot = t < STK0 or HEAD1 <= t < B0 or t >= G0
+    ga = 0.92 if head_shot else 0.82
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 700), paint(shader=linear((0, 0), (0, 700), [col("#05070a", ga), col("#05070a", ga * 0.8), col("#05070a", 0)], [0, 0.6, 1])))
     scene_footnote(c, t)
     # bible ending: fake Instagram comment sheet; the mascot leans on its top edge and waves
     if t >= CTA0:
@@ -262,7 +287,6 @@ def frame(t):
     elif not (INS0 <= t < INS1):
         MASCOT.draw(c, t)
     CAPS.draw(c, t)
-    caption_strike(c, t)
     grain(c, t, D)
     return surf.makeImageSnapshot().toarray()
 
