@@ -1,0 +1,33 @@
+SPEEDY_DEVV — WHY THE REELS GO VIRAL (owner's research via Claude in Chrome, 15 Dec 2026; condensed copy)
+Account: instagram.com/speedy_devv, 292k followers, 309 posts, ~2.8 reels/week. Edits with his own tool (getkeyframes.com);
+promo copy says "every frame is drawn in code with Claude, no camera" -> likely code-rendered 3D, not Blender (unconfirmed).
+Audio not heard (browser agent can't hear); all reels use "Original audio" (custom voiceover), ~4 words/s in the hooks.
+
+TOP REELS: touchscreen 18.4M (pinned) | phone keyboard 10.9M (pinned) | Elon "Terafab" biggest building 8.0M (92 s)
+| processors 6.4M (pinned) | open server "what if" 3.3M (88 s) | gaming-PC build order 1.6M (69 s) | Mac 16GB vs PC 32GB 979k
+| quantum computer 943k. BOTTOM: GitHub internals 58k (126 s) | North Korea/Binance 48k (137 s) | keyword-gated promos.
+
+SHARED STYLE
+- Stylised glossy 3D product-shot renders; dark/dusk background + 1-2 accents per scene.
+- Captions top-centre (~12-18 % down), bold sans, word by word; CURRENT word white/bold in a thin blue "selected text box"
+  with corner handles; earlier words grey; 2-4 words on screen; phrase clears at the next beat.
+- Labels: small white sans/mono text with thin leader lines, or dark rounded tags.
+- Recurring mascot (3D guy, brown quiff, green mirrored sunglasses, red T-shirt) pops up from the bottom edge (~8 s, end).
+
+HOOKS OF THE WINNERS
+- Elon (8.0M): frame 0 = dusk aerial of a huge lit factory (~70 % of frame), caption "Elon" already on screen at 0.05 s;
+  1.5 s hard cut to an EXPLODED stack of 7 glowing labelled layers; 3.0 s back to a wider aerial. Ends on a balance scale
+  "stroke of genius" vs "biggest mistake" + "in the comments" -> 3.6k comments.
+- Open server (3.3M): frame 0 = rack server centred with dozens of wireframe devices flying around (motion at frame 0),
+  caption "What"; 1.5 s exploded server stack with labels; 3.0 s 3D Earth with a pin. 13-word question done by ~3 s.
+- Gaming PC (1.6M): frame 0 = glass PC on a desk (~65 %), caption "Building"; 1.5 s parts explode out with a label;
+  3.0 s every part labelled; "Building looks hard, but it's only eight parts" (contrast + number).
+LOSERS: no text on frame 0 (GitHub) or a half-faded first word (Binance); 17-word question done only at ~4 s; generic
+"how does [company] work" with no stakes; 126-137 s long; comments = keyword spam or polite thanks (no debate).
+
+10 RULES (ranked) — adopted in RUNBOOK_HIW.md 2026-12-15 (adapted to our 25-33 s, voice stays ElevenLabs Mark)
+ 1. First caption word fully visible at 0.0 s.            6. Top-centre word-by-word "selected text box" captions.
+ 2. Hook question done by 3.0 s, 8-13 words, voice frame 0. 7. Last 3 s: two-sided question visual + "comments".
+ 3. Stakes / famous name / what-if, not "how does X work". 8. Leave a small debatable / "you forgot X" detail.
+ 4. 3 distinct images by 3.0 s (change every 1-1.5 s).     9. Everyday devices + famous names over dev internals.
+ 5. Exploded labelled view at ~1.5 s (signature shot).    10. Recurring mascot from the bottom edge (owner decision).

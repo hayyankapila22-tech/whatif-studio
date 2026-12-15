@@ -322,6 +322,64 @@ class Captions:
                 c.restore()
 
 
+class SelectCaptions:
+    """D22+ caption style copied from the @speedy_devv research (2026-12-15): top-centre, word by word, the CURRENT word bold
+    white inside a thin blue "selected text box" with 4 square corner handles, earlier words grey; max 4 words per line;
+    phrases hard-cut (no crossfade, so two phrases never share the screen); a first word starting within 0.25 s is fully
+    visible from frame 0 (no fade-in). Usage: CAPS = SelectCaptions(P, DUR); CAPS.draw(c, t)."""
+    BLUE = "#3D8BFF"; GREY = "#9AA3AE"
+
+    def __init__(self, phrases, dur, max_words=4, max_w=820):
+        self.P = phrases; self.dur = dur; self.max_words = max_words; self.max_w = max_w
+        self.layouts = [self.layout(p) for p in phrases]
+
+    def layout(self, ph):
+        lines, cur = [], []
+        for w in ph["words"]:
+            trial = cur + [w]
+            wid = sum(CAP_FONT.measureText(x["w"]) for x in trial) + SPACE * (len(trial) - 1)
+            if cur and (len(trial) > self.max_words or wid > self.max_w):
+                lines.append(cur); cur = [w]
+            else:
+                cur = trial
+        lines.append(cur)
+        out = []; y0 = 400 if len(lines) == 1 else 362
+        for li, ln in enumerate(lines):
+            wid = sum(CAP_FONT.measureText(x["w"]) for x in ln) + SPACE * (len(ln) - 1)
+            x = 540 - wid / 2
+            for w in ln:
+                ww = CAP_FONT.measureText(w["w"]); out.append(dict(w=w, x=x, y=y0 + li * 84, ww=ww, line=li)); x += ww + SPACE
+        return dict(words=out)
+
+    def draw(self, c, t, light=False):
+        P = self.P
+        for i, ph in enumerate(P):
+            nxt = P[i + 1]["t0"] if i + 1 < len(P) else self.dur - 0.3
+            start = 0.0 if i == 0 else ph["t0"] - 0.02
+            if not (start <= t < nxt):
+                continue
+            words = self.layouts[i]["words"]
+            shown = [o for o in words if t >= (0.0 if o["w"]["t0"] < 0.25 else o["w"]["t0"] - 0.02)]
+            if not shown: return
+            cur = shown[-1]
+            for o in shown:
+                x, y, ww = o["x"], o["y"], o["ww"]
+                is_cur = o is cur
+                pop = 1.0 + (0.06 * (1 - eout(prog(t, o["w"]["t0"], 0.12))) if is_cur and o["w"]["t0"] >= 0.25 else 0.0)
+                c.save(); c.translate(x + ww / 2, y - 24); c.scale(pop, pop); c.translate(-(x + ww / 2), -(y - 24))
+                if is_cur:
+                    r = skia.Rect.MakeLTRB(x - 12, y - 60, x + ww + 12, y + 16)
+                    c.drawRect(r, paint(self.BLUE, 0.16))
+                    c.drawRect(r, paint(self.BLUE, 1.0, stroke=3))
+                    for hx, hy in ((r.left(), r.top()), (r.right(), r.top()), (r.left(), r.bottom()), (r.right(), r.bottom())):
+                        hr = skia.Rect.MakeLTRB(hx - 7, hy - 7, hx + 7, hy + 7)
+                        c.drawRect(hr, paint("#FFFFFF")); c.drawRect(hr, paint(self.BLUE, 1.0, stroke=2.5))
+                c.drawString(o["w"]["w"], x, y + 3, CAP_FONT, paint("#000000", 0.45, blur=10))
+                c.drawString(o["w"]["w"], x, y, CAP_FONT, paint("#FFFFFF" if is_cur else self.GREY))
+                c.restore()
+            return
+
+
 # ---------------- post ----------------
 rnd = random.Random(3)
 DUST = [(rnd.random() * W, rnd.random() * H, rnd.random() * 2.5 + 1.5, rnd.random() * 6.28, rnd.random() * 6.28) for _ in range(16)]

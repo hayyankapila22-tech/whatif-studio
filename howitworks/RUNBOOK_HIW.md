@@ -2,6 +2,34 @@
 The voice is ALWAYS ElevenLabs "Mark - Natural Conversations" (UgBBYS2sOqTuMpoF3BR0, eleven_v4, one take), even when we copy
 another creator's style (owner is studying @speedy_devv's reels to raise quality: copy their visuals/pacing/hooks, never their voice).
 
+# ★★★★★★★ OWNER DIRECTION 2026-12-15 — "UP THE QUALITY": THE @speedy_devv RULES (overrides anything below it disagrees with)
+Owner asked to raise quality by copying what works for @speedy_devv (292k followers; touchscreen 18.4M, phone keyboard 10.9M,
+Elon "Terafab" 8.0M, open server 3.3M, gaming-PC build 1.6M). Full research: reports/speedy_devv_breakdown.txt.
+Copy their visuals, pacing, hooks, captions and endings. NEVER their voice: ours stays ElevenLabs Mark (note above).
+Length stays 25-33 s (their winners run 69-92 s, but they win despite length; our watch % data favours short).
+1. **Frame 0 has a readable caption word, fully visible at 0.0 s** (no fade-in): use engine `SelectCaptions` (first word
+   shown from frame 0). Voice starts on frame 0 (HIW_HEAD stays 0.12, captions don't wait for it).
+2. **Hook question finished by 3.0 s, 8-13 words** (~4 words/s). hookcheck still applies.
+3. **Hook with stakes**: a thing the viewer owns or uses daily (phone, screen, PC, fridge, earbuds), a famous name, money,
+   danger, a superlative, or "what if". Never a plain "how does X work" with no tension.
+4. **3 distinct images by 3.0 s** (a cut or a big visual change every 1-1.5 s in the hook), then a change at least every 3 s.
+5. **Signature = the EXPLODED VIEW at ~1.5 s**: the hero splits into labelled layers/parts (their #1 screenshot moment
+   in every winner). Plan it in prompt.md for every video: which parts, in what order, with thin white leader-line labels.
+6. **Captions = their look**: top-centre, word by word, CURRENT word bold white inside a thin blue "selected text box"
+   with corner handles, earlier words grey, max 4 words per line, phrases hard-cut (no crossfade). Engine: `SelectCaptions`.
+   (This replaces Captions(solid=True) for new episodes.)
+7. **Labels**: small white sans or mono text with thin leader lines to the part, or dark rounded tags. Never on top of the
+   object, never yellow-on-cream. Max 1 dark background + 1-2 accent colours per scene.
+8. **Hero look**: glossy product-shot lighting (key + strong rim), hard-surface objects rendered clean; avoid milky
+   frosted x-ray bodies and blobby metaball anatomy (D21/D22 reviewers: "blob on a peg neck", "milky blobs"). Body topics:
+   a clean stylised cut-away or an exploded stack of layers instead of a see-through mannequin.
+9. **End with comment fuel**: last ~2 s show a two-sided question visually (scale / VS split / YES-NO) and the caption
+   asks it ("Genius or mistake? Tell me in the comments"). The Buffer caption asks the same question. A small debatable
+   or "you forgot X" detail is fine (never a false fact).
+10. **Topics**: prefer everyday devices and famous-name / what-if stakes over niche internals (their dev-tool reels sit at
+   50-300k, device + famous-name reels at 1M+). Keep the owner's "super common, I've always wondered" rule.
+Not adopted yet (owner decision pending): a recurring 3D mascot entering from the bottom edge (~8 s and at the end).
+
 # ★★★★★★ OWNER DIRECTION 2026-12-09 — PREMIUM QUALITY ("hella outstanding", overrides anything below it disagrees with)
 Owner after D15 (3D plane window): "the 3D visuals wow — put more effort into quality, the kind that makes people want to watch."
 Everything in the HOOK-FIRST section below still applies (hook rules, 8 lines, voice, credits rule, gate). On top of it:
