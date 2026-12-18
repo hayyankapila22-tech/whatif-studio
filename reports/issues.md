@@ -751,3 +751,27 @@
   YouTube 1,195. No watch % under 35, no outlier (medians TikTok 308, IG 1,418, YT 1,109).
 - No day-ahead video for 2026-12-17 was made this run (the whole night went to re-rendering D22). Next run must make D23
   (slate row 1: British two taps) for 2026-12-17 18:00.
+
+## 2026-12-19 (nightly run, 02:17 Asia/Shanghai, owner not reachable)
+- **Runs on 2026-12-17 and 2026-12-18 left no trace** (no commits, no Metricool posts) -> nothing was posted on Dec 17 or Dec 18.
+  Today (Dec 19) was also empty, so D23 was made for today (not day-ahead); no video for 2026-12-20 yet.
+- Retry step: no failed posts in Metricool (D21 YouTube 21:00 and D22 all three PUBLISHED). **Buffer tools were not available in
+  this session**, so the Buffer error check, Buffer booking and Buffer metrics were skipped; booked in Metricool as on Dec 16.
+- **ElevenLabs tools were not available in this session** -> per runbook the free Chatterbox "Liam" voice was used (0 credits
+  spent; credits left unknown, last known 32,134). D23 is the first bible-era video with the Chatterbox voice.
+- D23 "Why British sinks have two taps" (slate row 1). Facts checked: DWI "Water storage tanks and cisterns" (only the kitchen
+  cold tap may be mains-fed in older homes; ideally drink from a mains tap), BuzzFeed 2014 + PHCP Pros + Victoria Plum (loft
+  tank feeds the hot cylinder; old rule kept tank water from the mains for fear of contamination; modern homes heat on demand).
+  Script LOCKED 90 words; Chatterbox take ASR matched 90/90 words; hookcheck PASS (first word 0.12 s, question ends 2.08 s,
+  28.0 s). HIW_MUSIC_START=14.09. One Blender scene (shot.py, 724 frames, 8 spp, ~5 s/frame) + 2D (episode.py).
+- Fresh-eyes reviews: R1 7.0 FAIL (thumb-stop 6, signature 6) -> closer moving frame 0 + big HOT/COLD tags, bigger stack labels,
+  2D push-in on the loft tank, "loft" boxed alone, backflow labels separated, smaller mascot that leaves before the comment
+  sheet, ending push-in. R2 7.22 FAIL (signature 6, premium 6) -> stack push-in, labels 50 px without mono subs, warning icon
+  moved, mascot 72 %. R3 **7.44** FAIL on average but every line >= 7 (thumb 7, hook 8, signature 7, premium 7, picture=words 7,
+  pace 8, captions 8, payoff 7, truth 8) -> booked under the "every line >= 6" rule. Reviewer notes for next time: show the loft
+  answer bigger, make the backflow move more visibly, start frame 0 already mid-explode.
+- Booked **2026-12-19 18:00 Asia/Shanghai, Metricool post 475117025** (Instagram reel + TikTok + YouTube short), media
+  whatif-media 08dc9c8 (raw URL HTTP 200, byte-identical). Caption = style-bible template, no hashtags.
+- Scoring (Metricool; TikTok watch time and YouTube per-video stats not available there): D21 TikTok 297 views, Instagram 1,943
+  views, 22.63 s of 29 s = 78.0 % (best IG watch % so far). **D22 Instagram 1,274 views, 10.73 s of 31 s = 34.6 % -> under 35 %**
+  (runbook: next video changes only the first 2 s); D22 TikTok 243. No outlier (>= 3x median).
