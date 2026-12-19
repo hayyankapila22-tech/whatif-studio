@@ -775,3 +775,30 @@
 - Scoring (Metricool; TikTok watch time and YouTube per-video stats not available there): D21 TikTok 297 views, Instagram 1,943
   views, 22.63 s of 29 s = 78.0 % (best IG watch % so far). **D22 Instagram 1,274 views, 10.73 s of 31 s = 34.6 % -> under 35 %**
   (runbook: next video changes only the first 2 s); D22 TikTok 243. No outlier (>= 3x median).
+
+## 2026-12-20 (nightly run, 02:17 Asia/Shanghai, owner not reachable)
+- Today (Dec 20) was empty in Metricool (D23 Dec 19 all three PUBLISHED), ready/ queue empty -> D24 made for today, booked same day.
+  No video for 2026-12-21 yet (no day-ahead this run).
+- Retry step: no failed posts in Metricool. **Buffer tools were not available in this session again** (Buffer error check,
+  booking and metrics skipped; booked in Metricool as on Dec 16 / Dec 19).
+- **ElevenLabs tools were not available in this session** -> free Chatterbox "Liam" voice (0 credits spent; last known balance
+  32,134). Whisper ASR of the take matched the script (only "charge"/"charged" and "knew"/"new" homophones).
+- D24 "Why phones die at 30% in the cold" (slate row 1). Facts checked: Apple support 118431 (designed for 0-35 C; cold "might
+  temporarily shorten battery life and could cause your device to turn off"; "battery life will return to normal" when warm;
+  too cold -> charging on hold), Fortune 2019 (chemist Linda Nazar: cold thickens the electrolyte, charged particles move
+  slower), Digital Citizen 2026-12-05 (battery can't deliver power when the phone asks for it, phone shuts off to protect itself;
+  inside coat pocket close to the body). Script LOCKED 88 words; hookcheck PASS (first word 0.09 s, hook phrase ends 2.04 s,
+  29.1 s). HIW_HEAD=0.12 HIW_TAIL=2.7. HIW_MUSIC_START=13.54 (drop after "Blame the cold." at 2.63 s).
+  One Blender scene (shot.py, 780 frames, 8 spp, ~9 s/frame avg; the battery macro frames ~24 s/frame) + 2D (episode.py).
+- Fresh-eyes reviews: R1 7.11 FAIL (premium 6, pace 6) -> "30% still in here" label moved off the mascot, "in the cold" instead
+  of "below freezing", warm glow on "Warm it up", voltage card push-in, ending shot slides up so the 30 % stays above the comment
+  sheet. R2 6.67 FAIL (signature 6, premium 6, picture=words 6, pace 6) -> exploded stack 1.3x bigger + labels faster, push-in on
+  the black x-ray phone, card with margins + mascot under it, clip-art heat squiggles removed, darker caption band at the end.
+  R3 **7.67** FAIL on average but every line >= 7 (thumb 8, hook 7, signature 7, premium 7, picture=words 7, pace 8, captions 8,
+  payoff 8, truth 9) -> booked under the "every line >= 6 after 2 fix rounds" rule. Reviewer notes for next time: the coat-pocket
+  set reads as abstract panels (needs a real jacket/torso), the exploded view should be held longer and sit below the caption
+  block, mascot too often over the subject (smaller / corner / only at reaction beats), voltage card labels too small.
+- Booked **2026-12-20 18:00 Asia/Shanghai, Metricool post 476305114** (Instagram reel + TikTok + YouTube short), media
+  whatif-media 41f07cb (raw URL HTTP 200, byte-identical). Caption = style-bible template, no hashtags.
+- Scoring: nothing is 48 h old (no posts on Dec 17 or Dec 18). D23 (Dec 19) gets scored on the next run.
+- ElevenLabs credits used tonight: 0.
