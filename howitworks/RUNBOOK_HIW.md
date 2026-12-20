@@ -1,3 +1,9 @@
+# ★★★★★★★★★ OWNER DIRECTION 2026-12-20 — FREE VOICE ONLY, INSTAGRAM + TIKTOK ONLY (overrides everything below)
+- **Voice:** the free Chatterbox voice (`python3 ../../tools/tts.py`, HIW_HEAD=0.12 HIW_TAIL=2.7) for every video. Do NOT use
+  ElevenLabs at all (no speech, no credits), even when its tools are available. This replaces the 2026-12-15 "voice stays Mark" note.
+- **Channels:** book Instagram (reel) + TikTok only. Never book YouTube (Buffer or Metricool). D24 (2026-12-20) was the last
+  YouTube upload.
+
 # OWNER NOTE 2026-12-15 — VOICE STAYS THE SAME
 The voice is ALWAYS ElevenLabs "Mark - Natural Conversations" (UgBBYS2sOqTuMpoF3BR0, eleven_v4, one take), even when we copy
 another creator's style (owner is studying @speedy_devv's reels to raise quality: copy their visuals/pacing/hooks, never their voice).
