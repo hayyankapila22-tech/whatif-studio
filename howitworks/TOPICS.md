@@ -5,6 +5,7 @@ very visual, and backed by ≥ 3 sourceable facts. Health/body topics: education
 ingredients not brands. Debated science is presented as debated.
 
 ## Done
+- D25 Why your ears ring after concerts — posted 2026-12-21 18:00 (style-bible build, Metricool, Chatterbox voice, Instagram + TikTok only)
 - D24 Why phones die at 30% in the cold — posted 2026-12-20 18:00 (style-bible build, Metricool, Chatterbox voice)
 - D22 Why Sunlight Makes You Sneeze — posted 2026-12-16 18:00 (style-bible build)
 - D21 The rollercoaster stomach drop (HOOK-FIRST slate row 1; PREMIUM: ONE Blender night-coaster scene, x-ray rider (metaball glass body) with a glowing stomach + coiled guts hung on strands from the spine: hook mid-plunge with the stomach circled + "?", FEAR stamp struck + PHYSICS, SEAT PUSH arrows + gauge draining to ALMOST ZERO over the crest, STRAPPED IN / LOOSE, signature float with GAP bracket + FLOATING, NERVES + INNER EAR rings + ALARM!, organs drop back = INSIDES CATCHING UP, loop to the opening) — built 2026-12-15, booked 2026-12-15 18:00
@@ -71,11 +72,10 @@ OWNER RULE (2026-11-17): topics must be SUPER common — things almost everyone 
 something odd about them that people genuinely question. "I've always wondered that!" is the test.
 HOOK-FIRST SLATE (owner-approved 2026-12-02, plan doc "Hook-First Shorts Plan"). Post in this order, top first. Each row:
 title | hook line (voice, ≤ 3.0 s) | frame 1 (picture at 0.0 s) | twist (line 2). Re-check the facts before locking.
-Remakes done: HIW15 knuckles -> D09, HIW06 OJ -> D10, HIW18 foot asleep -> D11 — compare their numbers. Slate row 1 (ice floats) -> D12, pen cap -> D13, nose hum -> D14, plane window hole -> D15, eggs -> D16 (first premium build), cats landing -> D17 (2026-12-11, all-Blender cat), swallow+breathe -> D18 (2026-12-12), mirrors -> D19 (2026-12-13), kettles -> D20 (2026-12-14), coaster stomach -> D21 (2026-12-15), sun sneeze -> D22 (2026-12-16), British two taps -> D23 (2026-12-19), phones dying in the cold -> D24 (2026-12-20).
-1. Why Your Ears Ring After Concerts (health) | That ringing after a concert is a warning from inside your ear. | inner-ear hairs bent flat by a sound wave | Loud sound knocks them flat, and they need time to recover.
-2. Why Magnets Stick to Fridges | This magnet sticks to your fridge but not to a soda can. | magnet sliding off a can, snapping onto a fridge | Your fridge door is full of tiny magnets waiting to line up.
-3. Why Your Nose Runs in the Cold | In the cold, your runny nose is partly your own breath. | breath fog, a droplet forming at a nostril | Your nose adds water to warm the air, and your breath condenses on the way out.
-4. Why Ice Cream Hurts Your Teeth (health) | Your teeth are full of tiny tunnels. Ice cream finds them. | tooth cross-section, a cold wave entering tiny tubes | Worn enamel exposes tiny tunnels that lead to the nerve.
-5. Why Bubbles Are Always Round | Every bubble you've ever blown is trying to shrink. | a wobbling bubble snapping into a sphere | The soap skin pulls tight, and a ball is the tightest shape.
-6. Why Mouth Cuts Heal So Fast (health) | A cut in your mouth heals way faster than one on your hand. | split screen: mouth and hand healing | Spit and a huge blood supply are on your side.
+Remakes done: HIW15 knuckles -> D09, HIW06 OJ -> D10, HIW18 foot asleep -> D11 — compare their numbers. Slate row 1 (ice floats) -> D12, pen cap -> D13, nose hum -> D14, plane window hole -> D15, eggs -> D16 (first premium build), cats landing -> D17 (2026-12-11, all-Blender cat), swallow+breathe -> D18 (2026-12-12), mirrors -> D19 (2026-12-13), kettles -> D20 (2026-12-14), coaster stomach -> D21 (2026-12-15), sun sneeze -> D22 (2026-12-16), British two taps -> D23 (2026-12-19), phones dying in the cold -> D24 (2026-12-20), ears ringing -> D25 (2026-12-21).
+1. Why Magnets Stick to Fridges | This magnet sticks to your fridge but not to a soda can. | magnet sliding off a can, snapping onto a fridge | Your fridge door is full of tiny magnets waiting to line up.
+2. Why Your Nose Runs in the Cold | In the cold, your runny nose is partly your own breath. | breath fog, a droplet forming at a nostril | Your nose adds water to warm the air, and your breath condenses on the way out.
+3. Why Ice Cream Hurts Your Teeth (health) | Your teeth are full of tiny tunnels. Ice cream finds them. | tooth cross-section, a cold wave entering tiny tubes | Worn enamel exposes tiny tunnels that lead to the nerve.
+4. Why Bubbles Are Always Round | Every bubble you've ever blown is trying to shrink. | a wobbling bubble snapping into a sphere | The soap skin pulls tight, and a ball is the tightest shape.
+5. Why Mouth Cuts Heal So Fast (health) | A cut in your mouth heals way faster than one on your hand. | split screen: mouth and hand healing | Spit and a huge blood supply are on your side.
 (older list items 30–39 are covered by rows 11, 15, 4, 9, 19, 16 above or were skipped; padlock hole stays rejected.)

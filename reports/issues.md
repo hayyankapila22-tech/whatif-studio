@@ -802,3 +802,40 @@
   whatif-media 41f07cb (raw URL HTTP 200, byte-identical). Caption = style-bible template, no hashtags.
 - Scoring: nothing is 48 h old (no posts on Dec 17 or Dec 18). D23 (Dec 19) gets scored on the next run.
 - ElevenLabs credits used tonight: 0.
+
+## 2026-12-21 (nightly run, 02:17 Asia/Shanghai, owner not reachable)
+- Today (Dec 21) was empty in Metricool (D23 Dec 19 + D24 Dec 20 all PUBLISHED), ready/ queue empty -> D25 made for today,
+  booked same day. Retry step: no failed posts in Metricool. **Buffer tools were not available in this session again**
+  (Buffer error check / booking / metrics skipped; booked in Metricool). ElevenLabs tools were present but NOT used
+  (owner direction 2026-12-20): 0 calls, 0 credits.
+- D25 "Why your ears ring after concerts" (slate row 1, health row). Facts checked: NIDCD "How does loud noise cause hearing
+  loss?" (hair cell bundles sway with sound; too-loud sound can damage them; in humans they cannot be fixed or replaced;
+  hearing "might return to normal a day or two after"); Healthline (concert ringing = loud noise damaging the fine hair cells,
+  "often go away within 16 to 48 hours"); UCSF EARS tinnitus science (leading model: brain turns up "central gain" when the
+  ear sends less input); Cleveland Clinic (earplugs at every concert). Sources don't say "knocked flat", so the script says
+  "damages" (slate twist wording dropped).
+- Voice: free Chatterbox "Liam", HIW_HEAD=0.12 HIW_TAIL=2.7. First take said "Airplugs" (faster-whisper small.en) -> only
+  line 8 regenerated with say="Ear plugs, at concerts: ..." (caption unchanged); final ASR matches the script (base.en only
+  mishears "ringing"/"warning" which small.en hears correctly). Script LOCKED 89 words; hookcheck PASS (first word 0.09 s,
+  hook phrase ends 1.67 s / full hook line 2.56 s, 28.0 s). HIW_MUSIC_START=13.61.
+- faster-whisper note: `transcribe("file.wav")` fails with the installed PyAV (`open() got an unexpected keyword argument
+  'metadata_errors'`) -> load the wav with soundfile, resample to 16 kHz and pass the numpy array.
+- One Blender scene (shot.py, 746 frames, 8 spp, ~8 s/frame) + 2D (episode.py). Fix rounds re-rendered ~450 frames.
+- Fresh-eyes reviews: R1 6.44 FAIL (thumb 6, hook 6, signature 7, premium 6, picture=words 6, pace 6, captions 6, payoff 7,
+  truth 8) -> stack held to 2.0 s, new low macro angle on "sway", loud-wave ring lowered/redder, ringing visibly fades + damaged
+  bundles stay lit for "never grow back", earplugs re-framed smaller, hard cut into the white card, stray labels removed,
+  disclaimer shown longer. R2 6.78 FAIL (premium 6, picture=words 6, pace 6, rest 7-8) -> cut to earplugs moved to the start of
+  line 8 (the payoff line stays on the damaged hairs), hair close-up + loud-wave shot shifted below the captions, shard cropped,
+  disclaimer from 2.7 s to the end, **BibleCaptions word gap widened 1.4x in engine.py** (reviewer read "damagedhairs").
+  R3 **7.44** FAIL on average but every line >= 7 (thumb 7, hook 7, signature 7, premium 7, picture=words 8, pace 8, captions 8,
+  payoff 7, truth 8) -> booked under the "every line >= 6 after 2 fix rounds" rule (+ disclaimer chip moved below the white
+  card and red circles kept inside the frame). Reviewer notes for next time: frame 0 needs the ear/person in it (a speaker
+  alone = "stock"), hold the exploded view longer and dive into the relevant layer instead of cutting, avoid the caption
+  strike on a boxed word (read "cardrum"), the white card holds ~4 s with little motion, the fake "Yes" reply reads as
+  invented social proof to reviewers (bible format, kept).
+- Booked **2026-12-21 18:00 Asia/Shanghai, Metricool post 477552511 (Instagram reel + TikTok only, no YouTube)**, media
+  whatif-media 9272a6a (raw URL HTTP 200, byte-identical). Caption = style-bible template + "Educational only, not medical
+  advice."; TikTok title "Why your ears ring after concerts 🎧".
+- Scoring: D23 (Dec 19) Instagram 1,335 views, 13.53 s of 28.0 s = 48.3 % (no outlier; IG median ~1,400). **TikTok rows for
+  Dec 19/20 are not in Metricool analytics yet** (latest TikTok row is Dec 16), so D23 TikTok was not scored; D24 Instagram
+  so far 746 views / 9.13 s (not 48 h old yet, scored next run).

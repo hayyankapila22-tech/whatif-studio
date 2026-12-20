@@ -398,7 +398,7 @@ class BibleCaptions:
         self.P = phrases; self.dur = dur; self.max_w = max_w; self.y0 = y0; self.end = end if end is not None else dur
         self.fb = skia.Font(TF_BOLD, self.SIZE); self.fm = skia.Font(TF_MED, self.SIZE)
         for f in (self.fb, self.fm): f.setEdging(skia.Font.Edging.kSubpixelAntiAlias)
-        self.sp = self.fb.measureText(" ")
+        self.sp = self.fb.measureText(" ") * 1.4
         self.layouts = [self.layout(p) for p in phrases]
 
     def layout(self, ph):
