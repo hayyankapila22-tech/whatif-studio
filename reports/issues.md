@@ -839,3 +839,34 @@
 - Scoring: D23 (Dec 19) Instagram 1,335 views, 13.53 s of 28.0 s = 48.3 % (no outlier; IG median ~1,400). **TikTok rows for
   Dec 19/20 are not in Metricool analytics yet** (latest TikTok row is Dec 16), so D23 TikTok was not scored; D24 Instagram
   so far 746 views / 9.13 s (not 48 h old yet, scored next run).
+
+## 2026-12-22 (nightly run, 02:17 Asia/Shanghai, owner not reachable)
+- Today (Dec 22) was empty in Metricool (D23/D24/D25 all PUBLISHED, no failed posts to retry), ready/ queue empty -> D26 made
+  for today, booked same day. **Buffer tools were not available in this session again** (Buffer error check / booking /
+  metrics skipped; booked in Metricool). ElevenLabs tools were present but NOT used (owner direction 2026-12-20): 0 calls.
+- D26 "Why magnets stick to fridges" (slate row 1). Facts checked: HowStuffWorks "How Magnets Work" (domains point random ways,
+  opposite domains cancel -> no net field); Hunker (an external field lines the atoms up and the iron becomes magnetized);
+  UIUC Physics Van Q&A 440 (iron very "magnetic", aluminum not); Scientific American (austenitic stainless usually not
+  magnetic -> used only as the open CTA question, answer not stated).
+- Voice: free Chatterbox "Liam", HIW_HEAD=0.12 HIW_TAIL=2.7; ASR (faster-whisper small.en) matched the script word for word,
+  incl. the re-voiced line 8. Script LOCKED 89 words; hookcheck PASS (first word 0.09 s, hook line ends 2.95 s, 28.1 s).
+  HIW_MUSIC_START=13.22.
+- One Blender scene (shot.py, ~765 frames, 8 spp, ~11-12 s/frame ≈ 2.5 h incl. ~370 frames re-rendered in fix rounds).
+  New: Voronoi steel grains (half-plane clipped polygons + bevel) — much better than box tiles, which read as a keyboard.
+- Fresh-eyes reviews: R1 **6.56** FAIL (thumb 6, hook 7, signature 7, premium 6, picture=words 6, pace 7, captions 6, payoff 6,
+  truth 8) -> magnet re-animated to touch and slide straight off the can (it clung ~1 s), no motion blur across phrase
+  boundaries (caption ghost "wAl soda"), comment sheet moved up into the safe zone, LINED UP tag white, white card clarified.
+  R2 **6.78** FAIL (6/7/7/7/6/7/7/6/8) -> magnifier lens with tiny arrow-magnets on "tiny magnets", bigger card with
+  STICKS / NO GRIP stamps, darker caption band over the bright fridge, CTA line re-voiced to "Stainless steel fridge: will a
+  magnet stick?" + ending re-rendered on a brushed-steel door. R3 **6.78** FAIL on average but every line >= 6 (6/7/7/7/6/6/7/7/8)
+  -> booked under the "every line >= 6 after 2 fix rounds" rule (+ card title "Steel vs aluminum", reply "Not on mine!").
+  Reviewer notes for next time: frame 0 of a magnet already on a fridge is "ordinary" — open on the CONTRAST (split frame
+  or the slide-off first); the can contact still reads as "sticking" in single frames; hold no grid shot > 3 s (7-13 s was one
+  shot with only tags changing); the flip wave needs to be faster/more obvious; the comment sheet ending is static.
+- Booked **2026-12-22 18:00 Asia/Shanghai, Metricool post 479470985 (Instagram reel + TikTok only, no YouTube)**, media
+  whatif-media 0592fe2 (raw URL HTTP 200, byte-identical). Caption = style-bible template; TikTok title
+  "Why magnets stick to fridges 🧲".
+- Scoring: **D24 Instagram (Dec 20) 795 views, 8.94 s of 29.1 s = 30.7 % — under 35 %** (runbook: next video changes only the
+  first 2 s). Not an outlier (IG median ~1,400; D24 is ~0.6x). **TikTok rows for Dec 19-21 are still not in Metricool
+  analytics** (latest TikTok row is Dec 16), so D23/D24 TikTok were not scored. D25 IG so far 603 views / 9.12 s (not 48 h old).
+- Slate: 4 rows left after D26 -> added 3 Claude suggestions (ears pop on a plane, microwave cold spots, onions), marked.
