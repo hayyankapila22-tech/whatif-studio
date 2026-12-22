@@ -870,3 +870,37 @@
   first 2 s). Not an outlier (IG median ~1,400; D24 is ~0.6x). **TikTok rows for Dec 19-21 are still not in Metricool
   analytics** (latest TikTok row is Dec 16), so D23/D24 TikTok were not scored. D25 IG so far 603 views / 9.12 s (not 48 h old).
 - Slate: 4 rows left after D26 -> added 3 Claude suggestions (ears pop on a plane, microwave cold spots, onions), marked.
+
+## 2026-12-23 (nightly run, 02:17 Asia/Shanghai, owner not reachable)
+- Today (Dec 23) was empty in Metricool (D25 Dec 21 + D26 Dec 22 both PUBLISHED on Instagram + TikTok, no failed posts to
+  retry), ready/ queue empty -> D27 made for today, booked same day. **Buffer tools were not available in this session again**
+  (Buffer error check / booking / metrics skipped; booked in Metricool). ElevenLabs tools were present but NOT used (owner
+  direction 2026-12-20): 0 calls, 0 credits.
+- D27 "Why your nose runs in the cold" (slate row 1). Facts checked: NPR 2009 (the nose warms + humidifies the air; on the way
+  out the air reaches the cold tip "and that fluid is going to recondense"; "a normal reaction"); The Conversation "I've always
+  wondered" (cold dry air stimulates nerves -> more liquid, "cold-induced rhinitis"); Smithsonian "Ask Smithsonian" (nervous
+  system response controlling the mucus glands; scarf/bandana tip -> used only as the CTA question); Mental Floss.
+- Voice: free Chatterbox "Liam", HIW_HEAD=0.12 HIW_TAIL=2.7; ASR (faster-whisper small.en) matched the script (only "fog on" heard
+  as "fog in"). Script LOCKED 84 words; hookcheck PASS (first word 0.09 s, hook line ends 2.83 s, 25.1 s). HIW_MUSIC_START=13.34.
+- One Blender scene (shot.py, 670 frames, 8 spp, ~6-8 s/frame) + 2D (episode.py). New: knit scarf = subdivided open cylinder
+  with a SHRINKWRAP (project inward) onto a copy of the head + solidify -> hugs the face, slides up over the nose by moving the
+  base mesh; nose passage carved with exact booleans (material TRANSFER gives the lining colour; y-cut caps get a "section"
+  material). ~550 frames re-rendered over 2 fix rounds. The container restarted once mid-render (render resumed, no loss).
+- Fresh-eyes reviews: R1 **6.0** FAIL (thumb 6, hook 6, signature 6, premium 5, picture=words 6, pace 7, captions 6, payoff 5,
+  truth 7) -> wet streak from the nostril to the drop, tighter nose framing on frame 0, drop camera pulled back, darker caption
+  band, breath from the nostril, red ring on the drop, card panels shown at once, overlapping tag removed. R2 **6.78** FAIL
+  (6/6/6/7/7/7/7/7/8) -> drop swells and FALLS inside the hook (0.62 s), labels removed before 2.0 s, drip starts on "down"
+  (~0.7 s visible fall), warm breath curls onto the nose tip, brighter tip beads, exterior shots moved below the caption band.
+  R3 **6.67** FAIL on average but every line >= 6 (6/6/6/6/7/7/8/6/8) -> booked under the "every line >= 6 after 2 fix
+  rounds" rule. Reviewer notes for next time: the glass drop reads as a "bubble at the mouth" (the nostril sits right above
+  the lip on this head and the drop reflects the red scarf) -> next body/face topic: hang drops from the TIP, smaller, clear
+  water, and keep the scarf out of the reflection; the white UI card keeps getting "flat clip-art" (3 videos running) -> try
+  the one light scene as an in-world 3D split instead; the falling drop lands on the mascot (hide the mascot during payoffs);
+  behind the comment sheet keep the face visible, not just the scarf; ghosted upcoming caption words are too faint on black.
+- Booked **2026-12-23 18:00 Asia/Shanghai, Metricool post 481288896 (Instagram reel + TikTok only, no YouTube)**, media
+  whatif-media 75d7c56 (raw URL HTTP 200, byte-identical). Caption = style-bible template; TikTok title "Why cold makes your
+  nose run 🥶". Not a health row in the slate -> no disclaimer.
+- Scoring: **D25 Instagram (Dec 21) 669 views, 9.06 s of 28.0 s = 32.3 % — under 35 %** (second in a row after D24 30.7 %);
+  D25 TikTok 316 views (Metricool gives no TikTok watch time). TikTok rows for Dec 19-22 are now in Metricool, so D23 TikTok
+  (267) and D24 TikTok (270) were scored too. No outliers (IG median ~1,390, TikTok median ~310). **Instagram views are
+  falling day by day: D23 1,336 -> D24 795 -> D25 669 -> D26 593 so far** — worth the owner's eye.
