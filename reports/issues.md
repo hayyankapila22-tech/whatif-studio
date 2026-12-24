@@ -935,3 +935,35 @@
   D24 30.7, D25 32.3, D26 27.1). D26 TikTok 122 views (lowest TikTok so far; Metricool gives no TikTok watch time). Early read on D27
   (Dec 23, not yet 2 days old): Instagram 1,338 views, 17.2 s avg watch — far better than D24-D26. No outliers (IG median ~1,300,
   TikTok median ~280).
+
+## 2026-12-25 nightly run (D29 why bubbles are always round, for 2026-12-25 18:00)
+- Retries: none needed (Metricool Dec 22-24 posts all PUBLISHED on Instagram + TikTok; Buffer tools not in session). Today was free
+  and ready/ was empty -> built D29 (slate row 1). ElevenLabs: 0 calls, 0 credits (owner 2026-12-20).
+- Script LOCKED 88 words. Facts: KiwiCo + Wonderopolis (water between two soap layers), Cornell SimScience (balloon stretch,
+  smallest surface, can't shrink because it compresses the air), Wikipedia "Soap bubble" (sphere = least area), T. Sobey (air out +
+  film in balance; square wands). Free Chatterbox voice; faster-whisper heard "sphere" as "spear" on take 1 (small.en AND medium.en)
+  -> line 5 regenerated with say="... perfect sfeer." -> ASR "sphere". hookcheck PASS (first word 0.09 s, hook line ends 1.90 s,
+  27.2 s, 88 words). HIW_MUSIC_START=14.27. Tool note: faster-whisper's decode_audio breaks with the installed PyAV ("metadata_errors")
+  -> load the wav with soundfile, resample to 16 kHz and pass the array.
+- One Blender scene (shot.py, 817 frames, 8 spp, ~2.5-3.5 s/frame ≈ 45 min; ~650 frames re-rendered over the fix rounds). New:
+  Blender 5.3's physical Thin Film on a Thin Wall Principled bubble renders white under AgX (no colours) -> custom film shader
+  (Transparent/Glossy mix by Fresnel, gloss tinted by a rainbow ramp driven by 4D noise + height, faint Facing-weighted rim glow) =
+  convincing soap bubble. The bubble mesh is re-shaped per frame with numpy (foreach_set): wobble modes, squeeze, lumpy blob,
+  superellipsoid rounded cube, pillow. Gotcha: parenting with "matrix_world = mw" before a view-layer update doubles the offset
+  (balloon vanished) -> set child .location directly.
+- Fresh-eyes reviews: R1 **7.22** FAIL (6/6/8/7/7/7/8/7/9) -> hook rebuilt around the square-wand paradox, crops fixed, labels off the
+  mascot, ending bubbles moved up. R2 **7.33** FAIL (6/7/8/7/8/7/8/7/8) -> frame 0 = boxy bubble in a square wand snapping round
+  (round wand dropped), cameras pulled back, comment sheet starts on "Tell me", mascot enters after the molecule shot, bigger labels,
+  softer balloon colour. R3 **7.11** FAIL with PACE 5 (8/8/7/7/8/5/7/7/7): last 3 s static, and the single "No way!" reply pre-answered
+  the debate -> live debate sheet (4 replies from both sides popping in every 0.55 s, ticking heart counts). R4 **7.44** FAIL on the
+  average but every line >= 7 (8/7/8/7/7/7/8/7/8) -> **booked under the "every line >= 6 after 2 fix rounds" rule**.
+  Reviewer notes for next time: the hook still shows the bubble growing while the voice says "shrink" (finish the square->round snap
+  by ~0.6 s, then show it pulling in); the balloon reads as matte clip-art next to the glossy bubbles; the water slab is drawn thick
+  for "thin layer"; caption pages sometimes leave one orphan word ("Like", "the", "blow"); left-edge labels at x ~60-75.
+- Booked **2026-12-25 18:00 Asia/Shanghai, Metricool post 484762171 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  983ab08 (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template; TikTok title
+  "Why bubbles are always round 🫧". Not a health row -> no disclaimer.
+- Scoring: **D27 Instagram (Dec 23) 1,354 views, 17.19 s of 25.1 s = 68.5 %** — best watch % in weeks, breaking a 4-day run under 35 %
+  (D24-D26). Views 1,354 vs IG median ~1,300 -> not an outlier. D27 TikTok not in Metricool yet (no row). Early read on D28 (Dec 24, not
+  yet 2 days old): Instagram 372 views, 6.1 s avg watch.
+- Slate: row 1 used; 4 rows left -> added 3 Claude suggestions (cloudy ice cubes, car windows fogging, warm rubber band).
