@@ -967,3 +967,32 @@
   (D24-D26). Views 1,354 vs IG median ~1,300 -> not an outlier. D27 TikTok not in Metricool yet (no row). Early read on D28 (Dec 24, not
   yet 2 days old): Instagram 372 views, 6.1 s avg watch.
 - Slate: row 1 used; 4 rows left -> added 3 Claude suggestions (cloudy ice cubes, car windows fogging, warm rubber band).
+
+## 2026-12-26 nightly run (D30 why mouth cuts heal so fast, for 2026-12-26 18:00)
+- Retries: none needed (Metricool Dec 24 + 25 posts PUBLISHED on Instagram + TikTok; Buffer tools not in session). Today was free
+  and ready/ was empty -> built D30 (slate row 1, health row). ElevenLabs: 0 calls, 0 credits (owner 2026-12-20).
+- Script LOCKED 88 words. Facts: Waasdorp et al. 2021 review (PMC8394648: heals faster with little scarring, wet environment, growth
+  factors + histatins, more blood vessels), RealClearScience 2022 ("Scabs do not form in the mouth"), inkl/MyLifeXP (wounds stay wet,
+  cells move across a wet surface, small cuts close in a few days), Discover 2018. No study named on screen. Free Chatterbox voice,
+  faster-whisper small.en ASR = script word for word on take 1. hookcheck PASS (first word 0.09 s, hook line ends 2.10 s, 26.8 s, 88
+  words). HIW_MUSIC_START=14.07.
+- One Blender scene (shot.py, 806 frames + 29 hand-camera frames for the split hook, 8 spp, ~16 s/frame ≈ 3.7 h; first try ran at
+  ~18-25 s/frame -> adaptive_threshold 0.03 + fewer bounces). Gotchas: metaball tongue came out tiny (thr 0.6 shrinks a ball to ~0.4 R,
+  scale the ELLIPSOID sx up); a 45°-rotated cube as a V-groove "fill" sticks up as a ridge -> build a real V prism with from_pydata;
+  a sunk fill coplanar with the slab's front face shows through -> hide it when sunk; the hand-cut dry colour change started on "dries"
+  and the shot cut before it read -> start drying on "cut". 2D bug found by the reviewer: labels drawn BEFORE the top caption
+  gradient looked 30 % grey -> draw overlays after the gradient (worth checking in older episode.py copies).
+- Fresh-eyes reviews: R1 **6.67** FAIL (7/8/6/6/7/6/7/5/7) -> labels above the gradient, split push + phrase punch-ins, growth "+"
+  pops, live debate sheet. R2 **6.89** FAIL (7/8/6/7/8/6/7/6/7) -> ending reprises the opening split (healed tongue vs scabbed hand)
+  under the sheet, sheet in on "Tell me", "A FEW DAYS" timer instead of DAY 1-3 + check, "mouth: rarely scars", falling spit drops,
+  labels kept off the caption row. R3 **6.56** FAIL (6/7/7/7/6/6/6/6/8) -> **booked under the "every line >= 6 after 2 fix rounds"
+  rule** (then fixed the 4th comment row sitting below y 1560). Reviewer notes for next time: script says "bitten cheek" but the
+  picture is a tongue (no inner-cheek shot) - write lines that name what the 3D set can show; cuts read as glossy red capsules
+  (irregular edge + darker centre); first 0.8 s nearly still; the macro slab block repeats for ~7 s with no single rewatchable reveal.
+- Booked **2026-12-26 18:00 Asia/Shanghai, Metricool post 486132159 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  cc16d6f (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template + health disclaimer;
+  TikTok title "Why mouth cuts heal fast 👅".
+- Scoring: **D28 Instagram (Dec 24) 396 views, 6.05 s of 28.4 s = 21.3 % watched (< 35 %)** - lowest views since Dec 16; IG median of
+  the last 6 is ~840, so not an outlier either way. D27 + D28 TikTok still not in Metricool (TikTok data there stops at Dec 22) -> no
+  rows. Early read D29 Instagram (Dec 25, not yet 2 days): 1,119 views, 8.7 s avg watch.
+- Note: whatif-media clone came up on a detached HEAD -> `git checkout main` before committing.
