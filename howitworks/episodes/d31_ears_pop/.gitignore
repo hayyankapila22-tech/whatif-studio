@@ -1,0 +1,5 @@
+shot/*.png
+shot/DONE
+shot.log
+test*.log
+shot/track.json

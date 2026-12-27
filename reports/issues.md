@@ -996,3 +996,36 @@
   the last 6 is ~840, so not an outlier either way. D27 + D28 TikTok still not in Metricool (TikTok data there stops at Dec 22) -> no
   rows. Early read D29 Instagram (Dec 25, not yet 2 days): 1,119 views, 8.7 s avg watch.
 - Note: whatif-media clone came up on a detached HEAD -> `git checkout main` before committing.
+
+## 2026-12-27 nightly run (D31 why your ears pop on a plane, for 2026-12-27 18:00)
+- Retries: none needed (Metricool Dec 25 + 26 posts PUBLISHED on Instagram + TikTok; Buffer tools not in session). Today was free
+  and ready/ was empty -> built D31 (slate row 1, body row -> disclaimer). ElevenLabs: 0 calls, 0 credits (owner 2026-12-20).
+- Script LOCKED 88 words. Hook shortened to 9 words ("Ears pop on planes || because a tiny tube is *stuck*.") so hookcheck's
+  <= 10-word rule passes. Facts: Mayo Clinic "Airplane ear", Time 2017, Popular Science (no study on screen). Free Chatterbox voice;
+  faster-whisper small.en on the whole take heard "air on each side" as "aeronade side", the line alone transcribes word for word
+  -> take kept. hookcheck PASS (first word 0.09 s, hook line ends 2.89 s, 28.5 s). HIW_MUSIC_START=13.28.
+- tools gotcha: faster-whisper's own decode_audio fails here (`av.open() got an unexpected keyword argument 'metadata_errors'`) ->
+  decode with ffmpeg to 16 kHz float and pass the numpy array.
+- One Blender scene (shot.py, 855 frames, 8 spp, ~20 s/frame ≈ 4.8 h). Gotchas: (1) EXACT booleans carving channels into one big
+  plate punched holes and a dark wedge -> build each channel as a closed mesh and bmesh.bisect_plane it to an open back half-shell
+  (robust, no booleans); (2) the window looked blown white because the area light behind the glass is visible through transmission
+  even with visible_camera off -> also set visible_transmission/visible_glossy False on lights; (3) the cabin set needs +0.75 exposure
+  vs the ear set (set per segment in apply()). The render was cut off once when the session restarted (~07:10) and resumed from the
+  frames on disk (resumable render.sh).
+- Fresh-eyes reviews: R1 **6.67** FAIL (5/7/6/7/6/8/8/7/6) -> x-ray lens over the ear at frame 0 showing the dented eardrum, throat
+  label on the word, "SHUT" tag instead of "STUCK", GUM?/YAWN? moved off the ear, disclaimer only 3.8-6.7 s + end sheet, push-in on
+  the eardrum at the POP, and the comment sheet changed to the viewer's own answer typed + posted as "you" (R1 flagged invented
+  usernames + like counts as fake social proof; no invented users or counts now). R2 **7.1** FAIL (7/7/6/7/7/8/8/7/7) -> the
+  cut-away opens out of the lens circle at 1.2 s, bigger red X + NOT HEIGHT, smaller POP accent + FLAT AGAIN, labels fully in before
+  cuts. R3 **7.0** FAIL (7/7/6/7/7/7/8/6/8) -> **booked under the "every line >= 6 after 2 fix rounds" rule** (then fixed a
+  one-frame crossfade in the comment box at the send tap).
+  Reviewer notes for next time: signature moment still 6 in all rounds - the 3D eardrum snap needs its own clean close-up hero shot
+  (sharp focus, bounce) instead of a 2D burst over a wide; the hook word "stuck" overstates the sources ("can't react fast enough /
+  normally closed") - prefer "stays shut" in future hooks; the brown section wall reads muddy; 12-15 s reuses one drum angle 3x;
+  ~2-3 s of near-static comment sheet at the end (HIW_TAIL 2.7).
+- Booked **2026-12-27 18:00 Asia/Shanghai, Metricool post 487518470 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  1070894 (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template + health disclaimer;
+  TikTok title "Why your ears pop on planes ✈️".
+- Scoring: **D29 Instagram (Dec 25) 1,127 views, 8.74 s of 27.2 s = 32.1 % watched (< 35 %)**. TikTok views now in Metricool (avg
+  watch time still empty): D27 329, D28 315, D29 270 (D26 now 274, logged earlier as 122). IG median of the last 7 ~880 views ->
+  no outlier (D30 IG already 1,383 after 1 day, ~1.6x). Early read D30 (Dec 26, not yet 2 days): IG 1,383 views, 11.0 s avg watch.
