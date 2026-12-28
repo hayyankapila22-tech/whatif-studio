@@ -1029,3 +1029,33 @@
 - Scoring: **D29 Instagram (Dec 25) 1,127 views, 8.74 s of 27.2 s = 32.1 % watched (< 35 %)**. TikTok views now in Metricool (avg
   watch time still empty): D27 329, D28 315, D29 270 (D26 now 274, logged earlier as 122). IG median of the last 7 ~880 views ->
   no outlier (D30 IG already 1,383 after 1 day, ~1.6x). Early read D30 (Dec 26, not yet 2 days): IG 1,383 views, 11.0 s avg watch.
+
+## 2026-12-28 nightly run (D32 why microwaves leave cold spots, for 2026-12-28 18:00)
+- Retries: none needed (Buffer tools not in this session; Metricool D30 + D31 both PUBLISHED on Instagram + TikTok). Today was free
+  (posts.csv, Metricool) and ready/ was empty -> built D32 (slate row 1, food tip, not a health row -> no disclaimer).
+  ElevenLabs: 0 calls, 0 credits (owner 2026-12-20).
+- Script LOCKED 89 words. Facts: COMSOL blog, ScienceABC turntable article, TU Delft Show the Physics demo 49, Clemson HGIC microwave
+  food safety (no study on screen). Free Chatterbox voice; faster-whisper small.en heard "drags food through" as "to" and "lava edges"
+  as "lob edges" in two takes each -> reworded to "across" / "burnt edges"; the final take transcribes word for word.
+  hookcheck PASS (first word 0.09 s, hook line ends 2.84 s, 29.8 s, 89 words). HIW_MUSIC_START=13.33.
+- tools fix: tts.py's multi-word keyword scan did not strip ":" so "*spins*:" marked the whole next phrase as keywords -> now strips ":;".
+- One Blender scene (shot.py, 895 frames, 8 spp, ~19 s/frame ~ 4.7 h) + a 53-frame HEAT-VIEW pass (shot_heat/, BL_HEATSPLIT=1) for
+  the split hook. The food material reads a world-space field sin^2 sin^2 (6 cm spacing) so the checkerboard stays put while the
+  plate turns. Gotchas: (1) transparent-falloff glow spheres rendered as soft "clip-art" peach blobs / stretched sausages when
+  defocused -> added a small bright emissive core inside each halo + higher f-stop (crisp glowing orbs); (2) top-down shots must
+  hide the ceiling + lamp (camera sits above the cavity); (3) the high-angle shot showed the black door-frame bar -> camera moved
+  overhead; (4) MICA.location tracked as the origin -> fixed vector. Re-rendered B / D / E / M segments (BL_FRAMES=…).
+- Fresh-eyes reviews: R1 **6.6** FAIL (5/7/6/6/8/6/8/5/8: static 0-1.7 s opening, glitchy scan sweep at 1.8 s, blob orbs look cheap,
+  door bar at 3-4 s, timer number contradicted "a few minutes") -> split HEAT VIEW scanner hook from frame 0, new orb look, D camera,
+  timer. R2 **7.56** FAIL (8/8/7/7/8/7/8/8/7: comment sheet ghosted while sliding in = motion blur, washed wave cards, "2 MIN" =
+  invented number, "frozen" overstates "cold") -> no motion blur from the CTA on, solid wave cards, "FEW MIN", "cold" label.
+  R3 **7.89** (8/8/8/7/8/7/8/8/9, every line >= 7) -> booked under the 2-fix-round rule (then fixed the FEW MIN text overflow and
+  the low-contrast SPINS tag). Notes for next time: stack/cancel is shown on flat 2D cards - a 3D standing-wave shot inside the
+  cavity would be a stronger signature; the end comment sheet is ~3 s with little motion (HIW_TAIL 2.7).
+- Booked **2026-12-28 18:00 Asia/Shanghai, Metricool post 489142731 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  cfadd07 (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template; TikTok title
+  "Why microwaves leave cold spots 🍲".
+- Scoring: **D30 Instagram (Dec 26) 1,390 views, 11.03 s of 26.8 s = 41.2 % watched**; TikTok 282 views (no watch time in
+  Metricool). IG median of the last 9 ~880 views -> no outlier (D30 ~1.6x). Early read D31 (Dec 27, 1 day): IG 334 views, 7.2 s.
+- Slate: 4 rows were left after D32 -> added 3 Claude suggestions (ice cracking in a drink, phone screen dim in the sun, bread
+  stale in the fridge); re-check their facts before locking.

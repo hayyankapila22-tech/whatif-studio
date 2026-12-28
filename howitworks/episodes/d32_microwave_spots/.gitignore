@@ -1,0 +1,10 @@
+shot/*.png
+shot/DONE
+shot.log
+test*.log
+shot/track.json
+shot_heat/
+shot_heat.log
+rerender.done
+take1/
+tts.log

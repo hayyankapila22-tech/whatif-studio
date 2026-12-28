@@ -111,7 +111,7 @@ for si, s in enumerate(SENTENCES):
     raw = s["cap"].replace("||", " ").split()
     inside = False
     for i, w in enumerate(raw):
-        st = w.startswith("*"); en = w.rstrip(".,?!").endswith("*")
+        st = w.startswith("*"); en = w.rstrip(".,?!:;").endswith("*")
         if st or inside:
             words[i]["kw"] = True
         if st and not en:
