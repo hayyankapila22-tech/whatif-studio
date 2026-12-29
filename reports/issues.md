@@ -1059,3 +1059,37 @@
   Metricool). IG median of the last 9 ~880 views -> no outlier (D30 ~1.6x). Early read D31 (Dec 27, 1 day): IG 334 views, 7.2 s.
 - Slate: 4 rows were left after D32 -> added 3 Claude suggestions (ice cracking in a drink, phone screen dim in the sun, bread
   stale in the fridge); re-check their facts before locking.
+
+## 2026-12-29 nightly run (D33 why onions make you cry, for 2026-12-29 18:00)
+- Retries: none needed (no Buffer tools in this session; Metricool D30, D31, D32 all PUBLISHED on Instagram + TikTok). Today was free
+  (posts.csv, Metricool) and ready/ was empty -> built D33 (slate row 1, kitchen tip, not a health row -> no disclaimer).
+  ElevenLabs: 0 calls, 0 credits (owner 2026-12-20).
+- Script LOCKED 78 words. Facts: Live Science, RSC Education (propanethial-S-oxide), Library of Congress Everyday Mysteries, Houston
+  Methodist blog. DROPPED the "chill the onion first" tip: sources conflict (RSC / Houston Methodist say it helps a little, Live Science
+  reports a 2025 study where chilled onions gave MORE tears) -> line 7 is the sharp knife only. Free Chatterbox voice, first take;
+  faster-whisper small.en transcribes it word for word. hookcheck PASS (first word 0.09 s, hook phrase ends 1.99 s / sentence 2.71 s,
+  26.2 s, 78 words). HIW_MUSIC_START=13.46.
+- tools note: faster-whisper's own decoder fails here (`av.open(... metadata_errors)` TypeError with the installed PyAV) -> load the wav
+  with soundfile, resample to 16 kHz and pass the array.
+- One Blender file, three sets (MAIN board/onion/knife/porcelain head, EYE macro, CELL macro), 785 frames at 8 spp, ~14-15 s/frame
+  (~3.2 h first pass) + two partial re-renders after reviews (~2.4 h). Gotchas: (1) lathe solids must be closed (weld the r=0.001 pole
+  rings with remove_doubles) or the EXACT boolean silently does nothing -> no cut face; (2) a SUBSURF left on the onion before the boolean
+  gave a sawtooth ring edge -> no subsurf, 160 segments; (3) ray_cast takes LOCAL coordinates: the eye-macro tear path missed the face
+  sphere (object offset) and flew at the camera -> transform into local space; (4) the macro blade spanned toward the camera and filled
+  the frame -> offset it behind the slab; (5) water on white porcelain is invisible -> tinted, slightly emissive tear material + 2D drop.
+- Note: identical repeated shell `sleep` commands returned cached output in this session -> vary each wait command.
+- Fresh-eyes reviews: R1 **7.11** FAIL (7/8/7/7/6/7/8/6/8: tears/"wash it away" not shown, chemicals apart not readable, no goggles in the
+  CTA, faint gas at frame 0, cut-off label) -> cells split yellow | membrane | blue and the mixed contents turn green, M shot moved to the
+  eye macro, 3D goggles snap on at "goggles" with gas bouncing off, head hidden in the opening close-up, more gas, mascot hidden in macro
+  shots, viewer answer "Goggles, no more tears". R2 **7.33** FAIL (8/8/7/7/6/8/7/7/8: tears still read weak, 17 s cut landed on "away",
+  soft onion close-up, "cells" label on the rings, CTA caption over the head) -> fat tear rolls across the cornea and sweeps the specks off,
+  cut moved after "away", deep-focus onion, "layers of tiny cells", darker caption band in the CTA. R3 **7.2** (8/8/6/6/7/8/7/7/8, every
+  line >= 6) -> booked under the 2-fix-round rule. Reviewer notes for next time: no true rewatch/signature shot (suggests a dull vs sharp
+  split-screen macro for the tip line); the top caption gradient band reads as a hard band over bright subjects (head, eye) - frame
+  subjects below y ~450 or soften it; some gas specks still drift by the goggle lenses in the CTA; eye macro nerves look like squiggles.
+- Booked **2026-12-29 18:00 Asia/Shanghai, Metricool post 491204383 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  7fda478 (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template; TikTok title
+  "Why onions make you cry 🧅".
+- Scoring: **D31 Instagram (Dec 27) 351 views, 7.34 s of 28.5 s = 25.7 % watched (< 35 %)** - second-lowest IG of the last 9 (median
+  ~880); hook "Ears pop on planes because a tiny tube is stuck" (reviewer had flagged "stuck"). D31 TikTok not in Metricool yet (latest
+  TikTok row is Dec 26) -> log it next run. No outliers (D32 IG already 1,164 after 1 day, 14.3 s avg watch).
