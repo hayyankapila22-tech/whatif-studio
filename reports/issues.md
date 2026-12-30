@@ -1093,3 +1093,31 @@
 - Scoring: **D31 Instagram (Dec 27) 351 views, 7.34 s of 28.5 s = 25.7 % watched (< 35 %)** - second-lowest IG of the last 9 (median
   ~880); hook "Ears pop on planes because a tiny tube is stuck" (reviewer had flagged "stuck"). D31 TikTok not in Metricool yet (latest
   TikTok row is Dec 26) -> log it next run. No outliers (D32 IG already 1,164 after 1 day, 14.3 s avg watch).
+
+## 2026-12-30 nightly run (D34 why ice cubes are cloudy in the middle, for 2026-12-30 18:00)
+- Retries: none needed (no Buffer tools in this session; Metricool D32 + D33 PUBLISHED on Instagram + TikTok). Today was free (posts.csv,
+  Metricool) and ready/ was empty -> built D34 (slate row 1, kitchen fact, not a health row -> no disclaimer). ElevenLabs: 0 calls, 0 credits.
+- Script LOCKED 86 words. Facts: Live Science "What makes ice cubes cloudy?", UIUC Physics Van Q&A 1611, UAF Geophysical Institute
+  "Principles of growing clear ice", America's Test Kitchen clear-ice article. Slate twist "It's not dirt" CHANGED to "It's not bad water"
+  (ATK lists dirt/minerals among what collects in the core). Free Chatterbox voice; faster-whisper small.en heard "freezes last" as
+  "lost" -> line 6 reworded to "The middle is the last to freeze"; the final take transcribes word for word. hookcheck PASS (first word
+  0.09 s, hook phrase ends 1.64 s / sentence 2.43 s, 26.7 s, 86 words). HIW_MUSIC_START=13.74.
+- Blender gotchas: (1) bl.box() bakes its location into the mesh (transform_apply defaults to location=True) -> objects that get parented
+  or re-placed per frame must be built at (0,0,0) (the cube sat 0.5 above its own core); (2) a lathe tumbler + water rendered pitch black
+  (bad/coincident walls) -> boolean cylinder glass + slightly smaller water cylinder + 14 transmission bounces; (3) a volume core reads
+  "clear" until density ~200 and needs density-linked emission to look milky; (4) area lights show as beige stickers through glass ->
+  visible_transmission off; (5) a camera push-in that matches the shrink rate hides the shrink (R2) -> hold the framing on line 5.
+  Render: 802 frames at 8 spp ~25 s/frame (~5.5 h) + two partial re-renders after reviews (~3.2 h + ~1.7 h).
+- Fresh-eyes reviews: R1 **6.7** FAIL (7/7/8/6/6/6/7/6/7: washed-out grey cut-away, square bubble clump, head-on glass unreadable,
+  dissolved air drawn as big bubbles) -> darker frost + rippled liquid, round cluster, 3/4 glass, tiny sparkles + "too tiny to see".
+  R2 **7.22** FAIL (8/8/7/6/6/7/8/7/8: dots never visibly move inward on "into the middle", flat diagram look 9-17 s) -> freeze retimed
+  (shell on line 4, most of the shrink on line 5, last bit on line 6) + steady framing. R3 **7.0** (8/7/6/6/7/7/7/7/8, every line >= 6)
+  -> booked under the 2-fix-round rule. Reviewer notes for next time: the cut-away is a flat schematic next to the 3D hero (run the
+  freeze inside the real cube); the "tiny bubbles" shot (15-17 s) is one lumpy glob on an empty backdrop; scatter rays look like white
+  sticks and "core looks white" still reads mid-grey; 9-10 s two-line captions touch the box top.
+- Booked **2026-12-30 18:00 Asia/Shanghai, Metricool post 493543557 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  4b1e045 (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template; TikTok title
+  "Why ice cubes are cloudy 🧊".
+- Scoring: **D32 Instagram (Dec 28) 1,168 views, 14.27 s of 29.8 s = 47.9 % watched** (IG median of the last 9 ~880 -> 1.3x, no
+  outlier). TikTok: Metricool still has no TikTok rows after Dec 26 (D31, D32 TikTok missing) -> log them next run.
+- Slate: 5 rows left after D34 -> added 2 Claude suggestions (seeing your breath in the cold, shaken soda); re-check facts before locking.
