@@ -1154,3 +1154,39 @@
   owner may need to reconnect TikTok in Metricool.
 - Slate: 6 rows left (>= 5, no new suggestions). Row 5 "see your breath in the cold" is very close to D35 (same condensation physics) ->
   consider skipping it or moving it later.
+
+## 2027-01-01 nightly run (D36, rubber band warm)
+- Checks: no failed Metricool posts (D34/D35 both PUBLISHED on Instagram + TikTok); no Buffer tools in this session; nothing booked for
+  2027-01-01 (posts.csv, Metricool) and ready/ was empty -> built D36 (slate row 1, not a health row -> no disclaimer). ElevenLabs: 0 calls,
+  0 credits (owner 2026-12-20).
+- Script LOCKED 83 words. Facts: University of Washington Chemistry lecture demo "Entropy of a Rubber Band"; CU Boulder lecture demo T590
+  "Entropy - Stretching Rubber Bands" (warm on stretch, cool on release, chains line up / more ordered, feel it on the lips). Twist "It's
+  not friction" kept. Free Chatterbox voice: take 1 rejected (faster-whisper small.en heard "cooked spaghetti" as "coat spaghetti", kept
+  in episodes/d36_rubber_band/take1/), line re-locked as "a bowl of spaghetti"; take 2 transcribes word for word. hookcheck PASS (first
+  word 0.09 s, hook phrase ends 1.56 s / sentence 2.60 s, 25.3 s). HIW_MUSIC_START=13.57. faster-whisper needed a numpy input (its av
+  decoder fails on this PyAV version: "open() got an unexpected keyword argument 'metadata_errors'").
+- One Blender file, three sets (BAND: curve stadium loop around two porcelain fingertips, rubber shader with noise-flicker heat emission;
+  CHAINS: 14 poly curves lerped tangled random walk <-> aligned; LIPS: porcelain head + small band). 760 frames, 5-12 s/frame at 10 spp;
+  three full passes (~1 h + ~2 h + ~1.7 h). Gotchas: (1) joined finger object kept the cylinder's origin -> fingertips sat 1.1 m above the
+  band (origin_set to cursor fixed it); (2) under AgX strong orange emission washes out to pale peach, the heat never read as heat ->
+  switched this file to the Standard view transform (Medium High Contrast) and cut light energy x0.55 so porcelain doesn't clip;
+  (3) a stretched band at R0 0.42 went out of frame -> R0 0.3; (4) backdrop plane edges visible at grazing angles -> 90x60 backdrops.
+  Fingernails added on the outer side but they don't read at this size.
+- Fresh-eyes reviews: R1 **6.1** FAIL (heat barely shown, flat "rubber itself" slab, lips framing, comment-sheet/mascot remarks were
+  style-bible items) -> Standard view transform + real heat glow, tighter shots, heat shimmer. R2 **6.89** (6/7/7/6/6/7/8/7/8: weak
+  thumb-stop, fingers read as pegs, "heat" beat weak, COOL pill late, over-hot yellow) -> heat capped at warm orange, tighter frame 0,
+  heat starts at 0.0 s, push into the band edge, earlier pull at 10 s, lips framing, COOL pill timed to "and it feels", shimmer on "your
+  pull". R3 **6.67** (5/6/7/7/7/7/7/7/7: frame 0 reads as a still life, 0.5-0.8 s push leaves a thin stripe, "stretch fast" not obvious,
+  captions over the tangle ball / white head, sparks + snowflake exaggerate the temperature) -> 2D-only fixes (snowflake removed, darker
+  caption scrim on the tangle + lips shots) and booked under the 2-fix-round rule. **Below the 8.0 bar - logged.**
+  Reviewer notes for next time: open on the band mid-yank in a wide shot (fingers visibly flying apart), never push the hook camera so
+  close the band becomes a stripe; "comes out as heat" should keep the strands straight + taut with heat leaving them; heat specks read as
+  embers/fire (use haze, not sparks); band at the lips sits on the upper lip; ending holds ~1.5 s static after the post.
+- Booked **2027-01-01 18:00 Asia/Shanghai, Metricool post 497027864 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  00969cf (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template; TikTok title
+  "Why rubber bands get warm 🔥".
+- Scoring: **D34 Instagram (Dec 30) 307 views, 9.29 s of 26.7 s = 34.8 % watched (< 35 %)**, 0.37x the IG median (838). D34 TikTok 261
+  views (no watch time from Metricool). TikTok analytics sync is back: backfilled D31 264 / D32 269 / D33 239 TikTok views. No outliers.
+  IG reels D31-D35 all low (141-1169) vs ~880 median before: last 5 instagram videos under the median except D32.
+- Slate: 5 rows left; rows 3 (bread in fridge = D08 repeat) and 4 (see your breath = D35 physics) flagged, so 2 Claude suggestions added
+  (fingers wrinkle in water, velcro).
