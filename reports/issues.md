@@ -1121,3 +1121,36 @@
 - Scoring: **D32 Instagram (Dec 28) 1,168 views, 14.27 s of 29.8 s = 47.9 % watched** (IG median of the last 9 ~880 -> 1.3x, no
   outlier). TikTok: Metricool still has no TikTok rows after Dec 26 (D31, D32 TikTok missing) -> log them next run.
 - Slate: 5 rows left after D34 -> added 2 Claude suggestions (seeing your breath in the cold, shaken soda); re-check facts before locking.
+
+## 2026-12-31 nightly run (D35 why car windows fog up in winter, for 2026-12-31 18:00)
+- Retries: none needed (no Buffer tools in this session; Metricool D32, D33, D34 all PUBLISHED on Instagram + TikTok). Today was free
+  (posts.csv, Metricool) and ready/ was empty -> built D35 (slate row 1, car tip, not a health row -> no disclaimer). ElevenLabs: 0 calls,
+  0 credits (owner 2026-12-20).
+- Script LOCKED 88 words. Facts: Cars.com "Why Do My Car's Windows Fog Up?", AAA Club Alliance defog article, Consumer Reports foggy
+  windshield article, UIUC Physics Van Q&A 1511. Slate twist "It's not the cold outside" CHANGED to "It's not coming from outside" (the
+  cold glass IS part of the cause; the fog is on the inside face). Free Chatterbox voice, first take; faster-whisper small.en transcribes
+  it word for word. hookcheck PASS (first word 0.09 s, hook phrase ends 0.59 s / sentence 2.20 s, 27.6 s, 88 words). HIW_MUSIC_START=13.97.
+- One Blender file, three sets (CAR interior/exterior with a shader fog layer: breath-spread / wipe-streak / clear-from-bottom masks in
+  object coords + an outside frost layer; BREATH cloud; MACRO glass slab). 829 frames at 7 spp, ~20-40 s/frame (~5 h first pass) +
+  partial re-renders after reviews (~2.5 h). Gotchas: (1) a 35-degree windshield is seen almost edge-on from the driver's seat and its
+  inside normal points into the dashboard -> raked it to 55 degrees; (2) metaball hand with separate finger capsules fell apart into a
+  stick figure -> dropped the hand, the wipe streak alone; (3) a camera between the mouth and the glass sees breath puffs as a big beige
+  blob; (4) area lights reflected in the macro glass slab as white stickers -> visible_glossy off for those lights; (5) no car body below
+  the dash showed the snowy ground through the cabin -> doors, floor, body sides added.
+- Fresh-eyes reviews: R1 **6.25** FAIL (5/6/7/7/6/7/6/6: murky hook, water never shown, labels tiny, AC clearing missing) -> inside
+  close-up hook, whiter fog with a droplet bump, water specks + labels, bigger labels, earlier/faster clearing. R2 **7.0** (7/6/7/8/7/8/6/7,
+  every line >= 6). R2 round fixes (puffs hidden in the hook, dash camera behind the comment sheet, clear glass held, "water inside"
+  label) -> R3 **6.6** (5/7/7/6/7/8/6/7: hook line dropped to 5 because hiding the breath puffs left frame 0 without a visible cause) ->
+  reverted the hook to the R2 version (puffs visible, R2 line 1 = 7) and booked under the 2-fix-round rule; the other R3 changes stay.
+  Reviewer notes for next time: frost crystals on the outside can read as "freezing" rather than "cold glass"; the steering wheel is a
+  thin ring with a moon glyph and the wiped streak reads as a black slab; the macro section holds one framing ~5 s; the porcelain head
+  is cut at the frame edge in the breath shots; the comment-sheet tail (25-27.6 s) is near-static.
+- Booked **2026-12-31 18:00 Asia/Shanghai, Metricool post 495431773 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  6274803 (commit-pinned raw URL HTTP 200, byte-identical, has audio track). Caption = style-bible template; TikTok title
+  "Why car windows fog up 🚗".
+- Scoring: **D33 Instagram (Dec 29) 192 views, 5.41 s of 26.2 s = 20.6 % watched (< 35 %)** - lowest IG of the last 9 (median ~880,
+  0.22x); hook "Cutting an onion shoots a gas at your eyes". D34 IG after 1 day: 248 views, 9.08 s. TikTok: Metricool still returns no
+  TikTok video rows after Dec 26 (D31-D34 TikTok missing; posts show PUBLISHED with public URLs) -> TikTok analytics sync looks stuck;
+  owner may need to reconnect TikTok in Metricool.
+- Slate: 6 rows left (>= 5, no new suggestions). Row 5 "see your breath in the cold" is very close to D35 (same condensation physics) ->
+  consider skipping it or moving it later.
