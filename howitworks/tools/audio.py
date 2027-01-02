@@ -123,10 +123,17 @@ def sfx(kind):
     if kind == "ding":
         L = int(1.0 * SR); tt = np.arange(L) / SR
         return (np.sin(2 * np.pi * 1320 * tt) + 0.4 * np.sin(2 * np.pi * 2640 * tt)) * env(L, 0.002, 0.25)
+    if kind == "crack":   # ice crack: a sharp snap + a few crackles (D37)
+        L = int(0.5 * SR); out = np.zeros(L); tt = np.arange(L) / SR
+        for k, (t0, g) in enumerate(((0.0, 1.0), (0.035, 0.55), (0.09, 0.4), (0.16, 0.3), (0.26, 0.2))):
+            i0 = int(t0 * SR); n = int(0.03 * SR)
+            out[i0:i0 + n] += hp(rng.normal(0, 1, n), 1800) * env(n, 0.0003, 0.006) * g
+        out += lp(rng.normal(0, 1, L), 600) * env(L, 0.001, 0.03) * 0.6
+        return np.tanh(out * 1.5)
     raise ValueError(kind)
 
 
-GAIN = {"tick": 0.10, "pop": 0.22, "whoosh": 0.22, "paper": 0.18, "hit": 0.55, "riser": 0.22, "ding": 0.10}
+GAIN = {"tick": 0.10, "pop": 0.22, "whoosh": 0.22, "paper": 0.18, "hit": 0.55, "riser": 0.22, "ding": 0.10, "crack": 0.35}
 for kind, t in sfx_events():
     add(sfx(kind), t, GAIN[kind])
 

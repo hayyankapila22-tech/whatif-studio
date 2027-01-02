@@ -1190,3 +1190,39 @@
   IG reels D31-D35 all low (141-1169) vs ~880 median before: last 5 instagram videos under the median except D32.
 - Slate: 5 rows left; rows 3 (bread in fridge = D08 repeat) and 4 (see your breath = D35 physics) flagged, so 2 Claude suggestions added
   (fingers wrinkle in water, velcro).
+
+## 2027-01-02 nightly run (D37 why ice cracks in your drink, for 2027-01-02 18:00)
+- No Buffer tools in this session (Buffer retry / booking / metrics skipped); no failed Metricool posts (D35, D36 both PUBLISHED on
+  Instagram + TikTok). Today was free -> ready/ queue empty -> made slate row 1. ElevenLabs tools present but NOT used (0 calls).
+- Facts re-checked (UIUC Physics Van Q&A 2679, BBC Science Focus, The Week, Mental Floss): outside warms + expands, cold inside doesn't,
+  brittle ice splits; freezer ice ~-18 °C; ice warmed on a tray first "probably won't" crack. Twist changed from the slate's "It's not
+  the bubbles" (no source says so outright) to "It's not the fizz. It cracks in plain water too."
+- Voice: free Chatterbox. Take 1 rejected (faster-whisper small.en heard "sit out a bit first" as "sit out of it first", kept in
+  episodes/d37_ice_crack/take1/); line re-locked as "Let the ice warm up on a tray first."; take 2 transcribes word for word.
+  hookcheck PASS (first word 0.09 s, hook phrase ends 1.21 s / sentence 2.20 s, 26.0 s, 84 words). HIW_MUSIC_START=13.97.
+- Blender gotchas: (1) **Blender 5.3 `transform_apply(scale=True)` also bakes LOCATION** -> bl.box objects get their origin at the world
+  origin, so any rotation swings them away (frosty cube + tray cubes were off-frame). Fixed locally in d37 rbox (create at origin, then
+  set location); `tools/blender/bl.box` itself still has the issue - worth fixing there. (2) white props (tray, second glass) and their
+  lights reflect as floating white cards inside the curved drink glass -> hide props/lights outside their own shots. (3) an area
+  backlight seen THROUGH the drink shows as a hot rectangle in close shots -> drink got a faint volume emission instead and the backlight
+  is hidden from transmission. (4) shader coords from an unscaled empty are world-space: don't divide thresholds by the object scale.
+  Render ~17-40 s/frame at 50 %/8 spp (drink shots slowest); three full passes + one partial; the session restarted once mid-render
+  (render.sh resumed from the finished frames).
+- Fresh-eyes reviews: R1 **6.33** FAIL (6/5/6/6/6/7/8/6/7: hook crack a blown low-poly blob + push into orange blur, seam on the
+  cut-away gave the snap away, 3 colour zones, "grows" not visible, tip/ending not shown) -> re-render: medium hook framing, thinner
+  crack sheets, single cut slab (no seam) + 2 zones, locked camera + 8.5 % swell, frosty tray cubes turning clear, warmed cube dropping in
+  quietly framed like frame 0. R2 **6.3** FAIL (6/7/5/6/5/6/8/6/8: cracks too small, water cube never visibly cracks, no "quieter"
+  visual, static 9-14 s) -> 2D only: bigger branching fracture bursts (hook, plain water, snap), speaker icon fading to quiet, push-ins on
+  11-15 s, dashed original outline. R3 **7.0** (7/8/6/7/6/6/8/6/9) -> **below the 8.0 bar, all lines >= 6: booked under the 2-fix-round
+  rule.** Reviewer notes for next time: crack/snap moments read as 2D lightning overlays - build a real 3D fracture (Voronoi/cell-fracture
+  shards) for the signature; 8.5-14.5 s is one angle for ~6 s (needs a cut at ~12 s); the comment-sheet hold 22-26 s is static and the
+  last frame doesn't match frame 0; drink liquid looks a bit like jelly in close shots.
+- Booked **2027-01-02 18:00 Asia/Shanghai, Metricool post 498762203 (Instagram reel + TikTok only, no YouTube)**, media whatif-media
+  6fa4a85 (commit-pinned raw URL HTTP 200, byte-identical, has an audio track). Caption = style-bible template; TikTok title
+  "Why ice cracks in drinks 🧊".
+- Scoring: **D35 Instagram (Dec 31) 147 views, 6.1 s of 27.6 s = 22.1 % watched (< 35 %)**, 0.17x the IG median (881 over the last 15);
+  **D35 TikTok 89 views** (0.33x the TikTok median 269; no watch time from Metricool). No outliers. Early sign: D36 Instagram already
+  1,297 views after ~16 h (will be scored tomorrow).
+- Slate: row 1 moved to Done; rows renumbered; 2 Claude suggestions added (metal feels colder than wood, your voice on recordings);
+  rows 2 (bread) and 3 (see your breath) still flagged as repeats.
+- tools/audio.py: new "crack" sfx kind (sharp snap + crackles).
